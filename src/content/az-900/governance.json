@@ -1,0 +1,2809 @@
+[
+  {
+    "id": "governance-01",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Región y precio",
+    "prompt": "Una editorial necesita la misma configuración de almacenamiento en Europa Occidental y Europa del Norte. ¿Qué debe comprobar antes de asumir un gasto igual?",
+    "options": [
+      {
+        "text": "La tarifa aplicable en cada región",
+        "rationale": "Una configuración idéntica puede tener un precio distinto según la región."
+      },
+      {
+        "text": "La fecha de creación de la suscripción",
+        "rationale": "La antigüedad de la suscripción no explica la diferencia de tarifas entre ubicaciones."
+      },
+      {
+        "text": "El nombre del grupo de recursos",
+        "rationale": "El nombre organiza recursos y no determina la tarifa regional."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Factores del costo de Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure"
+      }
+    ]
+  },
+  {
+    "id": "governance-02",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Estimación previa",
+    "prompt": "Un ayuntamiento quiere presupuestar una solución que todavía no existe, formada por cómputo, almacenamiento y red. ¿Qué herramienta permite estimar el conjunto?",
+    "options": [
+      {
+        "text": "Análisis de costos",
+        "rationale": "El análisis desglosa datos de costos de recursos y consumos registrados."
+      },
+      {
+        "text": "Calculadora de precios de Azure",
+        "rationale": "La calculadora combina estimaciones de varios servicios a partir de las configuraciones y del uso previsto."
+      },
+      {
+        "text": "Azure Advisor",
+        "rationale": "Advisor propone mejoras para recursos existentes, sin construir el presupuesto de una arquitectura que aún no se ha desplegado."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Calculadora de precios de Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/3-compare-pricing-total-cost-of-ownership-calculators"
+      }
+    ]
+  },
+  {
+    "id": "governance-03",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Análisis de costos",
+    "prompt": "El gasto de una plataforma ha subido y finanzas quiere averiguar qué servicio concentra el incremento. ¿Qué vista debe consultar?",
+    "options": [
+      {
+        "text": "Presupuestos de Cost Management",
+        "rationale": "Los presupuestos vigilan umbrales de gasto y notifican cuando se cumplen sus condiciones."
+      },
+      {
+        "text": "Recomendaciones de Azure Advisor",
+        "rationale": "Las recomendaciones buscan oportunidades de optimización y no desglosan por sí mismas el aumento registrado."
+      },
+      {
+        "text": "Análisis de costos agrupado por servicio",
+        "rationale": "La agrupación por servicio muestra cómo se reparte el gasto y permite comparar su evolución."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Microsoft Cost Management",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/6-describe-azure-tool"
+      },
+      {
+        "label": "Análisis de costos",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/quick-acm-cost-analysis"
+      }
+    ]
+  },
+  {
+    "id": "governance-04",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Imputación por etiquetas",
+    "prompt": "Tres departamentos comparten una suscripción y requieren identificar sus cargos sin separar los recursos. ¿Qué dato conviene añadir a cada recurso compatible?",
+    "options": [
+      {
+        "text": "El identificador de la suscripción como etiqueta",
+        "rationale": "La suscripción es compartida y ese identificador no distingue los departamentos."
+      },
+      {
+        "text": "Una etiqueta con la fecha de despliegue",
+        "rationale": "La fecha ayuda a identificar una generación de recursos, pero no asigna el gasto a un departamento."
+      },
+      {
+        "text": "El tipo de recurso como etiqueta",
+        "rationale": "El tipo distingue servicios, aunque distintos departamentos pueden usar el mismo tipo."
+      },
+      {
+        "text": "Una etiqueta CostCenter con el código del departamento",
+        "rationale": "Un código de centro de costos permite agrupar recursos y desglosar el gasto por la unidad responsable."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Propósito de las etiquetas",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/7-describe-purpose-of-tags"
+      }
+    ]
+  },
+  {
+    "id": "governance-05",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Descubrimiento de datos",
+    "prompt": "Un laboratorio necesita localizar automáticamente activos de datos dispersos en orígenes compatibles. ¿Qué capacidad de Purview responde a esa necesidad?",
+    "options": [
+      {
+        "text": "Detección automatizada de datos",
+        "rationale": "La detección identifica activos en orígenes registrados y permite mantener un inventario."
+      },
+      {
+        "text": "Linaje de datos",
+        "rationale": "El linaje sigue el recorrido de los datos y sus transformaciones."
+      },
+      {
+        "text": "Clasificación de datos confidenciales",
+        "rationale": "La clasificación identifica categorías sensibles en los datos detectados."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Gobernanza de datos con Microsoft Purview",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview"
+      }
+    ]
+  },
+  {
+    "id": "governance-06",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Políticas preventivas",
+    "prompt": "Una entidad solo autoriza crear recursos en dos regiones. ¿Qué configuración puede rechazar una nueva implementación en una tercera región?",
+    "options": [
+      {
+        "text": "Asignar una definición con efecto Audit",
+        "rationale": "Audit marca el incumplimiento y permite la operación."
+      },
+      {
+        "text": "Asignar una definición de ubicaciones permitidas con efecto Deny",
+        "rationale": "Deny rechaza la solicitud si la ubicación incumple la definición asignada."
+      },
+      {
+        "text": "Aplicar un bloqueo CanNotDelete",
+        "rationale": "CanNotDelete protege contra el borrado y no controla en qué región se crea un recurso."
+      }
+    ],
+    "correct": [
+
+      1
+    ],
+    "sources": [
+      {
+        "label": "Propósito de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/3-describe-purpose-azure-policy"
+      },
+      {
+        "label": "Efectos de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/azure/governance/policy/concepts/effect-basics"
+      }
+    ]
+  },
+  {
+    "id": "governance-07",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Protección contra borrado",
+    "prompt": "Un equipo debe poder cambiar el tamaño de una máquina virtual, pero quiere impedir su borrado accidental. ¿Qué bloqueo aplica a la máquina?",
+    "options": [
+      {
+        "text": "ReadOnly",
+        "rationale": "Este bloqueo impide escrituras de administración, incluido el cambio de tamaño."
+      },
+      {
+        "text": "Dejar la máquina sin bloqueo",
+        "rationale": "Los usuarios con permiso para borrar conservarían esa capacidad."
+      },
+      {
+        "text": "CanNotDelete",
+        "rationale": "El bloqueo permite leer y modificar la máquina, pero protege la operación de borrado en el plano de administración."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Bloqueos de Azure Resource Manager",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/lock-resources"
+      }
+    ]
+  },
+  {
+    "id": "governance-08",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Consola gráfica",
+    "prompt": "Una persona necesita crear su primer recurso seleccionando opciones en formularios desde el navegador. ¿Qué herramienta proporciona esa experiencia?",
+    "options": [
+      {
+        "text": "Azure CLI",
+        "rationale": "La CLI se maneja mediante comandos de texto."
+      },
+      {
+        "text": "Azure Cloud Shell",
+        "rationale": "Cloud Shell abre una terminal interactiva desde el navegador."
+      },
+      {
+        "text": "Azure PowerShell",
+        "rationale": "Azure PowerShell administra recursos mediante cmdlets."
+      },
+      {
+        "text": "Azure Portal",
+        "rationale": "El portal ofrece una interfaz gráfica web para crear y administrar recursos."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Azure Portal",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-portal/azure-portal-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-09",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Terminal preconfigurada",
+    "prompt": "Un administrador usa un equipo prestado sin permiso para instalar software. Necesita ejecutar comandos de Azure de forma interactiva. ¿Qué opción encaja?",
+    "options": [
+      {
+        "text": "Azure Cloud Shell",
+        "rationale": "Cloud Shell ofrece una terminal en el navegador con herramientas de Azure preinstaladas."
+      },
+      {
+        "text": "Instalar Azure CLI de forma local",
+        "rationale": "La instalación local requiere preparar el equipo que el administrador no puede modificar."
+      },
+      {
+        "text": "Usar un panel de Azure Portal",
+        "rationale": "El panel reúne vistas y accesos, pero el panel en sí no ejecuta comandos interactivos."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure Cloud Shell",
+        "url": "https://learn.microsoft.com/es-es/azure/cloud-shell/overview"
+      },
+      {
+        "label": "Herramientas para interactuar con Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/2-describe-interacting-azure"
+      }
+    ]
+  },
+  {
+    "id": "governance-10",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Azure CLI",
+    "prompt": "Un script de inventario escrito en Bash invoca az resource list. ¿Qué herramienta proporciona el comando az?",
+    "options": [
+      {
+        "text": "Azure PowerShell",
+        "rationale": "Azure PowerShell proporciona cmdlets como Get-AzResource."
+      },
+      {
+        "text": "Azure CLI",
+        "rationale": "Los comandos de la CLI de Azure usan az como punto de entrada."
+      },
+      {
+        "text": "Azure Resource Manager",
+        "rationale": "ARM procesa la solicitud de administración que envía la CLI."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Herramientas para interactuar con Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/2-describe-interacting-azure"
+      }
+    ]
+  },
+  {
+    "id": "governance-11",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Inventario híbrido",
+    "prompt": "Una fábrica quiere ver sus servidores locales compatibles junto con sus recursos de Azure. Los servidores deben seguir en sus instalaciones. ¿Qué opción permite incorporarlos a esa vista?",
+    "options": [
+      {
+        "text": "Azure Portal por sí solo",
+        "rationale": "El portal puede mostrar servidores conectados, pero se necesita un mecanismo para representarlos como recursos de Azure."
+      },
+      {
+        "text": "Azure Service Health",
+        "rationale": "Informa sobre eventos de plataforma y estado de recursos, sin incorporar servidores locales al inventario."
+      },
+      {
+        "text": "Azure Arc",
+        "rationale": "Arc representa servidores externos como recursos administrables en Azure y mantiene las cargas en su ubicación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Propósito de Azure Arc",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/3-describe-purpose-of-azure-arc"
+      }
+    ]
+  },
+  {
+    "id": "governance-12",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Infraestructura como código",
+    "prompt": "Un equipo tarda días en rehacer redes y almacenes tras desmontar su laboratorio. ¿Qué práctica permite reconstruirlos de manera repetible?",
+    "options": [
+      {
+        "text": "Guardar capturas de los formularios",
+
+        "rationale": "Las capturas sirven como guía, pero el equipo tendría que reproducir a mano cada paso."
+      },
+      {
+        "text": "Utilizar siempre el mismo nombre de grupo de recursos",
+        "rationale": "Un nombre común no documenta las configuraciones que se necesitan."
+      },
+      {
+        "text": "Bloquear el grupo de recursos",
+        "rationale": "Los bloqueos limitan operaciones, pero no definen cómo reconstruir el entorno."
+      },
+      {
+        "text": "Mantener las definiciones de infraestructura en código",
+        "rationale": "La infraestructura como código permite ejecutar de nuevo la configuración registrada y reducir la variación entre reconstrucciones."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "ARM, plantillas e infraestructura como código",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates"
+      }
+    ]
+  },
+  {
+    "id": "governance-13",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Capa de gestión",
+    "prompt": "Una máquina se actualiza desde Azure Portal y otra desde la CLI. ¿Qué capa común recibe y encamina las solicitudes de administración?",
+    "options": [
+      {
+        "text": "Azure Resource Manager",
+        "rationale": "ARM recibe las solicitudes de ambas herramientas, comprueba la autorización y las dirige al proveedor correspondiente."
+      },
+      {
+        "text": "Azure Cloud Shell",
+        "rationale": "Cloud Shell aloja herramientas de línea de comandos, mientras que el portal puede llamar a ARM sin usar esa terminal."
+      },
+      {
+        "text": "Azure Monitor",
+        "rationale": "Azure Monitor recopila y analiza telemetría, pero no encamina las actualizaciones de recursos."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure Resource Manager",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/overview"
+      },
+      {
+        "label": "ARM, plantillas e infraestructura como código",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates"
+      }
+    ]
+  },
+  {
+    "id": "governance-14",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Recomendaciones de confiabilidad",
+    "prompt": "Una responsable quiere revisar configuraciones de Azure que puedan comprometer la disponibilidad de una aplicación. ¿En qué categoría de Advisor empezaría?",
+    "options": [
+      {
+        "text": "Rendimiento",
+        "rationale": "Rendimiento presenta formas de mejorar la velocidad o capacidad de respuesta."
+      },
+      {
+        "text": "Confiabilidad",
+        "rationale": "Esta categoría señala configuraciones que pueden afectar a la continuidad y recuperación."
+      },
+      {
+        "text": "Costo",
+        "rationale": "La categoría de costo busca oportunidades de reducir el gasto."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Recomendaciones de Azure Advisor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/2-describe-purpose-of-azure-advisor"
+      }
+    ]
+  },
+  {
+    "id": "governance-15",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Incidentes relevantes",
+    "prompt": "Una empresa quiere conocer las interrupciones que Microsoft ha identificado para los servicios y regiones que usa su suscripción. ¿Qué vista debe utilizar?",
+    "options": [
+      {
+        "text": "Azure Status",
+        "rationale": "Azure Status publica el estado general de la plataforma a escala global."
+      },
+      {
+        "text": "Resource Health",
+        "rationale": "Resource Health informa del estado de un recurso individual."
+      },
+      {
+        "text": "Service Health",
+        "rationale": "Service Health personaliza los incidentes y avisos de plataforma según los servicios y regiones pertinentes para la organización."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Vistas de Azure Service Health",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/3-describe-azure-service-health"
+      }
+    ]
+  },
+  {
+    "id": "governance-16",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Telemetría de aplicaciones",
+    "prompt": "El equipo de una API necesita medir tiempos de respuesta por solicitud y tasas de error en producción. ¿Qué capacidad de Azure Monitor usaría?",
+    "options": [
+      {
+        "text": "Registro de actividad",
+        "rationale": "El registro de actividad contiene cambios administrativos, como una actualización del recurso."
+      },
+      {
+        "text": "Alertas de Service Health",
+        "rationale": "Estas alertas se refieren a eventos de plataforma de Azure que afectan a servicios y regiones."
+      },
+      {
+        "text": "Explorador de métricas de la máquina que hospeda la API",
+        "rationale": "Las métricas del anfitrión no aportan por sí solas el detalle de cada solicitud de la aplicación."
+      },
+      {
+        "text": "Application Insights",
+        "rationale": "Application Insights registra telemetría de las solicitudes, incluidas su duración y sus tasas de error."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      }
+    ]
+  },
+  {
+    "id": "governance-17",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Alertas de métricas",
+    "prompt": "Un operador quiere un aviso cuando la longitud de una cola permanezca por encima de un umbral. ¿Qué dos elementos configuran la detección y el aviso? Selecciona dos.",
+    "options": [
+      {
+        "text": "Una regla de alerta de métrica sobre la longitud de la cola",
+        "rationale": "La regla evalúa la serie numérica en la ventana configurada y detecta si supera el umbral."
+      },
+      {
+        "text": "Un bloqueo de solo lectura sobre la cola",
+        "rationale": "El bloqueo afecta a operaciones de administración y no evalúa el número de mensajes."
+      },
+      {
+        "text": "Un grupo de acciones con los destinatarios del aviso",
+        "rationale": "El grupo de acciones define los destinatarios y las acciones que se ejecutan cuando se activa la alerta."
+      },
+      {
+        "text": "Un presupuesto de Cost Management para la cola",
+        "rationale": "El presupuesto evalúa el gasto, independientemente del volumen de mensajes pendientes."
+      }
+    ],
+    "correct": [
+      0,
+      2
+
+    ],
+    "sources": [
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      },
+      {
+        "label": "Alertas de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/alerts/alerts-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-18",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Transferencia saliente",
+    "prompt": "Una plataforma conserva los mismos recursos y usuarios, pero empieza a distribuir archivos mucho más grandes por Internet. ¿Qué concepto puede explicar un cargo adicional?",
+    "options": [
+      {
+        "text": "Etiquetas de ancho de banda",
+        "rationale": "Las etiquetas aportan metadatos y no registran los bytes transferidos."
+      },
+      {
+        "text": "Transferencia de datos saliente",
+        "rationale": "Los datos que salen de Azure pueden generar cargos de transferencia según el volumen y las condiciones de facturación."
+      },
+      {
+        "text": "Licencias adicionales del sistema operativo",
+        "rationale": "Aumentar el tamaño de las descargas no cambia por sí mismo las licencias instaladas."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Factores del costo de Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure"
+      }
+    ]
+  },
+  {
+    "id": "governance-19",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Interpretación de estimaciones",
+    "prompt": "Una gerente añade una base de datos a una estimación en la calculadora de precios. ¿Qué efecto inmediato tiene?",
+    "options": [
+      {
+        "text": "Crea una base de datos en la suscripción elegida",
+        "rationale": "Añadir una partida a la calculadora no aprovisiona recursos."
+      },
+      {
+        "text": "Genera un cargo de prueba que se devuelve al salir",
+        "rationale": "La estimación es informativa y no genera cargos."
+      },
+      {
+        "text": "Modifica la estimación según la configuración elegida",
+        "rationale": "La calculadora muestra un costo potencial para la configuración que se introdujo."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Calculadora de precios de Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/3-compare-pricing-total-cost-of-ownership-calculators"
+      }
+    ]
+  },
+  {
+    "id": "governance-20",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Presupuestos y consumo",
+    "prompt": "Un presupuesto mensual avisa de que se alcanzó el 100 %. No se configuró ninguna automatización adicional. ¿Qué sucede con los recursos de la suscripción?",
+    "options": [
+      {
+        "text": "Se detienen todos automáticamente",
+        "rationale": "Los presupuestos por sí solos no detienen recursos."
+      },
+      {
+        "text": "Solo se detienen los recursos que superaron su cuota",
+        "rationale": "La alerta se refiere al presupuesto y no establece cuotas individuales que apaguen recursos."
+      },
+      {
+        "text": "Solo quedan accesibles los recursos con bloqueos",
+        "rationale": "Los bloqueos de administración no intervienen en las alertas presupuestarias."
+      },
+      {
+        "text": "Pueden seguir funcionando y acumulando cargos",
+        "rationale": "La alerta comunica que se alcanzó el umbral y el presupuesto no impone un límite automático al consumo."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Presupuestos de Cost Management",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+      }
+    ]
+  },
+  {
+    "id": "governance-21",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Herencia real de etiquetas",
+    "prompt": "El grupo de recursos de marketing tiene una etiqueta Owner. Un analista consulta las etiquetas del recurso que se acaba de crear dentro del grupo. No se ha configurado una directiva de etiquetado. ¿Qué comportamiento debe esperar?",
+    "options": [
+      {
+        "text": "La etiqueta sigue en el grupo y no se copia al recurso",
+        "rationale": "Las etiquetas de Azure se asignan por ámbito y los recursos no heredan automáticamente las del grupo."
+      },
+      {
+        "text": "La etiqueta se copia al instante en todos los recursos",
+        "rationale": "Una etiqueta del grupo no crea etiquetas en sus recursos de forma automática."
+      },
+      {
+        "text": "La etiqueta se copia después del cierre del mes",
+        "rationale": "El ciclo de facturación no modifica las etiquetas de los recursos."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Propósito de las etiquetas",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/7-describe-purpose-of-tags"
+      },
+      {
+        "label": "Etiquetas de recursos",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/tag-resources"
+      }
+    ]
+  },
+  {
+    "id": "governance-22",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Linaje de datos",
+    "prompt": "Un equipo detecta cifras discordantes en un informe y necesita saber de qué tablas proceden y qué transformaciones alimentan el informe. ¿Qué capacidad debe consultar, si las integraciones registran esa información?",
+    "options": [
+      {
+        "text": "Clasificación confidencial de Purview",
+        "rationale": "Clasifica el contenido por categorías de sensibilidad y no sigue su transformación."
+      },
+      {
+        "text": "Linaje de datos de Purview",
+        "rationale": "El linaje muestra los orígenes, destinos y pasos de transformación que se han capturado."
+      },
+      {
+        "text": "Estado de los recursos de Azure",
+        "rationale": "Resource Health indica el estado operativo del recurso, sin identificar el origen de las cifras."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Gobernanza de datos con Microsoft Purview",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview"
+      }
+    ]
+  },
+  {
+    "id": "governance-23",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Auditoría sin rechazo",
+    "prompt": "Un equipo prepara un estándar para exigir una configuración de diagnóstico, pero primero quiere detectar incumplimientos de recursos sin impedir las implementaciones. ¿Qué efecto general le permite observar el incumplimiento sin rechazar solicitudes?",
+    "options": [
+      {
+        "text": "Deny",
+        "rationale": "Deny rechaza las solicitudes incompatibles con la regla."
+
+      },
+      {
+        "text": "Modify",
+        "rationale": "Modify puede cambiar propiedades cubiertas por la regla durante la solicitud."
+      },
+      {
+        "text": "Audit",
+        "rationale": "Audit evalúa recursos y marca los incumplimientos sin bloquear la operación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Propósito de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/3-describe-purpose-azure-policy"
+      },
+      {
+        "label": "Efectos de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/azure/governance/policy/concepts/effect-basics"
+      }
+    ]
+  },
+  {
+    "id": "governance-24",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Bloqueo de solo lectura",
+    "prompt": "Durante un cierre contable, las cuentas de almacenamiento deben quedar protegidas frente a cambios de configuración y borrados administrativos. La lectura de su configuración debe seguir disponible. ¿Qué bloqueo cumple ese requisito?",
+    "options": [
+      {
+        "text": "CanNotDelete",
+        "rationale": "CanNotDelete protege contra la eliminación, pero permite cambios administrativos."
+      },
+      {
+        "text": "Azure RBAC con un rol de lectura para un solo técnico",
+        "rationale": "Un rol limita las acciones de su destinatario y no impide cambios por otros usuarios autorizados."
+      },
+      {
+        "text": "Ningún bloqueo con una etiqueta Freeze=true",
+        "rationale": "La etiqueta solo almacena metadatos y no impide operaciones."
+      },
+      {
+        "text": "ReadOnly",
+        "rationale": "ReadOnly admite la lectura y restringe los cambios y la eliminación en el plano de administración."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Bloqueos de Azure Resource Manager",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/lock-resources"
+      }
+    ]
+  },
+  {
+    "id": "governance-25",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Panel de Azure Portal",
+    "prompt": "El centro de operaciones quiere fijar elementos relevantes de varios recursos en una vista web con un orden propio. ¿Qué característica satisface la petición?",
+    "options": [
+      {
+        "text": "Panel de Azure Portal",
+        "rationale": "El panel admite mosaicos y permite organizar en una sola vista los elementos de trabajo."
+      },
+      {
+        "text": "Registro de actividad",
+        "rationale": "El registro de actividad es una fuente de eventos administrativos, no una vista general compuesta por mosaicos."
+      },
+      {
+        "text": "Grupo de acciones",
+        "rationale": "El grupo de acciones configura las respuestas a alertas, como las notificaciones."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Paneles de Azure Portal",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-portal/azure-portal-dashboards"
+      }
+    ]
+  },
+  {
+    "id": "governance-26",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Azure PowerShell",
+    "prompt": "El área de sistemas quiere usar cmdlets de Azure en una canalización de PowerShell existente. ¿Qué comando corresponde a esa herramienta?",
+    "options": [
+      {
+        "text": "az group list",
+        "rationale": "Es un comando de Azure CLI que se puede invocar desde distintos entornos de shell."
+      },
+      {
+        "text": "Get-AzResourceGroup",
+        "rationale": "Es un cmdlet de Azure PowerShell que obtiene los grupos de recursos."
+      },
+      {
+        "text": "Mostrar grupos de recursos en Azure Portal",
+        "rationale": "Es una acción de interfaz gráfica y no un cmdlet."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Herramientas para interactuar con Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/2-describe-interacting-azure"
+      }
+    ]
+  },
+  {
+    "id": "governance-27",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Kubernetes fuera de Azure",
+    "prompt": "Un clúster Kubernetes compatible funciona en otra nube. Operaciones necesita aplicar capacidades de administración de Azure sin volver a crear el clúster en Azure. ¿Qué variante corresponde?",
+    "options": [
+      {
+        "text": "Servidores habilitados para Azure Arc",
+        "rationale": "La conexión de servidores incorpora equipos físicos o virtuales al plano de administración y no registra por sí sola el clúster de Kubernetes."
+      },
+      {
+        "text": "Crear un clúster nuevo en Azure Kubernetes Service",
+        "rationale": "Esto aprovisionaría otro clúster y no incorporaría el existente."
+      },
+      {
+        "text": "Kubernetes habilitado para Azure Arc",
+        "rationale": "Esta opción conecta el clúster Kubernetes existente para extenderle capacidades compatibles de administración de Azure."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Propósito de Azure Arc",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/3-describe-purpose-of-azure-arc"
+      }
+    ]
+  },
+  {
+    "id": "governance-28",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Estado deseado",
+    "prompt": "En una revisión de arquitectura se afirma que una plantilla ARM es declarativa. ¿Qué implica esa afirmación?",
+    "options": [
+      {
+        "text": "Enumera comandos que se ejecutan manualmente en el orden escrito",
+        "rationale": "La ejecución de una lista de órdenes describe un procedimiento imperativo."
+      },
+      {
+        "text": "Enumera los cambios que los técnicos realizaron el mes pasado",
+        "rationale": "Un historial describe cambios pasados, mientras que la plantilla define un despliegue."
+      },
+      {
+        "text": "Fija una secuencia obligatoria aunque no haya dependencias",
+        "rationale": "ARM puede desplegar recursos independientes en paralelo."
+      },
+      {
+        "text": "Describe el conjunto de recursos y propiedades que se quiere obtener",
+        "rationale": "La plantilla expresa el resultado deseado y ARM lleva a cabo el despliegue."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "ARM, plantillas e infraestructura como código",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates"
+      },
+
+      {
+        "label": "Introducción a las plantillas ARM",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-29",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Vista previa del despliegue",
+    "prompt": "Un revisor quiere ver qué recursos cambiarían al desplegar una plantilla ARM actualizada. No debe modificarse el entorno durante la revisión. ¿Qué usa?",
+    "options": [
+      {
+        "text": "La operación what-if de ARM",
+        "rationale": "What-if muestra los cambios previstos antes de ejecutar el despliegue."
+      },
+      {
+        "text": "Volver a desplegar la plantilla",
+        "rationale": "El despliegue aplica la configuración y puede cambiar los recursos existentes."
+      },
+      {
+        "text": "El registro de actividad de Azure",
+        "rationale": "El registro contiene operaciones efectuadas o intentadas, no el resultado previsto de un despliegue futuro."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Vista previa de cambios de ARM",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/deploy-what-if"
+      }
+    ]
+  },
+  {
+    "id": "governance-30",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Recomendaciones de costo",
+    "prompt": "Un administrador desea que Azure analice los recursos existentes y sugiera formas de reducir su costo. ¿Qué es apropiado consultar?",
+    "options": [
+      {
+        "text": "Calculadora de precios",
+        "rationale": "La calculadora permite modelar precios a partir de los recursos y consumos que se introducen manualmente."
+      },
+      {
+        "text": "Recomendaciones de costo de Azure Advisor",
+        "rationale": "Advisor evalúa el entorno y presenta recomendaciones de optimización del gasto para los recursos correspondientes."
+      },
+      {
+        "text": "Azure Service Health",
+        "rationale": "Service Health informa de incidentes, mantenimiento y avisos de la plataforma."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Recomendaciones de Azure Advisor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/2-describe-purpose-of-azure-advisor"
+      }
+    ]
+  },
+  {
+    "id": "governance-31",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Estado global de Azure",
+    "prompt": "Un consultor sin acceso a la suscripción del cliente quiere comprobar si hay una incidencia general de Azure visible públicamente. ¿Qué vista puede consultar?",
+    "options": [
+      {
+        "text": "Resource Health",
+        "rationale": "La vista se centra en recursos concretos y requiere acceso al recurso para consultar sus detalles."
+      },
+      {
+        "text": "Service Health de la suscripción",
+        "rationale": "La vista personalizada necesita una sesión con acceso al contexto del cliente."
+      },
+      {
+        "text": "Azure Status",
+        "rationale": "La página pública informa del estado global de los servicios y regiones de Azure."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Vistas de Azure Service Health",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/3-describe-azure-service-health"
+      }
+    ]
+  },
+  {
+    "id": "governance-32",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Exploración de registros",
+    "prompt": "Los registros de un trabajo de procesamiento se recopilan en Azure Monitor. Una técnica quiere filtrar por código de error y agrupar las entradas por hora con una consulta. ¿Qué herramienta del portal usa?",
+    "options": [
+      {
+        "text": "Un presupuesto de Cost Management",
+        "rationale": "El presupuesto se evalúa contra datos de gasto."
+      },
+      {
+        "text": "Una regla de Azure Policy",
+        "rationale": "Azure Policy evalúa configuraciones con respecto a directivas."
+      },
+      {
+        "text": "El explorador de métricas",
+        "rationale": "Está orientado a series numéricas de métricas, no a filtrar y agrupar campos de entradas de registro."
+      },
+      {
+        "text": "Log Analytics",
+        "rationale": "Log Analytics permite escribir y ejecutar consultas KQL contra los registros de Azure Monitor."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Información general de Log Analytics",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/logs/log-analytics-overview"
+      },
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      }
+    ]
+  },
+  {
+    "id": "governance-33",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Reutilización de destinatarios",
+    "prompt": "Cuatro reglas de alerta de Azure Monitor deben avisar al mismo equipo de guardia. ¿Qué diseño permite actualizar la lista de destinatarios en un único lugar?",
+    "options": [
+      {
+        "text": "Hacer que las cuatro reglas usen un grupo de acciones compartido",
+        "rationale": "Las reglas pueden referirse a un grupo de acciones reutilizable con las notificaciones del equipo."
+      },
+      {
+        "text": "Crear cuatro grupos de acciones independientes",
+        "rationale": "Se mantendría una lista de notificaciones separada para cada grupo."
+      },
+      {
+        "text": "Poner la lista en el nombre de cada regla",
+        "rationale": "El nombre identifica la regla, pero no configura sus destinatarios."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Grupos de acciones",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/alerts/action-groups"
+      }
+    ]
+  },
+  {
+    "id": "governance-34",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Dependencias de aplicaciones",
+    "prompt": "Cada vez que una tienda web se ralentiza, el equipo quiere saber si coincide con llamadas lentas a su base de datos y a servicios externos. ¿Qué dos señales de Application Insights ayudan directamente? Selecciona dos.",
+    "options": [
+      {
+        "text": "La región registrada en el recurso de la aplicación",
+        "rationale": "La región aporta contexto de despliegue, sin medir el tiempo que consumen las llamadas."
+      },
+      {
+        "text": "La duración de las solicitudes entrantes",
+        "rationale": "La duración muestra qué solicitudes de la tienda experimentaron lentitud."
+      },
+      {
+
+        "text": "El monto del presupuesto mensual",
+        "rationale": "El presupuesto indica el objetivo de gasto, no la duración de llamadas."
+      },
+      {
+        "text": "La duración de las dependencias registradas",
+        "rationale": "La duración de las dependencias permite identificar demoras en llamadas salientes y relacionarlas con las solicitudes."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      },
+      {
+        "label": "Application Insights",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/app/app-insights-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-35",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Recursos asociados",
+    "prompt": "Tras desasignar una máquina virtual de un proyecto cancelado, el equipo sigue viendo cargos de almacenamiento. ¿Qué debería buscar primero?",
+    "options": [
+      {
+        "text": "Una alerta de Service Health",
+        "rationale": "Una alerta de estado informa sobre la plataforma y no explica un cargo de almacenamiento persistente."
+      },
+      {
+        "text": "El grupo de recursos del proyecto como partida de cómputo",
+        "rationale": "El grupo organiza recursos y no representa por sí mismo un cargo de cómputo de la máquina."
+      },
+      {
+        "text": "Los discos administrados que se conservaron",
+        "rationale": "Desasignar la máquina libera su capacidad de cómputo, pero los discos conservados siguen siendo recursos de almacenamiento."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Factores del costo de Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure"
+      }
+    ]
+  },
+  {
+    "id": "governance-36",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Comparación de configuraciones",
+    "prompt": "Un estudio compara dos opciones de redundancia de almacenamiento en la calculadora de precios. ¿Cómo organiza la comparación para reconocer el efecto de esa elección?",
+    "options": [
+      {
+        "text": "Cambiar la región, la capacidad y la redundancia en la segunda estimación",
+        "rationale": "Al cambiar varias variables a la vez, la diferencia no se puede atribuir solo a la redundancia."
+      },
+      {
+        "text": "Usar la factura del mes anterior para una opción y la estimación para la otra",
+        "rationale": "La factura registra consumo real y puede incluir cantidades y configuraciones diferentes."
+      },
+      {
+        "text": "Comparar únicamente el nombre comercial de cada opción",
+        "rationale": "El nombre no incorpora la capacidad ni el patrón de uso en el precio esperado."
+      },
+      {
+        "text": "Mantener iguales la región, la capacidad y los supuestos de uso, y cambiar la redundancia",
+        "rationale": "Cambiar solo la variable en estudio permite comparar su efecto dentro de la estimación."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Calculadora de precios de Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/3-compare-pricing-total-cost-of-ownership-calculators"
+      }
+    ]
+  },
+  {
+    "id": "governance-37",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Umbral de gasto previsto",
+    "prompt": "El costo de una suscripción aún está lejos de su objetivo mensual, pero finanzas quiere recibir un correo si Azure prevé superarlo este mes. ¿Qué tipo de condición debe elegir?",
+    "options": [
+      {
+        "text": "Una condición presupuestaria de costo previsto",
+        "rationale": "Una alerta de presupuesto basada en previsión puede activarse si el gasto proyectado alcanza el umbral configurado."
+      },
+      {
+        "text": "Una condición de costo real al 100 %",
+        "rationale": "Esta condición espera a que los cargos registrados alcancen el presupuesto."
+      },
+      {
+        "text": "Una alerta de disponibilidad de la aplicación",
+        "rationale": "Esta alerta evalúa la respuesta del servicio y no estima su costo mensual."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Presupuestos de Cost Management",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+      }
+    ]
+  },
+  {
+    "id": "governance-38",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Identificación del responsable",
+    "prompt": "En una guardia hay que localizar al responsable de un recurso sin interpretar nombres de máquinas ni deducir quién lo creó. ¿Qué convención refleja directamente esa responsabilidad?",
+    "options": [
+      {
+        "text": "Guardar una etiqueta DeploymentDate",
+        "rationale": "La fecha distingue el momento de despliegue, sin identificar al responsable actual."
+      },
+      {
+        "text": "Mantener una etiqueta Owner con el equipo responsable",
+        "rationale": "La etiqueta vincula explícitamente el recurso con el equipo que lo mantiene."
+      },
+      {
+        "text": "Usar el valor Environment=Production",
+        "rationale": "El entorno informa de la función del recurso, pero puede incluir activos de muchos equipos."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Propósito de las etiquetas",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/7-describe-purpose-of-tags"
+      }
+    ]
+  },
+  {
+    "id": "governance-39",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Clasificación de datos",
+    "prompt": "Una organización quiere localizar columnas que parecen contener identificadores personales en sus orígenes registrados. ¿Qué función se orienta a reconocer ese tipo de contenido?",
+    "options": [
+      {
+        "text": "Clasificación por etiquetas de Azure Resource Manager",
+        "rationale": "Las etiquetas de recursos describen el recurso completo y no identifican datos personales en columnas."
+      },
+      {
+        "text": "Linaje de Microsoft Purview",
+        "rationale": "El linaje describe relaciones y transformaciones entre activos."
+      },
+      {
+        "text": "Clasificación de datos de Microsoft Purview",
+        "rationale": "Purview puede clasificar información sensible durante el examen de orígenes compatibles."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Gobernanza de datos con Microsoft Purview",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview"
+      }
+    ]
+  },
+  {
+    "id": "governance-40",
+    "set": 3,
+
+    "domain": "governance",
+    "skill": "Iniciativas de directivas",
+    "prompt": "Un equipo quiere asignar juntas varias reglas de seguridad y cumplimiento y revisar su cumplimiento como un conjunto. ¿Qué objeto de Azure Policy crea?",
+    "options": [
+      {
+        "text": "Un parámetro de definición",
+        "rationale": "Un parámetro permite configurar valores de una definición o iniciativa, pero no actúa como un conjunto de reglas."
+      },
+      {
+        "text": "Una excepción de directiva",
+        "rationale": "Una excepción representa un recurso o ámbito exento por un motivo determinado."
+      },
+      {
+        "text": "Un bloqueo de grupo de recursos",
+        "rationale": "Un bloqueo restringe escrituras o borrados y no agrupa definiciones de directiva."
+      },
+      {
+        "text": "Una iniciativa",
+        "rationale": "La iniciativa reúne varias definiciones de Azure Policy para facilitar su asignación y seguimiento."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Iniciativas de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/azure/governance/policy/concepts/initiative-definition-structure"
+      },
+      {
+        "label": "Propósito de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/3-describe-purpose-azure-policy"
+      }
+    ]
+  },
+  {
+    "id": "governance-41",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Herencia de bloqueos",
+    "prompt": "Se aplica CanNotDelete al grupo de recursos de un servicio. Después se agrega a ese grupo una cuenta de almacenamiento sin configurar un bloqueo en la cuenta. ¿Qué protección tiene la cuenta?",
+    "options": [
+      {
+        "text": "Hereda la protección contra eliminación del grupo",
+        "rationale": "El bloqueo del ámbito principal se aplica también a los recursos que contiene, incluidos los agregados más tarde."
+      },
+      {
+        "text": "Queda protegida solo si existía cuando se creó el bloqueo",
+        "rationale": "Los recursos nuevos en el grupo también reciben la protección del ámbito principal."
+      },
+      {
+        "text": "Recibe un bloqueo ReadOnly propio",
+        "rationale": "El bloqueo heredado conserva su tipo, que en este caso permite cambios administrativos."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Bloqueos de Azure Resource Manager",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/lock-resources"
+      }
+    ]
+  },
+  {
+    "id": "governance-42",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Opciones de shell",
+    "prompt": "Dos técnicos van a usar Azure Cloud Shell. Uno mantiene scripts en Bash y el otro trabaja en una consola de PowerShell. ¿Qué dos opciones de entorno ofrece Cloud Shell? Selecciona dos.",
+    "options": [
+      {
+        "text": "Símbolo del sistema de Windows",
+        "rationale": "Cloud Shell no ofrece cmd.exe como entorno seleccionable."
+      },
+      {
+        "text": "Bash",
+        "rationale": "Cloud Shell tiene un entorno Bash para comandos y scripts."
+      },
+      {
+        "text": "Consola de consultas KQL",
+        "rationale": "KQL se usa para consultar datos en herramientas como Log Analytics, no como entorno de Cloud Shell."
+      },
+      {
+        "text": "PowerShell",
+        "rationale": "Cloud Shell también ofrece PowerShell como entorno interactivo."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Azure Cloud Shell",
+        "url": "https://learn.microsoft.com/es-es/azure/cloud-shell/overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-43",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Cumplimiento de servidores híbridos",
+    "prompt": "Un servidor Linux local ya está conectado mediante Azure Arc. El equipo quiere evaluar con Azure Policy la configuración de su sistema operativo, además de las propiedades visibles en ARM. ¿Qué capacidad se dirige a esa evaluación?",
+    "options": [
+      {
+        "text": "Azure Resource Health",
+        "rationale": "Resource Health indica el estado operativo de recursos individuales y no comprueba los ajustes internos de un sistema operativo."
+      },
+      {
+        "text": "Azure Machine Configuration",
+        "rationale": "Esta capacidad de Azure Policy puede auditar configuraciones dentro de máquinas compatibles de Azure y de servidores habilitados para Arc."
+      },
+      {
+        "text": "Un bloqueo ReadOnly",
+        "rationale": "El bloqueo restringe cambios en el plano de administración del recurso representado en Azure y no comprueba su configuración interna."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Azure Machine Configuration",
+        "url": "https://learn.microsoft.com/es-es/azure/governance/machine-configuration/overview"
+      },
+      {
+        "label": "Azure Arc",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-arc/overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-44",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Dependencias del despliegue",
+    "prompt": "Una plantilla ARM declara que un recurso depende de otro y que un tercero es independiente de ambos. ¿Cómo puede resolverlo ARM?",
+    "options": [
+      {
+        "text": "Los crea en el orden visual exacto del archivo",
+        "rationale": "La posición en el JSON no obliga a ARM a desplegar los recursos en ese orden."
+      },
+      {
+        "text": "Lanza todos los recursos antes de evaluar dependencias",
+        "rationale": "ARM tiene en cuenta dependencias para evitar crear un recurso antes de sus requisitos."
+      },
+      {
+        "text": "Requiere dividir siempre la plantilla en tres despliegues manuales",
+        "rationale": "Las dependencias se pueden gestionar dentro de la misma plantilla."
+      },
+      {
+        "text": "Respeta el orden de la dependencia y puede desplegar en paralelo el recurso independiente",
+        "rationale": "ARM ordena recursos dependientes y puede ejecutar en paralelo los que no dependen entre sí."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "ARM, plantillas e infraestructura como código",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates"
+      },
+      {
+        "label": "Introducción a las plantillas ARM",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-45",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Parámetros de ARM",
+    "prompt": "Una plantilla debe desplegar el mismo diseño en pruebas y producción, con un tamaño elegido en cada ejecución. ¿Dónde se define el tamaño como dato de entrada?",
+    "options": [
+      {
+
+        "text": "En un parámetro de la plantilla ARM",
+        "rationale": "El parámetro permite proporcionar un valor que la plantilla usa al desplegar."
+      },
+      {
+        "text": "En la sección de salidas",
+        "rationale": "Las salidas devuelven información después del despliegue."
+      },
+      {
+        "text": "En el nombre del archivo JSON",
+        "rationale": "El nombre del archivo no proporciona por sí mismo un valor a un campo de la plantilla."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Parámetros de plantillas ARM",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/parameters"
+      }
+    ]
+  },
+  {
+    "id": "governance-46",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Ámbito de recomendaciones",
+    "prompt": "Una responsable de producción abre Advisor y ve sugerencias de varias aplicaciones en la misma suscripción. Cada aplicación tiene su propio grupo de recursos. ¿Qué filtro limita la revisión a la aplicación que administra?",
+    "options": [
+      {
+        "text": "Filtrar por categoría de rendimiento",
+        "rationale": "La categoría limita el tipo de mejora, pero puede incluir cualquier aplicación en el ámbito actual."
+      },
+      {
+        "text": "Filtrar por el grupo de recursos de su aplicación",
+        "rationale": "Advisor permite filtrar las recomendaciones por grupo de recursos y así enfocar la revisión en ese conjunto."
+      },
+      {
+        "text": "Filtrar por toda la suscripción",
+        "rationale": "La suscripción incluye los grupos de recursos de las demás aplicaciones."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Recomendaciones de Azure Advisor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/2-describe-purpose-of-azure-advisor"
+      }
+    ]
+  },
+  {
+    "id": "governance-47",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Estado de un recurso",
+    "prompt": "Una sola máquina virtual presenta indisponibilidad y el equipo quiere saber si Azure informa de un problema de plataforma para esa instancia. ¿Qué vista ofrece el detalle específico?",
+    "options": [
+      {
+        "text": "Azure Status",
+        "rationale": "Azure Status informa de problemas de servicio a gran escala, no de una instancia determinada."
+      },
+      {
+        "text": "Service Health en la vista de incidentes regionales",
+        "rationale": "Esta vista presenta eventos relevantes para servicios y regiones, con un ámbito más amplio que una instancia."
+      },
+      {
+        "text": "Resource Health",
+        "rationale": "Resource Health muestra la disponibilidad del recurso concreto y el contexto de los problemas de plataforma conocidos."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Vistas de Azure Service Health",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/3-describe-azure-service-health"
+      },
+      {
+        "label": "Resource Health",
+        "url": "https://learn.microsoft.com/es-es/azure/service-health/resource-health-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-48",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Consulta y almacenamiento de registros",
+    "prompt": "¿Qué diferencia hay entre Log Analytics y un área de trabajo de Log Analytics?",
+    "options": [
+      {
+        "text": "El área de trabajo envía notificaciones y Log Analytics define umbrales",
+        "rationale": "Las alertas y los grupos de acciones cubren esas funciones."
+      },
+      {
+        "text": "Log Analytics almacena métricas y el área de trabajo compila plantillas",
+        "rationale": "El área de trabajo almacena registros y las plantillas se gestionan mediante ARM."
+      },
+      {
+        "text": "Los dos nombres identifican la herramienta de consulta",
+        "rationale": "El área de trabajo y la interfaz de consulta son componentes distintos."
+      },
+      {
+        "text": "El área de trabajo almacena registros y Log Analytics permite consultarlos",
+        "rationale": "El área de trabajo contiene tablas de datos y la herramienta Log Analytics ejecuta consultas sobre esos datos."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Áreas de trabajo de Log Analytics",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/logs/log-analytics-workspace-overview"
+      },
+      {
+        "label": "Información general de Log Analytics",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/logs/log-analytics-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-49",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Alertas basadas en registros",
+    "prompt": "El equipo necesita abrir una alerta cuando una consulta cuente más de diez errores con un código concreto en los registros de varios servicios, aunque no exista una métrica para ese código. ¿Qué tipo de alerta debe usar?",
+    "options": [
+      {
+        "text": "Una alerta de consulta de registros",
+        "rationale": "La regla ejecuta una consulta sobre los registros y comprueba la condición configurada en el resultado."
+      },
+      {
+        "text": "Una alerta presupuestaria",
+        "rationale": "El presupuesto comprueba cargos reales o previstos, independientemente del código de error."
+      },
+      {
+        "text": "Una alerta de Azure Service Health",
+        "rationale": "La alerta de Service Health se activa por eventos de la plataforma, no por consultas a registros de la aplicación."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Alertas de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/alerts/alerts-overview"
+      },
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      }
+    ]
+  },
+  {
+    "id": "governance-50",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Pruebas sintéticas",
+    "prompt": "Una intranet publica un punto de comprobación accesible para los servicios de prueba. Durante la noche casi nadie entra y el equipo quiere detectar si la URL deja de responder. ¿Qué configura?",
+    "options": [
+      {
+        "text": "Un gráfico de usuarios activos",
+        "rationale": "Con tráfico escaso, el gráfico no distingue entre una caída del sitio y la ausencia de visitas."
+      },
+      {
+        "text": "Una prueba de disponibilidad en Application Insights",
+        "rationale": "La prueba envía solicitudes sintéticas de forma periódica aunque no haya tráfico real."
+      },
+      {
+        "text": "Una etiqueta de prioridad en App Service",
+        "rationale": "La etiqueta documenta la importancia del servicio, pero no comprueba si la URL responde."
+      }
+    ],
+    "correct": [
+      1
+
+    ],
+    "sources": [
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      },
+      {
+        "label": "Application Insights",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/app/app-insights-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-51",
+    "set": 3,
+    "domain": "governance",
+    "skill": "Visualización de métricas",
+    "prompt": "Una ingeniera quiere comparar visualmente la evolución de dos series numéricas ya disponibles durante las últimas seis horas. ¿Qué función está pensada para seleccionar métricas y graficarlas por intervalo?",
+    "options": [
+      {
+        "text": "Log Analytics para consultar los mensajes de error",
+        "rationale": "Es una herramienta de consulta para registros y el escenario ya dispone de series de métricas."
+      },
+      {
+        "text": "Registro de actividad",
+        "rationale": "Registra operaciones administrativas y no presenta las series de rendimiento solicitadas."
+      },
+      {
+        "text": "Explorador de métricas de Azure Monitor",
+        "rationale": "Permite seleccionar métricas, elegir un intervalo y observar sus series temporales en un gráfico."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Explorador de métricas",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/metrics/analyze-metrics"
+      },
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      }
+    ]
+  },
+  {
+    "id": "governance-52",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Costos de Marketplace",
+    "prompt": "Una empresa sustituye una imagen base de máquina virtual por una oferta de pago de un tercero en Azure Marketplace. Mantiene el mismo tamaño y número de horas. ¿Qué cargo debe incorporar a su estimación?",
+    "options": [
+      {
+        "text": "El costo de crear un grupo de recursos adicional",
+        "rationale": "Un grupo de recursos organiza activos y no es la licencia del producto."
+      },
+      {
+        "text": "Un cargo por usar las etiquetas de la nueva imagen",
+        "rationale": "Las etiquetas son metadatos y no explican el precio que define el proveedor."
+      },
+      {
+        "text": "El costo de volver a crear la suscripción",
+        "rationale": "Comprar una oferta de Marketplace no obliga a volver a crear la suscripción."
+      },
+      {
+        "text": "El precio del software o servicio de terceros según la oferta",
+        "rationale": "Algunas ofertas se cobran además de la infraestructura de Azure que utilizan."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Factores del costo de Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure"
+      }
+    ]
+  },
+  {
+    "id": "governance-53",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Hipótesis de consumo",
+    "prompt": "En una estimación de pago por uso se presupuestaron 24 horas diarias de cómputo para una máquina de prácticas. Se confirmó que solo funcionará ocho horas al día y quedará desasignada el resto. ¿Cómo debe actualizarse la partida de cómputo manteniendo iguales el tamaño y la región?",
+    "options": [
+      {
+        "text": "Introducir las horas previstas de ejecución para el período",
+        "rationale": "La partida de cómputo debe reflejar el número de horas que la capacidad estará asignada."
+      },
+      {
+        "text": "Mantener las 24 horas diarias porque la suscripción sigue activa",
+        "rationale": "La actividad de la suscripción no implica que la máquina siga consumiendo cómputo cuando se desasigna."
+      },
+      {
+        "text": "Cambiar de región para representar el horario",
+        "rationale": "La región modifica las tarifas aplicables, pero no representa las horas previstas."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Calculadora de precios de Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/3-compare-pricing-total-cost-of-ownership-calculators"
+      }
+    ]
+  },
+  {
+    "id": "governance-54",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Exportación de costos",
+    "prompt": "El área de compras quiere que un proceso programado deje periódicamente los datos de costo en una cuenta de almacenamiento para su análisis. ¿Qué función de Cost Management encaja?",
+    "options": [
+      {
+        "text": "Guardar una estimación de precios",
+        "rationale": "Una estimación guarda hipótesis de costos antes del uso y no entrega periódicamente los datos incurridos."
+      },
+      {
+        "text": "Crear una exportación programada de costos",
+        "rationale": "La exportación puede generar de forma programada conjuntos de datos de costos en el almacenamiento configurado."
+      },
+      {
+        "text": "Activar una alerta presupuestaria",
+        "rationale": "La alerta avisa al alcanzar un umbral y no exporta periódicamente los datos de costo."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Exportación de datos de costos",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/tutorial-improved-exports"
+      }
+    ]
+  },
+  {
+    "id": "governance-55",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Seguridad de metadatos",
+    "prompt": "Alguien propone guardar un token de acceso en la etiqueta ApiToken de una cuenta de almacenamiento. ¿Qué propiedad de las etiquetas hace inadecuada la propuesta?",
+    "options": [
+      {
+        "text": "Azure lo rota al cambiar el ciclo de facturación",
+        "rationale": "Las etiquetas no administran el ciclo de vida de credenciales."
+      },
+      {
+        "text": "El token solo será visible para quienes sean propietarios de la cuenta de almacenamiento",
+        "rationale": "Las etiquetas pueden aparecer en superficies de administración e informes de costos con distintos lectores."
+      },
+      {
+        "text": "Las etiquetas se almacenan como texto sin formato y pueden aparecer en informes",
+        "rationale": "Las etiquetas son metadatos administrativos y no ofrecen las garantías de un almacén de secretos."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Etiquetas de recursos",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/tag-resources"
+      }
+    ]
+  },
+  {
+    "id": "governance-56",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Gobernanza multinube de datos",
+    "prompt": "Una adquisición deja a la organización con datos en bases de Azure y en orígenes locales y de otro proveedor. ¿Qué dos resultados aporta la gobernanza unificada de datos de Purview cuando esos orígenes son compatibles? Selecciona dos.",
+    "options": [
+      {
+        "text": "Un mapa del patrimonio de datos que cubre distintos orígenes",
+        "rationale": "Purview reúne metadatos de los orígenes admitidos en una vista unificada."
+
+      },
+      {
+        "text": "Una copia automática de todos los datos en una base de Azure",
+        "rationale": "El mapa reúne información sobre activos, sin migrar su contenido a una base de datos central."
+      },
+      {
+        "text": "El cierre de suscripciones sin información sensible",
+        "rationale": "La información de gobernanza de datos no cancela suscripciones."
+      },
+      {
+        "text": "Una forma de buscar activos de datos para su reutilización",
+        "rationale": "El catálogo facilita el descubrimiento de activos incluso cuando se almacenan en plataformas distintas."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Gobernanza de datos con Microsoft Purview",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview"
+      },
+      {
+        "label": "Microsoft Purview",
+        "url": "https://learn.microsoft.com/es-es/purview/purview"
+      }
+    ]
+  },
+  {
+    "id": "governance-57",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Ámbito de una directiva",
+    "prompt": "Una organización gestiona veinte suscripciones. Seis están en el grupo de administración Investigación y son las únicas que deben quedar cubiertas por una regla. ¿En qué ámbito conviene asignarla una vez?",
+    "options": [
+      {
+        "text": "En el grupo de administración Investigación",
+        "rationale": "La asignación en ese grupo se evalúa sobre los recursos aplicables de las suscripciones descendientes."
+      },
+      {
+        "text": "En el grupo de administración raíz",
+        "rationale": "La raíz abarca también las suscripciones que deben quedar fuera."
+      },
+      {
+        "text": "En un grupo de recursos cualquiera de Investigación",
+        "rationale": "Un único grupo de recursos no abarca seis suscripciones."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Asignaciones y ámbito de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/azure/governance/policy/concepts/assignment-structure"
+      },
+      {
+        "label": "Propósito de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/3-describe-purpose-azure-policy"
+      }
+    ]
+  },
+  {
+    "id": "governance-58",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Plano de control y de datos",
+    "prompt": "Una cuenta de almacenamiento tiene un bloqueo CanNotDelete. Un operador autorizado para administrar blobs pregunta si ese bloqueo protege los blobs individualmente. ¿Cuál es la respuesta correcta?",
+    "options": [
+      {
+        "text": "Protege tanto la cuenta como todos sus blobs frente al borrado",
+        "rationale": "El bloqueo de ARM no intercepta las eliminaciones de blobs realizadas en el plano de datos."
+      },
+      {
+        "text": "Protege la eliminación administrativa de la cuenta, pero no las operaciones de borrado de blobs en el plano de datos",
+        "rationale": "Las protecciones de gestión del recurso y las operaciones sobre sus datos pertenecen a planos diferentes."
+      },
+      {
+        "text": "Protege los blobs siempre que se usen herramientas de línea de comandos",
+        "rationale": "El plano de la operación determina la protección, independientemente de la interfaz usada."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Bloqueos de Azure Resource Manager",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/lock-resources"
+      }
+    ]
+  },
+  {
+    "id": "governance-59",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Identidad de Cloud Shell",
+    "prompt": "Una analista abre Cloud Shell desde su sesión de Azure y trata de listar recursos. ¿Qué determina qué recursos puede consultar con esa identidad?",
+    "options": [
+      {
+        "text": "La ubicación de su navegador",
+        "rationale": "La ubicación del navegador no concede acceso a los recursos."
+      },
+      {
+        "text": "El hecho de estar usando Bash",
+        "rationale": "El entorno de comandos no cambia las autorizaciones de la cuenta."
+      },
+      {
+        "text": "Los permisos de su identidad de Azure",
+        "rationale": "Cloud Shell se autentica con la identidad de Azure correspondiente y conserva sus permisos."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Azure Cloud Shell",
+        "url": "https://learn.microsoft.com/es-es/azure/cloud-shell/overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-60",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Automatización con la CLI",
+    "prompt": "Un operador repite cada viernes la misma consulta administrativa de Azure y quiere que el proceso guarde la salida usando su script de Bash. ¿Qué enfoque encaja?",
+    "options": [
+      {
+        "text": "Exportar una captura del portal de forma manual cada viernes",
+        "rationale": "La captura requiere interacción manual y produce una imagen en vez de salida del comando."
+      },
+      {
+        "text": "Escribir un presupuesto que liste los recursos",
+        "rationale": "Un presupuesto evalúa gasto y no ejecuta tareas de inventario semanales."
+      },
+      {
+        "text": "Declarar los recursos en un archivo JSON de despliegue para exportar la consulta",
+        "rationale": "Una plantilla de despliegue describe el estado deseado de los recursos, no una tarea repetida de consulta."
+      },
+      {
+        "text": "Incorporar un comando de Azure CLI al script",
+        "rationale": "La CLI puede invocarse desde Bash y su salida se puede guardar con las herramientas del script."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Herramientas para interactuar con Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/2-describe-interacting-azure"
+      }
+    ]
+  },
+  {
+    "id": "governance-61",
+    "set": 4,
+    "domain": "governance",
+    "skill": "SQL Server híbrido",
+    "prompt": "Una empresa quiere incorporar instancias existentes de SQL Server en sus instalaciones a la administración híbrida de Azure. ¿Qué opción se orienta a esas instancias?",
+    "options": [
+      {
+        "text": "SQL Server habilitado para Azure Arc",
+        "rationale": "Esta opción incorpora instancias de SQL Server externas al ámbito de administración de Azure."
+      },
+      {
+        "text": "Azure SQL Database con una base recién creada",
+        "rationale": "Esta opción aprovisiona una base administrada en Azure y no conecta por sí misma la instancia existente."
+      },
+      {
+        "text": "Kubernetes habilitado para Azure Arc",
+        "rationale": "Esta opción conecta clústeres de Kubernetes y no se orienta al registro de una instancia de SQL Server."
+      }
+    ],
+    "correct": [
+      0
+    ],
+
+    "sources": [
+      {
+        "label": "Propósito de Azure Arc",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/3-describe-purpose-of-azure-arc"
+      },
+      {
+        "label": "Azure Arc",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-arc/overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-62",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Reutilización modular",
+    "prompt": "Cuatro soluciones emplean el mismo diseño de red. Mantener cuatro copias completas de ese diseño ocasiona divergencias. ¿Qué técnica de plantillas ARM centraliza su definición?",
+    "options": [
+      {
+        "text": "Duplicar el JSON en cada solución",
+        "rationale": "Mantiene varias copias que pueden evolucionar de forma distinta."
+      },
+      {
+        "text": "Extraer el diseño común a una plantilla reutilizable que las soluciones referencien",
+        "rationale": "Las plantillas vinculadas permiten reutilizar componentes definidos por separado."
+      },
+      {
+        "text": "Mantener solo el nombre de la red como variable",
+        "rationale": "Compartir una convención de nombre no centraliza todas las propiedades del diseño."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Introducción a las plantillas ARM",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/overview"
+      },
+      {
+        "label": "ARM, plantillas e infraestructura como código",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates"
+      }
+    ]
+  },
+  {
+    "id": "governance-63",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Salidas de ARM",
+    "prompt": "Una canalización despliega una dirección IP pública y el siguiente paso necesita el valor que devolvió el despliegue. ¿Qué sección de la plantilla se usa para exponerlo?",
+    "options": [
+      {
+        "text": "Parámetros",
+        "rationale": "Los parámetros proporcionan datos de entrada al despliegue."
+      },
+      {
+        "text": "Recursos",
+        "rationale": "La sección de recursos define lo que se va a desplegar."
+      },
+      {
+        "text": "Salidas",
+        "rationale": "La sección de salidas devuelve valores calculados durante el despliegue para que un consumidor pueda usarlos después."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Salidas de plantillas ARM",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/outputs"
+      }
+    ]
+  },
+  {
+    "id": "governance-64",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Excelencia operativa",
+    "prompt": "Un equipo quiere revisar únicamente las sugerencias de Advisor para mejorar sus procesos de operación y despliegue. ¿Qué categoría elige?",
+    "options": [
+      {
+        "text": "Confiabilidad",
+        "rationale": "La confiabilidad se centra en disponibilidad y recuperación de las cargas."
+      },
+      {
+        "text": "Costo",
+        "rationale": "La categoría de costo se orienta a reducir el gasto."
+      },
+      {
+        "text": "Rendimiento",
+        "rationale": "La categoría de rendimiento propone cambios que mejoran la capacidad de respuesta."
+      },
+      {
+        "text": "Excelencia operativa",
+        "rationale": "Esta categoría abarca mejoras en los procesos y flujos de trabajo de operación y despliegue."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Recomendaciones de Azure Advisor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/2-describe-purpose-of-azure-advisor"
+      }
+    ]
+  },
+  {
+    "id": "governance-65",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Mantenimiento planeado",
+    "prompt": "El equipo de operaciones quiere conocer con antelación los mantenimientos anunciados por Microsoft que pueden afectar a los servicios que utiliza. ¿Qué señal de Service Health debería seleccionar para recibir esos avisos?",
+    "options": [
+      {
+        "text": "Mantenimiento planeado",
+        "rationale": "Este evento identifica trabajos previstos de la plataforma que pueden afectar a servicios o regiones relevantes."
+      },
+      {
+        "text": "Problemas de servicio",
+        "rationale": "Estos eventos informan de incidencias de Azure que se están produciendo o que ya se han producido."
+      },
+      {
+        "text": "Avisos de estado",
+        "rationale": "Estos avisos aportan información sobre cambios y recomendaciones, mientras que los trabajos programados se publican en su categoría específica."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Vistas de Azure Service Health",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/3-describe-azure-service-health"
+      }
+    ]
+  },
+  {
+    "id": "governance-66",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Auditoría de cambios",
+    "prompt": "Una subred desapareció ayer y el equipo necesita verificar qué identidad realizó la operación administrativa de eliminación. ¿Qué consulta primero?",
+    "options": [
+      {
+        "text": "La experiencia de Azure Advisor",
+        "rationale": "Advisor sugiere mejoras a partir del entorno y no conserva el historial administrativo necesario para atribuir la eliminación."
+      },
+      {
+        "text": "El registro de actividad de Azure Monitor",
+        "rationale": "El registro de actividad contiene operaciones del plano de administración e información del iniciador."
+      },
+      {
+        "text": "Los resultados de una prueba de disponibilidad de Application Insights",
+        "rationale": "Las pruebas comprueban si responde un punto de acceso y no indican quién eliminó la subred."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Registro de actividad de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/fundamentals/activity-log"
+      }
+    ]
+  },
+  {
+    "id": "governance-67",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Componentes de una alerta",
+    "prompt": "Una alerta supervisaba correctamente una cuenta de almacenamiento. Tras un cambio, examina por error otra cuenta. ¿Qué parte de la regla se debe corregir para que vuelva a observar el recurso original?",
+    "options": [
+      {
+        "text": "La lista de correos del grupo de acciones",
+        "rationale": "La lista controla quién recibe los avisos, no qué recurso se examina."
+      },
+
+      {
+        "text": "El criterio de severidad",
+        "rationale": "La severidad clasifica la importancia de las alertas, no el destino bajo supervisión."
+      },
+      {
+        "text": "El ámbito de la regla",
+        "rationale": "El ámbito de una regla indica los recursos que se supervisan."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Alertas de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/alerts/alerts-overview"
+      },
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      }
+    ]
+  },
+  {
+    "id": "governance-68",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Telemetría de uso",
+    "prompt": "Un equipo quiere saber si la adopción de una aplicación web crece con el tiempo. ¿Qué datos de Application Insights ayudan directamente a observar ese cambio?",
+    "options": [
+      {
+        "text": "La ocupación de un disco administrado",
+        "rationale": "La ocupación de almacenamiento no mide cuántas personas usan la aplicación."
+      },
+      {
+        "text": "Los resultados de un chequeo sintético aislado",
+        "rationale": "La prueba sintética indica disponibilidad, incluso si ningún usuario real usa la aplicación."
+      },
+      {
+        "text": "Los cambios de configuración de Azure registrados por ARM",
+        "rationale": "El registro de cambios administrativos no mide el uso de la aplicación."
+      },
+      {
+        "text": "El recuento de usuarios y las tendencias de sesiones",
+        "rationale": "Estas señales describen la actividad de las personas y permiten seguir la evolución del uso."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      },
+      {
+        "label": "Application Insights",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/app/app-insights-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-69",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Compromisos de costo",
+    "prompt": "El consumo de cómputo de una organización es estable en gasto por hora, pero varía entre varios servicios aptos. Acepta un compromiso plurianual y quiere conservar flexibilidad en el uso. ¿Qué modalidad responde mejor?",
+    "options": [
+      {
+        "text": "Plan de ahorro de Azure para proceso",
+        "rationale": "El plan aplica descuentos al uso de proceso apto a cambio de un compromiso de gasto por hora, sin fijar un único tipo de recurso."
+      },
+      {
+        "text": "Reservas ajustadas a una configuración de recurso concreta",
+        "rationale": "Las reservas descuentan el consumo que coincide con sus condiciones y son útiles cuando las necesidades de recursos son estables."
+      },
+      {
+        "text": "Pago por uso sin compromiso",
+        "rationale": "El pago por uso ofrece flexibilidad, pero no aplica el descuento ligado al compromiso que acepta la organización."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Opciones de optimización del costo",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/7a-describe-cost-optimization-options"
+      },
+      {
+        "label": "Factores del costo de Azure",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure"
+      }
+    ]
+  },
+  {
+    "id": "governance-70",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Capacidad interrumpible",
+    "prompt": "Un proyecto renderiza escenas por lotes y conserva puntos de control para retomar tareas si se pierde una máquina. ¿Qué opción usa capacidad sobrante de Azure a un precio reducido y admite que Microsoft la recupere?",
+    "options": [
+      {
+        "text": "Plan de ahorro para proceso",
+        "rationale": "Su descuento se basa en un compromiso de gasto, sin el mecanismo de recuperación de capacidad propio de Spot."
+      },
+      {
+        "text": "Máquinas virtuales Spot de Azure",
+        "rationale": "Spot aprovecha capacidad sin usar y las máquinas pueden ser desalojadas si Azure recupera esa capacidad."
+      },
+      {
+        "text": "Reservas de Azure",
+        "rationale": "Una reserva ofrece un descuento al uso coincidente mediante un compromiso, pero no usa el mecanismo de desalojo de Spot."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Opciones de optimización del costo",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/7a-describe-cost-optimization-options"
+      }
+    ]
+  },
+  {
+    "id": "governance-71",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Etiquetas en los registros de uso",
+    "prompt": "Finanzas habilita la herencia de etiquetas de Cost Management para facilitar la imputación del gasto. ¿Qué dos afirmaciones describen el cambio? Selecciona dos.",
+    "options": [
+      {
+        "text": "La herencia crea etiquetas visibles al abrir el recurso en Azure Portal",
+        "rationale": "Esta característica afecta a datos de facturación y no modifica las etiquetas del recurso."
+      },
+      {
+        "text": "Los registros de uso pueden incorporar etiquetas de la suscripción o el grupo de recursos",
+        "rationale": "La función enriquece los datos de costos para permitir su agrupación y asignación."
+      },
+      {
+        "text": "Las etiquetas heredadas impiden cambios de configuración",
+        "rationale": "Las restricciones sobre operaciones administrativas corresponden a controles como los bloqueos, no a las etiquetas de facturación."
+      },
+      {
+        "text": "Las etiquetas heredadas pueden servir para agrupar costos por departamento",
+        "rationale": "Una etiqueta de facturación que identifica al departamento se puede utilizar al agrupar los datos de costos."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Herencia de etiquetas en Cost Management",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/enable-tag-inheritance"
+      },
+      {
+        "label": "Etiquetas de recursos",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/tag-resources"
+      }
+    ]
+  },
+  {
+    "id": "governance-72",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Alcance del análisis de costos",
+    "prompt": "Una suscripción alberga varios proyectos que ocupan grupos de recursos distintos. Finanzas quiere ver únicamente el gasto de un grupo durante el ciclo en curso. ¿Qué ajuste delimita el análisis?",
+    "options": [
+      {
+        "text": "Cambiar el grupo al mostrar el panel compartido de otro equipo",
+        "rationale": "Un panel compartido no modifica por sí mismo el ámbito o el filtro del análisis de costos."
+      },
+      {
+        "text": "Cambiar la moneda de visualización del informe",
+        "rationale": "La moneda cambia la representación de los importes, no los recursos incluidos."
+      },
+      {
+
+        "text": "Seleccionar el ámbito o filtro del grupo de recursos dentro de Análisis de costos",
+        "rationale": "El ámbito o filtro delimita los datos mostrados al grupo de interés durante el período seleccionado."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Análisis de costos",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/quick-acm-cost-analysis"
+      }
+    ]
+  },
+  {
+    "id": "governance-73",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Gobernanza del dato y del recurso",
+    "prompt": "Una auditoría pide que el equipo de datos mantenga un catálogo consultable y que el equipo de infraestructura compruebe si sus máquinas cumplen un estándar de configuración. ¿Cuál es la asignación correcta?",
+    "options": [
+      {
+        "text": "Azure Policy para ambos controles",
+        "rationale": "Azure Policy evalúa propiedades de recursos de Azure y no mantiene un catálogo de activos de datos."
+      },
+      {
+        "text": "Azure Policy para crear el catálogo y Purview para evaluar las máquinas",
+        "rationale": "Catalogar activos de datos es una capacidad de Purview. Azure Policy evalúa configuraciones de recursos."
+      },
+      {
+        "text": "Bloqueos para crear el catálogo y Azure Policy para evaluar las máquinas",
+        "rationale": "Los bloqueos limitan operaciones administrativas y no catalogan los activos de datos."
+      },
+      {
+        "text": "Microsoft Purview para mantener el catálogo y Azure Policy para evaluar las máquinas",
+        "rationale": "Purview permite catalogar los activos de datos para que el equipo pueda encontrarlos. Azure Policy compara la configuración de los recursos con un estándar."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Gobernanza de datos con Microsoft Purview",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview"
+      },
+      {
+        "label": "Microsoft Purview",
+        "url": "https://learn.microsoft.com/es-es/purview/purview"
+      }
+    ]
+  },
+  {
+    "id": "governance-74",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Corrección de recursos existentes",
+    "prompt": "Una directiva asignada con efecto Modify debe agregar una etiqueta. Algunas cuentas de almacenamiento preexistentes aparecen como no conformes. ¿Qué acción aplica la corrección a esos recursos sin esperar nuevas solicitudes de actualización?",
+    "options": [
+      {
+        "text": "Crear una tarea de corrección para los recursos afectados, con la identidad y permisos necesarios",
+        "rationale": "La tarea realiza el cambio sobre recursos existentes mediante la identidad administrada asociada a la asignación."
+      },
+      {
+        "text": "Cambiar el efecto a Audit y esperar el próximo informe",
+        "rationale": "Audit señala recursos no conformes, pero no escribe la etiqueta."
+      },
+      {
+        "text": "Asignar CanNotDelete a las cuentas",
+        "rationale": "La restricción de borrado no aplica la modificación de la directiva."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Corrección con Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/azure/governance/policy/how-to/remediate-resources"
+      },
+      {
+        "label": "Efectos de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/azure/governance/policy/concepts/effect-basics"
+      }
+    ]
+  },
+  {
+    "id": "governance-75",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Bloqueos y autorización",
+    "prompt": "Una persona con un rol que permite cambiar la configuración de una red encuentra un bloqueo ReadOnly en esa red. ¿Qué decisión toma Azure ante la edición?",
+    "options": [
+      {
+        "text": "Permite el cambio porque el acceso se asignó antes que el bloqueo",
+        "rationale": "El momento de la asignación del rol no invalida el bloqueo."
+      },
+      {
+        "text": "Impide el cambio mientras el bloqueo se aplique",
+        "rationale": "El bloqueo restringe operaciones administrativas incluso cuando un rol las autoriza."
+      },
+      {
+        "text": "Permite el cambio si la persona usa PowerShell",
+        "rationale": "Las interfaces de administración están sujetas a la misma restricción del recurso."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Bloqueos de Azure Resource Manager",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/lock-resources"
+      }
+    ]
+  },
+  {
+    "id": "governance-76",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Persistencia en Cloud Shell",
+    "prompt": "Una operadora quiere conservar sus archivos de trabajo entre sesiones de Azure Cloud Shell. ¿Qué modalidad debe utilizar?",
+    "options": [
+      {
+        "text": "Una sesión efímera en la misma pestaña",
+        "rationale": "Una sesión efímera no conserva los archivos al finalizar."
+      },
+      {
+        "text": "Una sesión nueva en PowerShell sin cuenta de almacenamiento",
+        "rationale": "Cambiar de shell no proporciona almacenamiento persistente."
+      },
+      {
+        "text": "Una sesión con almacenamiento persistente mediante un recurso compartido de Azure Files",
+        "rationale": "El recurso compartido permite recuperar los archivos guardados al comenzar otra sesión."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Azure Cloud Shell",
+        "url": "https://learn.microsoft.com/es-es/azure/cloud-shell/overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-77",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Accesibilidad en el portal",
+    "prompt": "Una técnica quiere seguir usando la interfaz gráfica para administrar Azure y ajustar la experiencia visual desde el navegador. ¿Qué característica conviene consultar?",
+    "options": [
+      {
+        "text": "Elegir el entorno Bash predeterminado",
+        "rationale": "La elección del shell afecta a la terminal interactiva, no a la presentación de la interfaz gráfica."
+      },
+      {
+        "text": "Cambiar el formato de salida de Azure CLI",
+        "rationale": "Esto cambia la salida textual de un comando y no modifica el portal."
+      },
+      {
+        "text": "Crear una plantilla ARM con otro esquema JSON",
+        "rationale": "El esquema valida la definición de infraestructura y no configura la apariencia del portal."
+      },
+      {
+        "text": "La configuración de apariencia y accesibilidad de Azure Portal",
+        "rationale": "El portal admite ajustes de apariencia en la experiencia web de administración."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Azure Portal",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-portal/azure-portal-overview"
+      }
+    ]
+  },
+
+  {
+    "id": "governance-78",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Ubicaciones personalizadas de Arc",
+    "prompt": "Una arquitectura requiere exponer un clúster Kubernetes habilitado para Arc como destino de despliegue para servicios compatibles. ¿Qué recurso de Arc abstrae esa ubicación?",
+    "options": [
+      {
+        "text": "Una ubicación personalizada",
+        "rationale": "La ubicación personalizada representa un destino de despliegue respaldado por el clúster habilitado y sus extensiones."
+      },
+      {
+        "text": "Una etiqueta Region en el clúster",
+        "rationale": "La etiqueta describe el recurso, pero no lo convierte en un destino de despliegue de ARM."
+      },
+      {
+        "text": "Una región física de Azure nueva",
+        "rationale": "La ubicación personalizada puede representar infraestructura ajena a un centro de datos de Azure, sin crear una región."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure Arc",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-arc/overview"
+      },
+      {
+        "label": "Propósito de Azure Arc",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/3-describe-purpose-of-azure-arc"
+      }
+    ]
+  },
+  {
+    "id": "governance-79",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Código declarativo con Bicep",
+    "prompt": "Un equipo quiere definir recursos de Azure de forma declarativa mediante una sintaxis más concisa que la de las plantillas JSON, manteniendo el despliegue mediante ARM. ¿Qué lenguaje encaja?",
+    "options": [
+      {
+        "text": "KQL",
+        "rationale": "KQL está orientado a consultar datos, como los registros de Azure Monitor."
+      },
+      {
+        "text": "Bicep",
+        "rationale": "Bicep define recursos de forma declarativa con una sintaxis concisa y usa ARM para desplegarlos."
+      },
+      {
+        "text": "Bash",
+        "rationale": "Bash ejecuta comandos de manera imperativa y puede invocar herramientas de despliegue."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "ARM, plantillas e infraestructura como código",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates"
+      }
+    ]
+  },
+  {
+    "id": "governance-80",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Propiedades de un despliegue repetido",
+    "prompt": "El mismo despliegue ARM se vuelve a ejecutar con la misma plantilla, ámbito y parámetros y sin cambios externos. ¿Qué propiedad se espera para los recursos definidos por la plantilla?",
+    "options": [
+      {
+        "text": "La repetición duplica todos los recursos con identificadores nuevos",
+        "rationale": "Las definiciones con los mismos nombres y el mismo ámbito apuntan a los mismos recursos."
+      },
+      {
+        "text": "El segundo despliegue elimina los recursos porque ya existían",
+        "rationale": "La existencia previa no transforma una definición en una orden de borrado."
+      },
+      {
+        "text": "El resultado previsto se mantiene consistente porque la plantilla vuelve a aplicar el mismo estado deseado",
+        "rationale": "Las plantillas permiten despliegues idempotentes con una definición y entradas equivalentes."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Introducción a las plantillas ARM",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-81",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Gestión de recomendaciones",
+    "prompt": "El equipo considera pertinente una recomendación de Azure Advisor, pero la atenderá durante la ventana de cambios del mes siguiente. ¿Cómo refleja esa decisión en Advisor?",
+    "options": [
+      {
+        "text": "Descarta la recomendación de forma indefinida",
+        "rationale": "Descartarla es apropiado cuando el equipo decide ignorarla y no desea volver a verla automáticamente."
+      },
+      {
+        "text": "Aplica de inmediato la acción sugerida",
+        "rationale": "La aplicación inmediata incumple la decisión de esperar a la siguiente ventana de cambios."
+      },
+      {
+        "text": "Elimina el recurso al que se refiere la recomendación",
+        "rationale": "Eliminarlo modifica la carga de trabajo y no representa una postergación."
+      },
+      {
+        "text": "Pospone la recomendación durante el período correspondiente",
+        "rationale": "Posponerla la retira temporalmente de las recomendaciones activas durante el plazo elegido."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Recomendaciones de Azure Advisor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/2-describe-purpose-of-azure-advisor"
+      },
+      {
+        "label": "Azure Advisor",
+        "url": "https://learn.microsoft.com/es-es/azure/advisor/advisor-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-82",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Revisión de eventos pasados",
+    "prompt": "El equipo prepara un informe varios días después de que Microsoft resolviera una incidencia que afectó a sus servicios. ¿Dónde puede consultar el evento resuelto que llegó a su contexto de Azure?",
+    "options": [
+      {
+        "text": "En el historial de estado de Service Health",
+        "rationale": "Service Health conserva información de los eventos de plataforma ya resueltos que fueron relevantes para la organización."
+      },
+      {
+        "text": "En las recomendaciones pospuestas de Azure Advisor",
+        "rationale": "Advisor registra el estado de sus recomendaciones, no el historial de incidentes de plataforma de Service Health."
+      },
+      {
+        "text": "En el explorador de métricas de una aplicación",
+        "rationale": "Las métricas permiten observar el impacto, pero no contienen los detalles oficiales del evento resuelto."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Vistas de Azure Service Health",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/3-describe-azure-service-health"
+      },
+      {
+        "label": "Azure Service Health",
+        "url": "https://learn.microsoft.com/es-es/azure/service-health/overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-83",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Prueba de notificaciones",
+    "prompt": "Una guardia cambia los destinatarios de un grupo de acciones y debe confirmar la entrega sin provocar un fallo en producción. ¿Qué puede hacer desde Azure Monitor?",
+    "options": [
+      {
+        "text": "Esperar a que se produzca una interrupción para validar los cambios",
+        "rationale": "Comprobar la entrega durante una interrupción retrasa la validación y depende de que la regla se active."
+      },
+      {
+        "text": "Usar la función de prueba del grupo de acciones",
+        "rationale": "La prueba envía notificaciones de ejemplo a los destinos configurados sin necesitar un incidente real."
+
+      },
+      {
+        "text": "Fijar la regla de alerta a un umbral imposible de alcanzar",
+        "rationale": "Un umbral que nunca se alcanza no comprueba que el destino reciba notificaciones."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Grupos de acciones",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/alerts/action-groups"
+      },
+      {
+        "label": "Alertas de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/alerts/alerts-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-84",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Envío de registros de recursos",
+    "prompt": "Una cuenta de almacenamiento no envía sus registros de recursos a el área de trabajo de Log Analytics usada por el equipo. ¿Qué configuración puede seleccionar los registros y dirigirlos al área de trabajo?",
+    "options": [
+      {
+        "text": "Un panel de Azure Portal con acceso a la cuenta",
+        "rationale": "El acceso en un panel no habilita el envío de ninguna categoría de registros."
+      },
+      {
+        "text": "Una prueba de disponibilidad de Application Insights",
+        "rationale": "La prueba genera su propia telemetría sobre la respuesta de un punto de acceso."
+      },
+      {
+        "text": "Una configuración de diagnóstico con las categorías y el área de trabajo de destino",
+        "rationale": "La configuración de diagnóstico controla la exportación de registros de recursos a destinos compatibles."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Configuración de diagnóstico",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/data-collection/diagnostic-settings"
+      },
+      {
+        "label": "Áreas de trabajo de Log Analytics",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/logs/log-analytics-workspace-overview"
+      }
+    ]
+  },
+  {
+    "id": "governance-85",
+    "set": 5,
+    "domain": "governance",
+    "skill": "Instrumentación de aplicaciones",
+    "prompt": "Un equipo quiere habilitar Application Insights y está evaluando si debe modificar el código de la aplicación. ¿Qué dos vías son válidas cuando la plataforma y el entorno las admiten? Selecciona dos.",
+    "options": [
+      {
+        "text": "Asignar una etiqueta ApplicationInsights al recurso",
+        "rationale": "Una etiqueta por sí sola no recopila telemetría de la aplicación."
+      },
+      {
+        "text": "Incorporar un SDK de instrumentación al código",
+        "rationale": "La instrumentación en código permite emitir telemetría de la aplicación."
+      },
+      {
+        "text": "Habilitar únicamente el registro de actividad de la suscripción",
+        "rationale": "El registro de actividad recoge eventos administrativos y no instrumenta las solicitudes de la aplicación."
+      },
+      {
+        "text": "Habilitar la instrumentación automática mediante un agente compatible",
+        "rationale": "Cuando está disponible, la instrumentación automática puede habilitar la recopilación sin editar el código de la aplicación."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Funciones de Azure Monitor",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      },
+      {
+        "label": "Application Insights",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/app/app-insights-overview"
+      }
+    ]
+  }
+]

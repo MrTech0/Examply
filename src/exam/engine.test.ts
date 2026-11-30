@@ -1,0 +1,99 @@
+import { describe, expect, it } from 'vitest'
+import {
+  applyAction,
+  createAttempt,
+  finishAttempt,
+  gradeAttempt,
+  isExpired,
+  questionStatus,
+} from './engine'
+import type { ExamDefinition, Question } from './types'
+
+const minute = 60_000
+const definition: ExamDefinition = {
+  id: 'sample',
+  title: 'Ejemplo',
+  provider: 'Ejemplo',
+  version: '1',
+  durationMinutes: 45,
+  questionsPerAttempt: 2,
+  sets: [1, 2],
+  domains: [
+    { id: 'one', label: 'Uno', quota: 1, minPercent: 50, maxPercent: 50 },
+    { id: 'two', label: 'Dos', quota: 1, minPercent: 50, maxPercent: 50 },
+  ],
+}
+
+function makeQuestion(set: number, domain: string, correct: number[]): Question {
+  return {
+    id: `${set}-${domain}`,
+    set,
+    domain,
+    skill: 'Habilidad',
+    prompt: `Pregunta ${set} ${domain}`,
+    options: ['A', 'B', 'C'].map((text) => ({ text, rationale: 'Explicación' })),
+    correct,
+    sources: [{ label: 'Learn', url: 'https://learn.microsoft.com/' }],
+  }
+}
+
+const questions = [1, 2].flatMap((set) => [
+  makeQuestion(set, 'one', [0, 1]),
+  makeQuestion(set, 'two', [2]),
+])
+const attempt = (set: number | null = null) =>
+  createAttempt(definition, questions, set, 1000, 'test-attempt', () => 0.99)
+
+describe('intentos', () => {
+  it('elige las cuotas por dominio para práctica y un conjunto fijo para simulacro', () => {
+    expect(attempt().questions.map(({ domain }) => domain)).toEqual(['one', 'two'])
+    expect(attempt().deadline).toBeNull()
+    expect(attempt(2).questions.map(({ id }) => id)).toEqual(['2-one', '2-two'])
+    expect(attempt(2).deadline).toBe(1000 + 45 * minute)
+  })
+
+  it('conserva selecciones parciales y marcas al navegar hasta confirmar', () => {
+    let current = applyAction(attempt(), { type: 'toggle-pending' }, 2000)
+    current = applyAction(current, { type: 'select', options: [0] }, 2000)
+    current = applyAction(current, { type: 'confirm' }, 2000)
+    expect(questionStatus(current, 0)).toBe('pending')
+    current = applyAction(current, { type: 'go', index: 1 }, 2000)
+    current = applyAction(current, { type: 'go', index: 0 }, 2000)
+    expect(current.answers[0].selected).toEqual([0])
+    current = applyAction(current, { type: 'select', options: [1, 0] }, 2000)
+    current = applyAction(current, { type: 'confirm' }, 2000)
+    expect(questionStatus(current, 0)).toBe('answered')
+    expect(current.answers[0].pending).toBe(false)
+    expect(applyAction(current, { type: 'select', options: [2, 1] }, 3000)).toBe(current)
+    expect(gradeAttempt(current, 'submitted').counts).toEqual({
+      correct: 1,
+      incorrect: 0,
+      unanswered: 1,
+    })
+  })
+
+  it('permite cambiar y borrar respuestas en simulacro y califica las incompletas como omitidas', () => {
+    let current = applyAction(attempt(1), { type: 'select', options: [1, 2] }, 2000)
+    expect(gradeAttempt(current, 'submitted').counts.incorrect).toBe(1)
+    current = applyAction(current, { type: 'select', options: [1] }, 3000)
+    expect(gradeAttempt(current, 'submitted').counts.unanswered).toBe(2)
+    expect(applyAction(current, { type: 'select', options: [] }, 3000).answers[0].selected).toEqual(
+      [],
+    )
+  })
+
+  it('rechaza las respuestas exactamente en el vencimiento y registra el simulacro una vez', () => {
+    const expiry = 1000 + 45 * minute
+    const current = applyAction(attempt(1), { type: 'select', options: [0, 1] }, expiry - 1)
+    expect(isExpired(current, expiry - 1)).toBe(false)
+    expect(isExpired(current, expiry)).toBe(true)
+    expect(applyAction(current, { type: 'select', options: [] }, expiry)).toBe(current)
+    const { next, result } = finishAttempt(
+      { version: 1, active: current, completed: { sample: [1] } },
+      'expired',
+    )
+    expect(next).toEqual({ version: 1, active: null, completed: { sample: [1] } })
+    expect(result?.counts.correct).toBe(1)
+    expect(finishAttempt(next, 'expired').result).toBeNull()
+  })
+})

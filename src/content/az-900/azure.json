@@ -1,0 +1,3056 @@
+[
+  {
+    "id": "azure-01",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Residencia de datos",
+    "prompt": "Una mutualidad debe alojar historiales dentro de una frontera de residencia y puede elegir entre varias regiones de Azure compatibles. ¿Qué unidad representa esa frontera?",
+    "options": [
+      {
+        "text": "La geografía de Azure",
+        "rationale": "Una geografía representa una frontera de residencia y puede agrupar varias regiones."
+      },
+      {
+        "text": "Una zona de disponibilidad",
+        "rationale": "Una zona separa infraestructura física dentro de una región."
+      },
+      {
+        "text": "Un grupo de recursos",
+        "rationale": "El grupo organiza recursos para administrarlos como unidad lógica."
+      },
+      {
+        "text": "Una suscripción",
+        "rationale": "La suscripción delimita administración, acceso y facturación."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Regiones y zonas de disponibilidad",
+        "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-02",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Zonas de disponibilidad",
+    "prompt": "Un fabricante quiere que su panel de planta siga operativo ante la pérdida de una zona, sin salir de la región elegida. ¿Dónde debería distribuir sus instancias?",
+    "options": [
+      {
+        "text": "En dos subredes de la misma zona",
+        "rationale": "Las subredes dividen el espacio de direcciones y pueden compartir la misma infraestructura física."
+      },
+      {
+        "text": "En dos grupos de recursos",
+        "rationale": "Los grupos organizan recursos aunque las instancias sigan en la misma ubicación física."
+      },
+      {
+        "text": "En distintas zonas de disponibilidad de la región",
+        "rationale": "Las zonas tienen infraestructura independiente de energía, refrigeración y red."
+      },
+      {
+        "text": "En dos suscripciones en la misma zona",
+        "rationale": "Las suscripciones separan ámbitos administrativos y pueden usar la misma zona."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Zonas de disponibilidad de Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-03",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Ciclo de vida de recursos",
+    "prompt": "Un equipo crea una VM, una red y discos para un taller temporal. Quiere poder retirar el conjunto en una sola operación cuando acabe. ¿Qué organización le conviene?",
+    "options": [
+      {
+        "text": "Colocar cada componente en un grupo de recursos distinto",
+        "rationale": "La separación obliga a retirar los grupos por separado."
+      },
+      {
+        "text": "Colocar los componentes del taller en un grupo de recursos propio",
+        "rationale": "Los componentes con el mismo ciclo de vida pueden administrarse juntos y eliminarse al borrar el grupo."
+      },
+      {
+        "text": "Compartir un grupo con servicios permanentes",
+        "rationale": "La eliminación del grupo alcanzaría también los servicios permanentes."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Jerarquía de administración de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure"
+      }
+    ]
+  },
+  {
+    "id": "azure-04",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Control del sistema operativo",
+    "prompt": "Un programa de calibración requiere un controlador del núcleo y cambios en la configuración de arranque. ¿Qué alojamiento da al equipo ese control?",
+    "options": [
+      {
+        "text": "Azure App Service",
+        "rationale": "App Service administra el sistema operativo donde se ejecuta la aplicación."
+      },
+      {
+        "text": "Azure Functions",
+        "rationale": "Functions ofrece un entorno administrado que ejecuta código por desencadenadores."
+      },
+      {
+        "text": "Azure Container Instances",
+        "rationale": "El contenedor se ejecuta sobre infraestructura del servicio y aísla la aplicación."
+      },
+      {
+        "text": "Una VM de Azure",
+        "rationale": "El equipo puede administrar el sistema operativo invitado e instalar controladores compatibles."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Máquinas virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/2-virtual-machines"
+      },
+      {
+        "label": "Alojamiento de aplicaciones",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/7-describe-application-hosting-options"
+      }
+    ]
+  },
+  {
+    "id": "azure-05",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Contenedores bajo demanda",
+    "prompt": "El laboratorio procesa una única exportación en un contenedor. Quiere ejecutar su imagen sin gestionar servidores ni un clúster de orquestación. ¿Qué opción encaja?",
+    "options": [
+      {
+        "text": "Azure Container Instances",
+        "rationale": "ACI permite iniciar un contenedor directamente en infraestructura administrada."
+      },
+      {
+        "text": "Azure Kubernetes Service",
+        "rationale": "AKS aporta un clúster Kubernetes administrado que sería innecesario para esta ejecución aislada."
+      },
+      {
+        "text": "Azure Virtual Desktop",
+        "rationale": "Azure Virtual Desktop publica escritorios y aplicaciones remotos para usuarios."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Contenedores de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/5-containers"
+      }
+    ]
+  },
+  {
+    "id": "azure-06",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Escritorios remotos",
+    "prompt": "Personal temporal debe usar un escritorio Windows corporativo desde ordenadores propios. La organización quiere centralizar los escritorios y sus aplicaciones. ¿Qué servicio corresponde?",
+    "options": [
+      {
+        "text": "Azure Virtual Machine Scale Sets",
+        "rationale": "Los conjuntos de escalado administran instancias de VM y su capacidad."
+      },
+      {
+        "text": "Azure App Service",
+        "rationale": "App Service aloja aplicaciones web y API."
+      },
+      {
+        "text": "Azure Virtual Desktop",
+        "rationale": "El servicio entrega escritorios Windows y aplicaciones remotas a los usuarios."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Azure Virtual Desktop",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/4-virtual-desktop"
+      }
+    ]
+  },
+  {
+    "id": "azure-07",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Segmentación de red",
+    "prompt": "Un portal y sus servidores de datos comparten una red virtual. El equipo quiere direcciones separadas para ambas capas usando rangos dentro de esa red. ¿Qué debe crear?",
+    "options": [
+      {
+        "text": "Dos zonas DNS privadas",
+        "rationale": "Las zonas DNS definen espacios de nombres y registros."
+      },
+      {
+        "text": "Dos subredes",
+        "rationale": "Cada subred toma un rango de direcciones del espacio de la red virtual."
+      },
+      {
+        "text": "Dos pares de regiones",
+        "rationale": "El emparejamiento regional trata de resiliencia entre ubicaciones."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Redes virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/2-virtual-network"
+      }
+    ]
+  },
+  {
+    "id": "azure-08",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Conexión de sede",
+    "prompt": "Una sucursal solo tiene conexión a Internet y necesita enlazar toda su red local con una red virtual de Azure mediante un túnel IPsec. ¿Qué opción debe usar?",
+    "options": [
+      {
+        "text": "ExpressRoute",
+        "rationale": "ExpressRoute requiere una conexión privada que se establece mediante una modalidad de conectividad admitida."
+      },
+      {
+        "text": "Azure VPN Gateway de sitio a sitio",
+        "rationale": "Una VPN de sitio a sitio enlaza las redes por un túnel cifrado sobre Internet."
+      },
+      {
+        "text": "Emparejamiento de redes virtuales",
+        "rationale": "El emparejamiento vincula redes virtuales de Azure."
+      },
+      {
+        "text": "Azure DNS privado",
+        "rationale": "DNS privado resuelve nombres y no transporta tráfico entre redes."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Azure VPN Gateway",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/3-virtual-private-networks"
+      },
+      {
+        "label": "Azure ExpressRoute",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/4-expressroute"
+      }
+    ]
+  },
+  {
+    "id": "azure-09",
+    "set": 1,
+    "domain": "azure",
+    "skill": "DNS público",
+    "prompt": "Una asociación conserva su dominio en el registrador actual y quiere que Azure aloje los registros DNS consultables desde Internet. ¿Qué debe configurar?",
+    "options": [
+      {
+        "text": "Una zona pública de Azure DNS",
+        "rationale": "La zona pública aloja registros autoritativos cuando se le delega el dominio."
+      },
+      {
+        "text": "Un punto de conexión privado",
+        "rationale": "El punto privado asigna una IP de red virtual para conectarse a un servicio."
+      },
+      {
+        "text": "Una zona DNS privada",
+        "rationale": "La resolución de una zona privada se limita a las redes vinculadas y sus rutas de resolución."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure DNS",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/5-domain-name-system"
+      }
+    ]
+  },
+  {
+    "id": "azure-10",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Almacenamiento de objetos",
+    "prompt": "Un museo publica miles de fotografías que se leen como objetos por HTTP. ¿Qué servicio de Azure Storage es el más adecuado?",
+    "options": [
+      {
+        "text": "Azure Files",
+        "rationale": "Files proporciona recursos compartidos para aplicaciones que trabajan con protocolos de archivos."
+      },
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Blob almacena objetos no estructurados como imágenes y los expone mediante API HTTP."
+      },
+      {
+        "text": "Azure Queue Storage",
+        "rationale": "Queue almacena mensajes para coordinar procesos."
+      },
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Table almacena entidades NoSQL estructuradas como propiedades."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Servicios de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/4-describe-azure-storage-services"
+      }
+    ]
+  },
+  {
+    "id": "azure-11",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Archivo sin conexión",
+    "prompt": "Un archivo conserva actas durante siete años, casi nunca las consulta y acepta esperar varias horas para recuperar una. Busca el menor coste de almacenamiento de blobs. ¿Qué nivel elige?",
+    "options": [
+      {
+        "text": "Caliente (Hot)",
+        "rationale": "Hot está optimizado para datos de uso frecuente."
+      },
+      {
+        "text": "Esporádico (Cool)",
+        "rationale": "Cool mantiene disponibilidad en línea con menor coste de almacenamiento que Hot."
+      },
+      {
+        "text": "Archivo (Archive)",
+        "rationale": "Archive es el nivel sin conexión para conservación prolongada y exige rehidratar antes de leer."
+      },
+      {
+        "text": "Frío (Cold)",
+        "rationale": "Cold sigue en línea y favorece la recuperación rápida."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Niveles de acceso para blobs",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-12",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Redundancia zonal",
+    "prompt": "Un equipo exige que su cuenta siga atendiendo lecturas y escrituras si falla una zona, y que las copias permanezcan en la región principal. ¿Qué opción encaja?",
+    "options": [
+      {
+        "text": "LRS",
+        "rationale": "LRS guarda copias dentro de una única ubicación física de la región."
+      },
+      {
+        "text": "GRS",
+        "rationale": "GRS usa LRS en la primaria y replica a otra región."
+      },
+      {
+        "text": "GZRS",
+        "rationale": "GZRS usa zonas en la primaria y agrega copias en una región secundaria."
+      },
+      {
+        "text": "ZRS",
+        "rationale": "ZRS replica de forma síncrona entre zonas de disponibilidad de la región principal."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Redundancia de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/3-redundancy"
+      }
+    ]
+  },
+  {
+    "id": "azure-13",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Copia por línea de comandos",
+    "prompt": "Un script nocturno tiene que transferir archivos locales a un contenedor de blobs. El operador necesita una utilidad invocable desde el script. ¿Cuál corresponde?",
+    "options": [
+      {
+        "text": "Azure File Sync",
+        "rationale": "File Sync sincroniza recursos compartidos de Azure Files con Windows Server."
+      },
+      {
+        "text": "Azure Storage Explorer",
+        "rationale": "Storage Explorer permite operar con almacenamiento desde una interfaz gráfica."
+      },
+      {
+        "text": "AzCopy",
+        "rationale": "AzCopy es una utilidad de línea de comandos para copiar datos hacia y desde Azure Storage."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Transferencia de archivos",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/7-identify-azure-file-movement-options"
+      }
+    ]
+  },
+  {
+    "id": "azure-14",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Migración de equipos locales",
+    "prompt": "Antes de mover 80 servidores locales, un equipo quiere descubrir dependencias y comprobar su preparación para Azure. ¿Qué herramienta usaría para ese trabajo?",
+    "options": [
+      {
+        "text": "AzCopy",
+        "rationale": "AzCopy transfiere datos y no evalúa dependencias de servidores."
+      },
+      {
+        "text": "Azure Migrate",
+        "rationale": "Azure Migrate centraliza el descubrimiento y la evaluación de cargas para planificar su traslado."
+      },
+      {
+        "text": "Azure Data Box",
+        "rationale": "Data Box transporta grandes cantidades de datos mediante dispositivos de envío."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Migración de datos",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/6-identify-azure-data-migration-options"
+      }
+    ]
+  },
+  {
+    "id": "azure-15",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Directorio en la nube",
+    "prompt": "Una editorial quiere administrar las cuentas de empleados que entran a Microsoft 365 y a aplicaciones SaaS. No necesita protocolos heredados de dominio. ¿Qué opción encaja?",
+    "options": [
+      {
+        "text": "Azure DNS",
+        "rationale": "Azure DNS hospeda registros y resuelve nombres."
+      },
+      {
+        "text": "Microsoft Entra Domain Services",
+        "rationale": "Domain Services aporta funciones de dominio administrado para cargas que requieren protocolos heredados."
+      },
+      {
+        "text": "Microsoft Entra ID",
+        "rationale": "Entra ID centraliza identidades e inicio de sesión para Microsoft 365 y aplicaciones integradas."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Servicios de directorio de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/2-directory-services"
+      }
+    ]
+  },
+  {
+    "id": "azure-16",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Inicio de sesión único",
+    "prompt": "Una bibliotecaria inicia sesión una vez y abre un gestor de turnos y un portal interno que confían en el mismo proveedor de identidad. ¿Qué capacidad se observa?",
+    "options": [
+      {
+        "text": "Inicio de sesión único (SSO)",
+        "rationale": "El SSO permite acceder a aplicaciones integradas tras autenticarse una vez."
+      },
+      {
+        "text": "Autenticación sin contraseña",
+        "rationale": "La autenticación sin contraseña cambia cómo se confirma la identidad, incluso en una sola aplicación."
+      },
+      {
+        "text": "Verificación multifactor",
+        "rationale": "MFA verifica dos o más factores; no describe la reutilización de la sesión en varias aplicaciones."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Métodos de autenticación",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/3-authentication-methods"
+      }
+    ]
+  },
+  {
+    "id": "azure-17",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Acceso a recursos",
+    "prompt": "Una auditora necesita consultar la configuración de todas las VM de un grupo de recursos sin modificarlas. ¿Qué asignación le concede ese acceso sin ampliar el ámbito?",
+    "options": [
+      {
+        "text": "Lector en el grupo de recursos",
+        "rationale": "Lector permite consultar el plano de administración del grupo y sus recursos sin modificarlos."
+      },
+      {
+        "text": "Lector para una sola VM",
+        "rationale": "El permiso cubriría únicamente la VM elegida."
+      },
+      {
+        "text": "Colaborador en el grupo de recursos",
+        "rationale": "Colaborador permite modificar recursos dentro del grupo."
+      },
+      {
+        "text": "Propietario en la suscripción",
+        "rationale": "Propietario permite administrar recursos y acceso en un ámbito más amplio."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure RBAC",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/6-role-based-access-control"
+      }
+    ]
+  },
+  {
+    "id": "azure-18",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Señales de acceso condicional",
+    "prompt": "Un equipo quiere bloquear accesos a su portal según señales de inicio de sesión. ¿Cuáles son señales que puede evaluar Acceso condicional? Selecciona dos opciones.",
+    "options": [
+      {
+        "text": "La ubicación de red del inicio de sesión",
+        "rationale": "Las ubicaciones y rangos de IP pueden servir como condiciones de acceso."
+      },
+      {
+        "text": "El grupo de recursos de la VM",
+        "rationale": "La pertenencia a un grupo de recursos organiza Azure y pertenece al ámbito administrativo."
+      },
+      {
+        "text": "El riesgo del inicio de sesión",
+        "rationale": "Las señales de riesgo de Microsoft Entra ID Protection pueden activar una directiva."
+      },
+      {
+        "text": "El nivel de acceso de un blob",
+        "rationale": "El nivel del blob determina su patrón de acceso y coste de almacenamiento."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Acceso condicional",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/5-conditional-access"
+      }
+    ]
+  },
+  {
+    "id": "azure-19",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Protección de cargas",
+    "prompt": "Un operador necesita alertas de amenazas contra cargas de trabajo desplegadas en Azure. ¿Qué servicio ofrece esa protección mediante sus planes?",
+    "options": [
+      {
+        "text": "Microsoft Entra Domain Services",
+        "rationale": "Domain Services proporciona servicios de dominio administrados."
+      },
+      {
+        "text": "Azure RBAC",
+        "rationale": "RBAC controla qué acciones se autorizan y en qué ámbito."
+      },
+      {
+        "text": "Microsoft Defender for Cloud",
+        "rationale": "Sus planes de protección de cargas de trabajo detectan amenazas y generan alertas de seguridad."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Microsoft Defender for Cloud",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/9-describe-microsoft-defender-for-cloud"
+      }
+    ]
+  },
+  {
+    "id": "azure-20",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Pares regionales",
+    "prompt": "Un arquitecto ve que la región seleccionada figura como no emparejada. ¿Qué conclusión es correcta para su plan de recuperación?",
+    "options": [
+      {
+        "text": "Todas las cargas tendrán una réplica regional automática",
+        "rationale": "Un despliegue en una región no configura por sí mismo una réplica secundaria."
+      },
+      {
+        "text": "Puede diseñar recuperación multirregional si los servicios elegidos la admiten",
+        "rationale": "Muchos servicios permiten elegir regiones secundarias aunque las regiones no formen un par."
+      },
+      {
+        "text": "Debe colocar las réplicas en dos suscripciones de la misma región",
+        "rationale": "Cambiar el ámbito administrativo no protege contra la pérdida de la región."
+      },
+      {
+        "text": "Esa región no puede tener zonas de disponibilidad",
+        "rationale": "El soporte de zonas es independiente del emparejamiento."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Regiones emparejadas",
+        "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-paired"
+      }
+    ]
+  },
+  {
+    "id": "azure-21",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Regiones soberanas",
+    "prompt": "Una agencia estadounidense que cumple los requisitos necesita un entorno de nube gubernamental operativamente separado de Azure comercial. ¿Qué opción cumple el criterio?",
+    "options": [
+      {
+        "text": "Azure Government",
+        "rationale": "Es una instancia soberana separada para organizaciones gubernamentales estadounidenses y asociados elegibles."
+      },
+      {
+        "text": "Un grupo de administración para organismos públicos",
+        "rationale": "Este ámbito organiza suscripciones y permisos dentro de un inquilino."
+      },
+      {
+        "text": "Una zona de disponibilidad reservada",
+        "rationale": "Las zonas separan instalaciones dentro de una región y no definen una nube soberana."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Infraestructura física de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure"
+      }
+    ]
+  },
+  {
+    "id": "azure-22",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Grupos de administración",
+    "prompt": "Una universidad administra seis suscripciones y quiere aplicar una única directiva a todas. ¿En qué ámbito común debe colocarlas?",
+    "options": [
+      {
+        "text": "Dentro del mismo grupo de recursos",
+        "rationale": "Un grupo de recursos vive dentro de una sola suscripción."
+      },
+      {
+        "text": "Dentro de una misma red virtual",
+        "rationale": "Una red virtual proporciona conectividad y no contiene suscripciones."
+      },
+      {
+        "text": "Dentro del mismo grupo de administración",
+        "rationale": "Una directiva asignada al grupo de administración se hereda en las suscripciones descendientes."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Jerarquía de administración de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure"
+      }
+    ]
+  },
+  {
+    "id": "azure-23",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Conjuntos de disponibilidad",
+    "prompt": "Dos VM deben permanecer en un mismo conjunto de disponibilidad. ¿Qué componentes lógicos limitan que fallen juntas por una interrupción de hardware o mantenimiento planeado? Selecciona dos opciones.",
+    "options": [
+      {
+        "text": "Las zonas DNS privadas",
+        "rationale": "El DNS privado ayuda a resolver nombres de red."
+      },
+      {
+        "text": "Los dominios de error",
+        "rationale": "Distribuyen las VM entre grupos que comparten infraestructura física, como alimentación y red."
+      },
+      {
+        "text": "Los grupos de administración",
+        "rationale": "Estos grupos organizan la gobernanza de suscripciones."
+      },
+      {
+        "text": "Los dominios de actualización",
+        "rationale": "Separan las VM en grupos que pueden someterse a mantenimiento planificado por turnos."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Máquinas virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/2-virtual-machines"
+      },
+      {
+        "label": "Disponibilidad de máquinas virtuales",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability"
+      }
+    ]
+  },
+  {
+    "id": "azure-24",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Escalado horizontal de VM",
+    "prompt": "Una aplicación heredada funciona en VM. Durante los cierres de nómina necesita añadir varias instancias con la misma configuración y quitarlas después. ¿Qué opción automatiza el ajuste del número de VM?",
+    "options": [
+      {
+        "text": "Un conjunto de disponibilidad",
+        "rationale": "Un conjunto de disponibilidad distribuye VM para limitar interrupciones correlacionadas."
+      },
+      {
+        "text": "Azure Virtual Machine Scale Sets con reglas de escalado",
+        "rationale": "Un conjunto de escalado puede aumentar o reducir el número de VM según las reglas configuradas."
+      },
+      {
+        "text": "Un disco administrado de mayor capacidad",
+        "rationale": "Aumentar el espacio de un disco no cambia el número de instancias."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Máquinas virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/2-virtual-machines"
+      }
+    ]
+  },
+  {
+    "id": "azure-25",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Procesamiento por eventos",
+    "prompt": "Una imprenta quiere validar cada PDF al llegar a Blob Storage ejecutando una sola función de código por evento. ¿Qué opción ofrece un desencadenador para ese patrón?",
+    "options": [
+      {
+        "text": "Azure Virtual Desktop",
+        "rationale": "Azure Virtual Desktop publica sesiones de usuario y aplicaciones remotas."
+      },
+      {
+        "text": "Azure Functions",
+        "rationale": "Un desencadenador puede ejecutar una función cuando se agrega o actualiza un blob."
+      },
+      {
+        "text": "Azure VM con tarea manual",
+        "rationale": "La VM permite ejecutar código pero requeriría configurar el mecanismo para detectar el evento y lanzar la tarea."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Azure Functions",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/6-functions"
+      }
+    ]
+  },
+  {
+    "id": "azure-26",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Alojamiento de API",
+    "prompt": "Un equipo debe desplegar una API ASP.NET existente y quiere una plataforma administrada para aplicaciones web con despliegue integrado. ¿Qué servicio se ajusta?",
+    "options": [
+      {
+        "text": "Azure Virtual Desktop",
+        "rationale": "Proporciona escritorios y aplicaciones remotos a usuarios interactivos."
+      },
+      {
+        "text": "Azure Virtual Machines",
+        "rationale": "Una VM concede control sobre el sistema operativo y requiere administrar el entorno web."
+      },
+      {
+        "text": "Azure App Service",
+        "rationale": "App Service aloja aplicaciones web y API y ofrece opciones de despliegue integradas."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Alojamiento de aplicaciones",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/7-describe-application-hosting-options"
+      }
+    ]
+  },
+  {
+    "id": "azure-27",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Emparejamiento de red",
+    "prompt": "Dos equipos tienen redes virtuales de Azure con rangos no superpuestos. Sus VM deben comunicarse por direcciones privadas usando la red troncal de Microsoft. ¿Qué configura el equipo de red?",
+    "options": [
+      {
+        "text": "Azure DNS público",
+        "rationale": "DNS público publica registros de nombres y no conecta redes."
+      },
+      {
+        "text": "Un punto de conexión de servicio de Storage",
+        "rationale": "Este tipo de punto de conexión habilita acceso a un servicio de Azure desde una red virtual."
+      },
+      {
+        "text": "Un circuito de ExpressRoute",
+        "rationale": "ExpressRoute conecta infraestructura externa a Microsoft por conectividad privada."
+      },
+      {
+        "text": "Emparejamiento de redes virtuales",
+        "rationale": "El emparejamiento permite comunicación entre las redes por IP privada sobre la red troncal de Microsoft."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Redes virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/2-virtual-network"
+      }
+    ]
+  },
+  {
+    "id": "azure-28",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Conectividad privada dedicada",
+    "prompt": "Un hospital requiere conectividad desde su centro de datos hacia Azure mediante un proveedor autorizado y sin tránsito por Internet público. ¿Qué opción encaja?",
+    "options": [
+      {
+        "text": "ExpressRoute",
+        "rationale": "Extiende la red local mediante una conexión privada a la infraestructura de Microsoft."
+      },
+      {
+        "text": "VPN de sitio a sitio sobre Internet",
+        "rationale": "Cifra el tráfico, pero en este diseño su transporte sigue siendo Internet público."
+      },
+      {
+        "text": "Azure DNS privado",
+        "rationale": "Resuelve nombres para clientes de redes virtuales vinculadas."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure ExpressRoute",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/4-expressroute"
+      },
+      {
+        "label": "Azure VPN Gateway",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/3-virtual-private-networks"
+      }
+    ]
+  },
+  {
+    "id": "azure-29",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Punto de conexión privado",
+    "prompt": "Una aplicación debe acceder al subrecurso de blobs de una cuenta de almacenamiento usando una dirección IP privada de su subred. ¿Qué recurso debe crear?",
+    "options": [
+      {
+        "text": "Una IP pública para la cuenta",
+        "rationale": "Una dirección pública contradice el requisito de una IP privada de la subred."
+      },
+      {
+        "text": "Un punto de conexión privado para Blob Storage",
+        "rationale": "El punto crea una interfaz con IP privada de la red virtual y la vincula al subrecurso del servicio."
+      },
+      {
+        "text": "Un registro DNS con la IP de otra VM",
+        "rationale": "El registro cambiaría la resolución de nombres, pero esa dirección no conectaría al servicio de almacenamiento."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Puntos de conexión privados",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-30",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Recursos compartidos SMB",
+    "prompt": "Una aplicación de contabilidad abre documentos con rutas SMB y necesita un recurso compartido administrado que puedan montar varios servidores. ¿Qué servicio conviene?",
+    "options": [
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Blob ofrece un almacén de objetos y no proporciona el recurso compartido SMB requerido."
+      },
+      {
+        "text": "Azure Managed Disks",
+        "rationale": "Un disco presenta almacenamiento de bloques a una VM y no crea un recurso compartido SMB administrado."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files proporciona recursos compartidos administrados compatibles con SMB."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Servicios de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/4-describe-azure-storage-services"
+      }
+    ]
+  },
+  {
+    "id": "azure-31",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Nivel de acceso frecuente",
+    "prompt": "Una aplicación reescribe a diario su catálogo de blobs y lo sirve en cada consulta de usuario. ¿Qué nivel está optimizado para ese uso?",
+    "options": [
+      {
+        "text": "Caliente (Hot)",
+        "rationale": "Está optimizado para acceso o modificaciones frecuentes y tiene el menor coste de acceso entre estos niveles."
+      },
+      {
+        "text": "Frío (Cold)",
+        "rationale": "Favorece datos muy poco consultados y cobra más por el acceso que Hot."
+      },
+      {
+        "text": "Esporádico (Cool)",
+        "rationale": "Reduce el coste de almacenamiento de datos infrecuentes a cambio de mayores costes de acceso."
+      },
+      {
+        "text": "Archivo (Archive)",
+        "rationale": "Los blobs archivados requieren rehidratación antes de leerse."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Niveles de acceso para blobs",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-32",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Cuentas de propósito general",
+    "prompt": "Un proyecto nuevo quiere almacenamiento estándar y una sola cuenta que reúna blobs, archivos compartidos, colas y tablas. ¿Qué tipo debe elegir?",
+    "options": [
+      {
+        "text": "De propósito general v2 estándar",
+        "rationale": "Este tipo admite los cuatro servicios de almacenamiento solicitados en una misma cuenta."
+      },
+      {
+        "text": "De blobs en bloques prémium",
+        "rationale": "Este tipo está especializado en blobs y no ofrece colas ni tablas."
+      },
+      {
+        "text": "De archivos compartidos prémium",
+        "rationale": "Este tipo se dedica a Azure Files y no ofrece los otros servicios."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cuentas de almacenamiento",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/2-accounts"
+      }
+    ]
+  },
+  {
+    "id": "azure-33",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Exploración gráfica de Storage",
+    "prompt": "Una técnica debe arrastrar carpetas a la nube y examinar sus blobs en una aplicación de escritorio gráfica. ¿Qué opción elige?",
+    "options": [
+      {
+        "text": "AzCopy",
+        "rationale": "Es una utilidad de línea de comandos y no tiene la interfaz de escritorio solicitada."
+      },
+      {
+        "text": "Azure Storage Explorer",
+        "rationale": "Es una aplicación de escritorio con interfaz gráfica para explorar y administrar recursos de Azure Storage."
+      },
+      {
+        "text": "Azure File Sync",
+        "rationale": "Sincroniza servidores de archivos locales con Azure Files y no es un explorador gráfico."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Transferencia de archivos",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/7-identify-azure-file-movement-options"
+      }
+    ]
+  },
+  {
+    "id": "azure-34",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Transferencia física",
+    "prompt": "Un observatorio remoto debe subir un gran archivo de imágenes, pero su enlace tardaría meses. ¿Qué opción permite transportar los datos de forma física para importarlos en Azure?",
+    "options": [
+      {
+        "text": "Azure VPN Gateway",
+        "rationale": "Una VPN protege el tráfico pero sigue usando el enlace disponible."
+      },
+      {
+        "text": "Azure Storage Explorer",
+        "rationale": "La utilidad transfiere datos a través de una conexión de red."
+      },
+      {
+        "text": "Azure Data Box",
+        "rationale": "Data Box permite copiar datos a un dispositivo y enviarlo a Microsoft para su importación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Migración de datos",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/6-identify-azure-data-migration-options"
+      }
+    ]
+  },
+  {
+    "id": "azure-35",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Factores de autenticación",
+    "prompt": "Un operador escribe su contraseña y aprueba la solicitud en una aplicación de su teléfono registrado. ¿Qué categorías usa la autenticación?",
+    "options": [
+      {
+        "text": "Algo que sabe y algo que posee",
+        "rationale": "La contraseña es conocimiento y el teléfono registrado acredita posesión."
+      },
+      {
+        "text": "Algo que posee y algo que es",
+        "rationale": "En este proceso no se verifica un rasgo biométrico."
+      },
+      {
+        "text": "Dos factores de conocimiento",
+        "rationale": "La aprobación mediante el teléfono registrado aporta un factor de posesión."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Métodos de autenticación",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/3-authentication-methods"
+      }
+    ]
+  },
+  {
+    "id": "azure-36",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Colaboración con invitados",
+    "prompt": "Una asesoría externa debe participar en el portal de un cliente con su identidad laboral existente. ¿Qué funcionalidad admite invitar a sus integrantes?",
+    "options": [
+      {
+        "text": "Microsoft Entra Domain Services",
+        "rationale": "Proporciona servicios de dominio, como LDAP y Kerberos, para cargas compatibles."
+      },
+      {
+        "text": "Colaboración B2B de Microsoft Entra",
+        "rationale": "Permite a usuarios invitados usar sus identidades existentes para acceder a recursos autorizados."
+      },
+      {
+        "text": "Asignación de un grupo de administración",
+        "rationale": "Un grupo de administración organiza las suscripciones y no incorpora identidades de otras organizaciones."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Identidades externas",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/4-external-identities"
+      }
+    ]
+  },
+  {
+    "id": "azure-37",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Verificación explícita",
+    "prompt": "Una empresa da por confiable todo inicio de sesión que venga de la oficina. ¿Qué cambio refleja el principio de verificar explícitamente?",
+    "options": [
+      {
+        "text": "Evaluar solo la ubicación de la oficina",
+        "rationale": "La ubicación es una señal entre varias y no acredita por sí sola el nivel de confianza."
+      },
+      {
+        "text": "Conceder a cada dispositivo interno acceso de administrador",
+        "rationale": "Aumenta los privilegios sin verificar quién los necesita."
+      },
+      {
+        "text": "Evaluar identidad, dispositivo y riesgo antes de autorizar",
+        "rationale": "Zero Trust usa las señales disponibles para verificar cada decisión de acceso."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Confianza cero",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/7-describe-zero-trust-model"
+      }
+    ]
+  },
+  {
+    "id": "azure-38",
+    "set": 2,
+    "domain": "azure",
+    "skill": "Defensa en profundidad",
+    "prompt": "Un portal dispone de filtrado en el perímetro. El equipo agrega autenticación fuerte y cifrado de datos. ¿Qué principio explica la combinación?",
+    "options": [
+      {
+        "text": "Defensa en profundidad",
+        "rationale": "Las capas independientes de controles reducen el impacto cuando una de ellas falla."
+      },
+      {
+        "text": "Replicación geográfica",
+        "rationale": "La replicación geográfica mantiene copias de los datos en regiones distintas."
+      },
+      {
+        "text": "Disponibilidad zonal",
+        "rationale": "Las zonas mitigan fallos de infraestructura en la región."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Defensa en profundidad",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/8-describe-defense-depth"
+      }
+    ]
+  },
+  {
+    "id": "azure-39",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Infraestructura de centros de datos",
+    "prompt": "Una explicación de Azure necesita distinguir instalaciones físicas de agrupaciones lógicas. ¿Qué describe un centro de datos?",
+    "options": [
+      {
+        "text": "Un contenedor lógico de recursos con ciclo de vida común",
+        "rationale": "Esta es la función de un grupo de recursos."
+      },
+      {
+        "text": "Una instalación que alberga servidores, almacenamiento y equipos de red",
+        "rationale": "Los centros de datos aportan el hardware y la infraestructura física que sostienen los servicios."
+      },
+      {
+        "text": "Una frontera que abarca una o varias regiones",
+        "rationale": "Esta descripción corresponde a una geografía de Azure."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Infraestructura física de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure"
+      },
+      {
+        "label": "Regiones y zonas de disponibilidad",
+        "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-40",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Separación por suscripción",
+    "prompt": "Una compañía escinde dos unidades y necesita separar el ámbito de facturación y el despliegue de cada una, conservando un único directorio corporativo. ¿Qué diseño le sirve?",
+    "options": [
+      {
+        "text": "Una única suscripción y dos grupos de recursos",
+        "rationale": "Los grupos ayudan a clasificar costes, pero comparten el ámbito de suscripción."
+      },
+      {
+        "text": "Una suscripción y dos regiones",
+        "rationale": "Las regiones determinan la ubicación y no crean ámbitos de facturación independientes."
+      },
+      {
+        "text": "Dos suscripciones vinculadas al mismo inquilino de Microsoft Entra",
+        "rationale": "Dos suscripciones permiten separar la facturación y los ámbitos administrativos mientras comparten identidades."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Jerarquía de administración de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure"
+      }
+    ]
+  },
+  {
+    "id": "azure-41",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Jerarquía de ámbitos",
+    "prompt": "Desde el ámbito superior hasta una cuenta de almacenamiento creada por un equipo, ¿qué cadena respeta la jerarquía de Azure?",
+    "options": [
+      {
+        "text": "Grupo de administración → suscripción → grupo de recursos → cuenta de almacenamiento",
+        "rationale": "Los grupos de administración contienen suscripciones, las suscripciones contienen grupos y los grupos contienen recursos."
+      },
+      {
+        "text": "Suscripción → grupo de administración → grupo de recursos → cuenta de almacenamiento",
+        "rationale": "El grupo de administración está por encima de las suscripciones."
+      },
+      {
+        "text": "Grupo de recursos → suscripción → grupo de administración → cuenta de almacenamiento",
+        "rationale": "El grupo de recursos pertenece a una suscripción y no agrupa grupos de administración."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Jerarquía de administración de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure"
+      },
+      {
+        "label": "Ámbitos de Azure Resource Manager",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-42",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Discos de VM",
+    "prompt": "Un servidor de informes perderá su VM al reconstruir el equipo, pero debe conservar los informes y poder conectar su volumen a otra VM compatible. ¿Dónde debe escribirlos?",
+    "options": [
+      {
+        "text": "En el disco temporal de la VM",
+        "rationale": "El disco temporal puede perder sus datos en eventos de mantenimiento o al volver a implementar."
+      },
+      {
+        "text": "En un disco de datos administrado configurado para conservarse al eliminar la VM",
+        "rationale": "El equipo puede conservar el disco persistente y conectarlo a otra VM."
+      },
+      {
+        "text": "En una interfaz de red con IP estática",
+        "rationale": "La interfaz proporciona conectividad y no aloja archivos."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Máquinas virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/2-virtual-machines"
+      }
+    ]
+  },
+  {
+    "id": "azure-43",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Orquestación de contenedores",
+    "prompt": "Una empresa ya distribuye sus microservicios con manifiestos de Kubernetes. Quiere mantener ese modelo sin administrar el plano de control por su cuenta. ¿Qué servicio se ajusta?",
+    "options": [
+      {
+        "text": "Azure Container Instances",
+        "rationale": "Permite lanzar contenedores directamente y no proporciona por sí solo un clúster Kubernetes."
+      },
+      {
+        "text": "Azure Functions",
+        "rationale": "Functions proporciona un modelo de ejecución de funciones por eventos."
+      },
+      {
+        "text": "Azure Kubernetes Service",
+        "rationale": "AKS proporciona Kubernetes administrado y se encarga de gestionar el plano de control."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Contenedores de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/5-containers"
+      }
+    ]
+  },
+  {
+    "id": "azure-44",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Sesiones múltiples",
+    "prompt": "Un centro de atención quiere que varios operadores mantengan sesiones independientes de Windows simultáneas en una misma VM de escritorio. ¿Qué opción está diseñada para ese uso?",
+    "options": [
+      {
+        "text": "Un host de Azure Virtual Desktop con Windows Enterprise multisesión",
+        "rationale": "La edición multisesión admite sesiones simultáneas e independientes en el mismo host."
+      },
+      {
+        "text": "Azure App Service con varias instancias",
+        "rationale": "Sus instancias ejecutan aplicaciones web y no escritorios Windows interactivos."
+      },
+      {
+        "text": "Un contenedor de Azure por aplicación",
+        "rationale": "Los contenedores aíslan procesos de aplicación y no proporcionan un host Windows multisesión."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure Virtual Desktop",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/4-virtual-desktop"
+      }
+    ]
+  },
+  {
+    "id": "azure-45",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Direcciones en una red virtual",
+    "prompt": "Dos oficinas preparan redes virtuales para emparejarlas, pero ambas reservan el mismo intervalo de direcciones privadas. ¿Qué diseño debe ajustar antes de emparejarlas?",
+    "options": [
+      {
+        "text": "Los nombres de las redes virtuales",
+        "rationale": "Cambiar el nombre no altera las direcciones que se superponen."
+      },
+      {
+        "text": "El espacio de direcciones de al menos una red",
+        "rationale": "Las redes emparejadas necesitan espacios de direcciones que no se superpongan."
+      },
+      {
+        "text": "El número de grupos de recursos",
+        "rationale": "Situarlas en grupos distintos no resuelve el conflicto de direcciones."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Emparejamiento de redes virtuales",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-46",
+    "set": 3,
+    "domain": "azure",
+    "skill": "VPN de punto a sitio",
+    "prompt": "Una ingeniera trabaja desde casa con un solo portátil. Necesita llegar por VPN a la red virtual de Azure sin conectar todo el router residencial. ¿Qué modalidad corresponde?",
+    "options": [
+      {
+        "text": "VPN de sitio a sitio",
+        "rationale": "Esta modalidad conecta redes completas normalmente mediante un dispositivo VPN local."
+      },
+      {
+        "text": "ExpressRoute",
+        "rationale": "Proporciona conectividad privada entre redes mediante una conexión contratada."
+      },
+      {
+        "text": "VPN de punto a sitio",
+        "rationale": "Un cliente VPN individual inicia una conexión a la red virtual mediante un túnel seguro."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Azure VPN Gateway",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/3-virtual-private-networks"
+      }
+    ]
+  },
+  {
+    "id": "azure-47",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Nombres privados",
+    "prompt": "Una compañía quiere que las VM de dos redes vinculadas resuelvan facturacion.interna como nombre privado sin publicar el registro en Internet. ¿Qué opción debe usar?",
+    "options": [
+      {
+        "text": "Zona privada de Azure DNS vinculada a las redes",
+        "rationale": "La zona permite resolución privada desde las redes virtuales vinculadas."
+      },
+      {
+        "text": "Zona pública de Azure DNS",
+        "rationale": "Los registros de una zona pública se diseñan para consultas públicas cuando el dominio se delega."
+      },
+      {
+        "text": "Azure VPN Gateway",
+        "rationale": "Una puerta de enlace transporta tráfico cifrado y no aloja por sí misma registros DNS privados."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure DNS",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/5-domain-name-system"
+      }
+    ]
+  },
+  {
+    "id": "azure-48",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Colas de almacenamiento",
+    "prompt": "Una aplicación recibe solicitudes de miniaturas más rápido de lo que puede procesarlas. Necesita entregar avisos persistentes a trabajadores que los consumirán después. ¿Qué servicio básico encaja?",
+    "options": [
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Table ofrece entidades NoSQL y no el modelo de mensajes pendientes de una cola."
+      },
+      {
+        "text": "Azure Queue Storage",
+        "rationale": "Queue conserva mensajes para que los trabajadores los consuman de forma asíncrona."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Files proporciona acceso compartido a archivos, no una cola administrada de mensajes."
+      },
+      {
+        "text": "Azure Managed Disks",
+        "rationale": "Los discos almacenan bloques para las VM."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Servicios de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/4-describe-azure-storage-services"
+      }
+    ]
+  },
+  {
+    "id": "azure-49",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Nivel intermedio de blobs",
+    "prompt": "Un equipo consulta grabaciones solo de manera ocasional, suele conservarlas 45 días y quiere acceso inmediato. Busca el nivel optimizado para ese patrón y periodo. ¿Cuál elige?",
+    "options": [
+      {
+        "text": "Caliente (Hot)",
+        "rationale": "Optimiza el acceso frecuente y tiene mayor coste de almacenamiento."
+      },
+      {
+        "text": "Frío (Cold)",
+        "rationale": "Es un nivel en línea para acceso muy raro con una permanencia recomendada de al menos 90 días."
+      },
+      {
+        "text": "Archivo (Archive)",
+        "rationale": "Requiere rehidratar para leer y está pensado para periodos más largos."
+      },
+      {
+        "text": "Esporádico (Cool)",
+        "rationale": "Es un nivel en línea para acceso infrecuente con permanencia recomendada de al menos 30 días."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Niveles de acceso para blobs",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-50",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Redundancia local",
+    "prompt": "Los datos de una simulación pueden regenerarse. El equipo quiere una redundancia con copias en una única ubicación física y el menor coste entre las opciones propuestas. ¿Cuál elige?",
+    "options": [
+      {
+        "text": "LRS",
+        "rationale": "LRS guarda copias en una sola ubicación física y es la opción de redundancia más económica."
+      },
+      {
+        "text": "ZRS",
+        "rationale": "ZRS distribuye las copias entre zonas de disponibilidad de la región."
+      },
+      {
+        "text": "GRS",
+        "rationale": "GRS agrega una copia en otra región."
+      },
+      {
+        "text": "RA-GRS",
+        "rationale": "RA-GRS incluye replicación a otra región y acceso de lectura al destino secundario."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Redundancia de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/3-redundancy"
+      }
+    ]
+  },
+  {
+    "id": "azure-51",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Sincronización de servidores de archivos",
+    "prompt": "Una oficina quiere conservar su servidor Windows como acceso local rápido a documentos compartidos y sincronizarlos continuamente con un recurso compartido de Azure. ¿Qué opción corresponde?",
+    "options": [
+      {
+        "text": "AzCopy",
+        "rationale": "Permite ejecutar copias de datos, pero no convierte el servidor en una caché sincronizada de Azure Files."
+      },
+      {
+        "text": "Azure File Sync",
+        "rationale": "Sincroniza un recurso compartido de Azure Files con Windows Server y puede ofrecer almacenamiento en caché local."
+      },
+      {
+        "text": "Azure Storage Explorer",
+        "rationale": "Administra datos mediante una aplicación gráfica y no mantiene sincronización continua con Windows Server."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Transferencia de archivos",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/7-identify-azure-file-movement-options"
+      }
+    ]
+  },
+  {
+    "id": "azure-52",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Puntos de conexión de almacenamiento",
+    "prompt": "Un desarrollador obtiene el nombre de una cuenta que usa el esquema estándar de Azure público y busca la URL base del servicio Blob por HTTPS. ¿Qué dirección tiene la estructura correcta?",
+    "options": [
+      {
+        "text": "https://blob.archivomunicipal.core.windows.net",
+        "rationale": "El nombre de la cuenta debe ir antes del servicio."
+      },
+      {
+        "text": "https://archivomunicipal.file.core.windows.net",
+        "rationale": "El segmento file identifica el servicio Azure Files."
+      },
+      {
+        "text": "https://archivomunicipal.blob.core.windows.net",
+        "rationale": "El formato estándar pone el nombre de la cuenta antes de blob.core.windows.net."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cuentas de almacenamiento",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/2-accounts"
+      }
+    ]
+  },
+  {
+    "id": "azure-53",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Compatibilidad de dominio",
+    "prompt": "Una aplicación migra a Azure y sigue necesitando unión a dominio, autenticación Kerberos y consultas LDAP. El equipo no quiere mantener controladores de dominio propios. ¿Qué servicio debe elegir?",
+    "options": [
+      {
+        "text": "Microsoft Entra Domain Services",
+        "rationale": "Proporciona unión a dominio, LDAP y Kerberos mediante un dominio administrado."
+      },
+      {
+        "text": "Microsoft Entra ID por sí solo",
+        "rationale": "Entra ID ofrece identidades en la nube e inicio de sesión moderno, pero no proporciona un dominio LDAP/Kerberos administrado por sí solo."
+      },
+      {
+        "text": "Microsoft Defender for Cloud",
+        "rationale": "Defender for Cloud evalúa y protege cargas, pero no proporciona servicios de dominio."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Servicios de directorio de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/2-directory-services"
+      }
+    ]
+  },
+  {
+    "id": "azure-54",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Autenticación sin contraseña",
+    "prompt": "Una organización quiere que un equipo inicie sesión sin introducir la contraseña de la cuenta. ¿Qué métodos pueden cumplirlo? Selecciona dos opciones.",
+    "options": [
+      {
+        "text": "Una llave de seguridad FIDO2",
+        "rationale": "Una llave FIDO2 puede autenticar al usuario sin enviar una contraseña de cuenta."
+      },
+      {
+        "text": "Una contraseña seguida de un código de un solo uso",
+        "rationale": "Añadir un código aporta verificación adicional, pero el flujo sigue solicitando contraseña."
+      },
+      {
+        "text": "Windows Hello para empresas",
+        "rationale": "Usa credenciales vinculadas al dispositivo que se desbloquean mediante PIN o biometría."
+      },
+      {
+        "text": "Una contraseña compleja cambiada cada semana",
+        "rationale": "El cambio de política sigue basándose en contraseña."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Métodos de autenticación",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/3-authentication-methods"
+      }
+    ]
+  },
+  {
+    "id": "azure-55",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Controles de concesión",
+    "prompt": "Para entrar a una aplicación financiera, seguridad exige un segundo factor si se inicia sesión desde fuera de la red corporativa. ¿Cuál debe ser el control de concesión de la directiva?",
+    "options": [
+      {
+        "text": "Bloquear acceso en todos los casos",
+        "rationale": "El bloqueo impide entrar incluso tras verificar la identidad."
+      },
+      {
+        "text": "Requerir autenticación multifactor",
+        "rationale": "El control de concesión exige que se complete MFA cuando coinciden las condiciones."
+      },
+      {
+        "text": "Asignar el rol de Colaborador de Azure",
+        "rationale": "El rol concede permisos sobre recursos y no añade un desafío de autenticación."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Acceso condicional",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/5-conditional-access"
+      }
+    ]
+  },
+  {
+    "id": "azure-56",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Principio de mínimo privilegio",
+    "prompt": "Una empresa asigna privilegios administrativos permanentes a un grupo de soporte. ¿Qué cambio se alinea con el mínimo privilegio en Zero Trust?",
+    "options": [
+      {
+        "text": "Entregar una cuenta privilegiada compartida por todo el turno",
+        "rationale": "Una cuenta compartida mantiene permisos amplios y dificulta atribuir acciones."
+      },
+      {
+        "text": "Mantener privilegios permanentes y rotar las contraseñas",
+        "rationale": "La rotación no reduce el permiso ni el tiempo durante el cual está activo."
+      },
+      {
+        "text": "Conceder solo los permisos necesarios durante el tiempo de la tarea",
+        "rationale": "El acceso limitado en funciones y duración reduce el alcance de un posible abuso."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Confianza cero",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/7-describe-zero-trust-model"
+      }
+    ]
+  },
+  {
+    "id": "azure-57",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Postura de seguridad",
+    "prompt": "Un responsable quiere un panel con recomendaciones para corregir configuraciones débiles y una vista de la postura de seguridad. ¿Qué funcionalidad debe consultar?",
+    "options": [
+      {
+        "text": "Administración de la postura en Defender for Cloud",
+        "rationale": "Esta capacidad evalúa la configuración y presenta recomendaciones y datos de postura."
+      },
+      {
+        "text": "Zonas de disponibilidad de Azure",
+        "rationale": "Las zonas permiten diseñar resiliencia física y no evalúan la postura de seguridad."
+      },
+      {
+        "text": "Asignaciones de Azure RBAC",
+        "rationale": "Las asignaciones indican qué acceso se ha concedido y no ofrecen una evaluación global de configuraciones."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Microsoft Defender for Cloud",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/9-describe-microsoft-defender-for-cloud"
+      }
+    ]
+  },
+  {
+    "id": "azure-58",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Elección de región",
+    "prompt": "Una empresa puede desplegar dentro de Europa. Debe limitar la latencia hacia sus operadores y necesita un servicio que solo está disponible en parte de las regiones. ¿Qué comprueba antes de elegir? Selecciona dos opciones.",
+    "options": [
+      {
+        "text": "La cercanía de la región a los operadores",
+        "rationale": "La distancia de red a los usuarios influye en la latencia percibida."
+      },
+      {
+        "text": "La cantidad de grupos de recursos que ya tiene",
+        "rationale": "Los grupos organizan recursos, pero su número no determina la latencia ni la oferta regional."
+      },
+      {
+        "text": "La disponibilidad del servicio en la región elegida",
+        "rationale": "Un servicio o funcionalidad puede ofrecerse en determinadas regiones."
+      },
+      {
+        "text": "La región en la que se creó el grupo de recursos",
+        "rationale": "El grupo almacena sus metadatos en su propia región y sus recursos pueden desplegarse en otra."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Regiones y zonas de disponibilidad",
+        "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-overview"
+      },
+      {
+        "label": "Ámbitos de Azure Resource Manager",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-59",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Mantenimiento en regiones emparejadas",
+    "prompt": "Un equipo despliega una carga en dos regiones emparejadas. ¿Qué práctica de Azure para las actualizaciones planificadas reduce la probabilidad de que un mismo cambio afecte a ambas a la vez?",
+    "options": [
+      {
+        "text": "Actualizar ambas regiones al mismo tiempo",
+        "rationale": "Aplicar el mismo cambio de forma simultánea aumentaría la exposición a un defecto común."
+      },
+      {
+        "text": "Procurar escalonar las actualizaciones de las dos regiones",
+        "rationale": "La planificación escalonada reduce el riesgo de que una actualización defectuosa afecte a las dos regiones de forma simultánea."
+      },
+      {
+        "text": "Mover los recursos de una región a la otra cada vez que hay mantenimiento",
+        "rationale": "El emparejamiento no traslada automáticamente los recursos a otra región."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Regiones emparejadas",
+        "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-paired"
+      }
+    ]
+  },
+  {
+    "id": "azure-60",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Ubicación de grupos de recursos",
+    "prompt": "Una responsable crea el grupo de recursos en una región y quiere ubicar una aplicación en otra. ¿Qué explica la opción de región del grupo?",
+    "options": [
+      {
+        "text": "Indica dónde se almacenan los metadatos del grupo",
+        "rationale": "El grupo tiene su propia ubicación administrativa para los metadatos, independiente de la de los recursos."
+      },
+      {
+        "text": "Determina la región obligatoria de todos los recursos del grupo",
+        "rationale": "Los recursos del grupo pueden implementarse en regiones distintas, salvo restricciones aplicadas aparte."
+      },
+      {
+        "text": "Define la región emparejada para los datos de cualquier servicio",
+        "rationale": "La replicación depende del servicio y de su configuración, no de la ubicación del grupo."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Jerarquía de administración de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure"
+      },
+      {
+        "label": "Ámbitos de Azure Resource Manager",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-61",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Componentes de una VM",
+    "prompt": "En un diseño nuevo se crea una VM convencional con disco de sistema persistente y conexión a una red virtual. ¿Qué dos componentes forman parte de ese diseño? Selecciona dos opciones.",
+    "options": [
+      {
+        "text": "Un disco de sistema operativo",
+        "rationale": "Almacena el sistema operativo desde el que arranca la VM."
+      },
+      {
+        "text": "Una IP pública propia",
+        "rationale": "La VM puede usar únicamente direccionamiento privado si el diseño de conectividad lo permite."
+      },
+      {
+        "text": "Una interfaz de red",
+        "rationale": "Conecta la VM a la subred y lleva la configuración IP."
+      },
+      {
+        "text": "Un circuito de ExpressRoute",
+        "rationale": "El circuito enlaza redes externas y no es necesario para crear la VM."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Máquinas virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/2-virtual-machines"
+      },
+      {
+        "label": "Máquinas virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-62",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Contenedores administrados",
+    "prompt": "Un servicio de pedidos empaquetado como contenedor debe ejecutar un proceso web y ajustar réplicas por peticiones HTTP. El equipo no quiere administrar ni acceder directamente a un clúster Kubernetes. ¿Qué opción es la más indicada?",
+    "options": [
+      {
+        "text": "Azure Virtual Desktop",
+        "rationale": "Está diseñado para entregar escritorios y aplicaciones a usuarios."
+      },
+      {
+        "text": "Azure Container Instances",
+        "rationale": "Permite ejecutar contenedores directamente y carece del escalado administrado de aplicaciones requerido por el escenario."
+      },
+      {
+        "text": "Azure Container Apps",
+        "rationale": "Aloja aplicaciones contenedorizadas con escalado mediante reglas HTTP y abstrae el clúster."
+      },
+      {
+        "text": "Azure Virtual Machines",
+        "rationale": "Las VM requieren gestionar el software que ejecuta el contenedor y configurar el escalado del servicio."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Introducción a Azure Container Apps",
+        "url": "https://learn.microsoft.com/en-us/azure/container-apps/overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-63",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Publicación de aplicaciones web",
+    "prompt": "Una API está en App Service con un plan compatible. El equipo quiere probar la siguiente versión en un punto de acceso separado y promoverla intercambiando la versión con producción. ¿Qué capacidad utiliza?",
+    "options": [
+      {
+        "text": "Conjuntos de disponibilidad",
+        "rationale": "Distribuyen máquinas virtuales para reducir interrupciones de infraestructura."
+      },
+      {
+        "text": "Grupos de recursos",
+        "rationale": "Agrupan recursos, pero no intercambian las versiones activas de una aplicación."
+      },
+      {
+        "text": "Ranuras de implementación",
+        "rationale": "Cada ranura tiene su propio nombre de host y puede intercambiar su aplicación con producción."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Alojamiento de aplicaciones",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/7-describe-application-hosting-options"
+      },
+      {
+        "label": "Ranuras de implementación de App Service",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots"
+      }
+    ]
+  },
+  {
+    "id": "azure-64",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Enrutamiento entre redes",
+    "prompt": "Una red central está emparejada con dos redes satélite. No hay rutas o dispositivos adicionales. ¿Qué ocurre con el tráfico entre las dos satélites?",
+    "options": [
+      {
+        "text": "Se enruta automáticamente a través de la red central",
+        "rationale": "El emparejamiento por sí solo no proporciona transitividad."
+      },
+      {
+        "text": "Las satélites necesitan una conexión adicional o un diseño de enrutamiento explícito",
+        "rationale": "Los emparejamientos existentes conectan cada satélite con la red central, sin crear una ruta directa entre satélites."
+      },
+      {
+        "text": "Solo hace falta crear el mismo nombre DNS en ambas",
+        "rationale": "Resolver un nombre no establece una ruta de red."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Emparejamiento de redes virtuales",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-65",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Acceso público de un servicio",
+    "prompt": "Una cuenta de almacenamiento conserva su punto de conexión público, accesible mediante una dirección pública según sus reglas de red y empieza a usar un punto privado. El equipo debe impedir cualquier acceso de datos por la ruta pública. ¿Qué debe hacer?",
+    "options": [
+      {
+        "text": "Confiar en que el punto privado elimina el punto público",
+        "rationale": "Crear un punto privado no deshabilita automáticamente el acceso por el punto público."
+      },
+      {
+        "text": "Eliminar las cuentas de usuario invitado",
+        "rationale": "Las identidades externas no controlan por sí solas la exposición del punto de conexión."
+      },
+      {
+        "text": "Deshabilitar el acceso de red pública en la cuenta",
+        "rationale": "La configuración de red puede bloquear la ruta pública mientras el punto privado sigue siendo utilizable."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Puntos de conexión privados",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview"
+      },
+      {
+        "label": "Seguridad de red en Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security"
+      }
+    ]
+  },
+  {
+    "id": "azure-66",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Azure DNS y registro de dominios",
+    "prompt": "Una startup todavía no posee el dominio que quiere publicar. ¿Qué necesita antes de delegar su DNS público a Azure DNS?",
+    "options": [
+      {
+        "text": "Registrar el dominio mediante un registrador",
+        "rationale": "Azure DNS aloja la zona y sus registros, mientras el registro del dominio se realiza a través de un registrador."
+      },
+      {
+        "text": "Configurar un punto de conexión de servicio",
+        "rationale": "Este recurso habilita acceso a servicios de Azure desde una red virtual."
+      },
+      {
+        "text": "Crear un registro en una zona DNS privada",
+        "rationale": "El registro interno no obtiene derechos para publicar el nombre público."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure DNS",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/5-domain-name-system"
+      }
+    ]
+  },
+  {
+    "id": "azure-67",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Datos NoSQL en tablas",
+    "prompt": "Un sensor envía lecturas con propiedades opcionales según el modelo. La aplicación consulta por clave de partición y de fila y no necesita un esquema relacional fijo. ¿Qué servicio de Azure Storage encaja?",
+    "options": [
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Table almacena entidades NoSQL identificadas por clave de partición y de fila, con propiedades que pueden variar."
+      },
+      {
+        "text": "Azure Queue Storage",
+        "rationale": "Queue conserva mensajes para su consumo y no ofrece consultas por claves de entidades."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Files expone archivos compartidos y no un almacén de entidades consultables."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Servicios de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/4-describe-azure-storage-services"
+      }
+    ]
+  },
+  {
+    "id": "azure-68",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Almacenamiento frío en línea",
+    "prompt": "Una aseguradora guarda capturas que casi nunca consulta durante al menos un año. Necesita lectura rápida sin rehidratación y el menor coste de almacenamiento entre los niveles en línea. ¿Qué elige?",
+    "options": [
+      {
+        "text": "Frío (Cold)",
+        "rationale": "Cold está optimizado para datos raramente accedidos que deben seguir en línea con recuperación rápida."
+      },
+      {
+        "text": "Esporádico (Cool)",
+        "rationale": "Cool permanece en línea y tiene mayor coste de almacenamiento que Cold."
+      },
+      {
+        "text": "Archivo (Archive)",
+        "rationale": "Archive reduce el coste de almacenamiento, pero es un nivel sin conexión."
+      },
+      {
+        "text": "Caliente (Hot)",
+        "rationale": "Hot prima el acceso frecuente y tiene el mayor coste de almacenamiento de los niveles en línea."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Niveles de acceso para blobs",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-69",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Redundancia con lectura secundaria",
+    "prompt": "Una aplicación quiere consultar blobs de la región secundaria durante una interrupción en la principal antes de conmutar por error. No necesita redundancia entre zonas. ¿Qué opción ofrece lectura secundaria y usa LRS en la primaria?",
+    "options": [
+      {
+        "text": "GRS",
+        "rationale": "Replica a una región secundaria, pero no habilita su lectura directa antes de la conmutación."
+      },
+      {
+        "text": "RA-GRS",
+        "rationale": "Emplea LRS en la región principal y habilita un punto de conexión de lectura en la secundaria."
+      },
+      {
+        "text": "ZRS",
+        "rationale": "Distribuye copias entre zonas de la región principal y carece de región secundaria."
+      },
+      {
+        "text": "RA-GZRS",
+        "rationale": "Permite leer en la secundaria, pero usa ZRS entre zonas de la región principal."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Redundancia de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/3-redundancy"
+      }
+    ]
+  },
+  {
+    "id": "azure-70",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Archivos compartidos de alto rendimiento",
+    "prompt": "Un servidor que usa SMB necesita un recurso compartido basado en SSD con latencia coherente. Entre estos tipos de cuenta, ¿cuál está especializado en ese servicio?",
+    "options": [
+      {
+        "text": "Blobs en bloques prémium",
+        "rationale": "Cuenta especializada en blobs en bloques o de anexión, no en recursos SMB."
+      },
+      {
+        "text": "Archivos compartidos prémium",
+        "rationale": "Este tipo de cuenta utiliza SSD y está destinado a recursos compartidos de Azure Files."
+      },
+      {
+        "text": "Blobs en páginas prémium",
+        "rationale": "Este tipo admite blobs en páginas para operaciones aleatorias de lectura y escritura."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cuentas de almacenamiento",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/2-accounts"
+      }
+    ]
+  },
+  {
+    "id": "azure-71",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Niveles en File Sync",
+    "prompt": "El disco local de una oficina se está llenando. Se requiere conservar visibles los archivos poco usados y descargar su contenido desde Azure solo cuando alguien los abra. ¿Qué característica se habilita?",
+    "options": [
+      {
+        "text": "Replicación geográfica GRS",
+        "rationale": "GRS copia datos entre regiones de Azure y no libera espacio del servidor local."
+      },
+      {
+        "text": "Nivel Archive de Blob Storage",
+        "rationale": "Archive opera sobre blobs y requiere rehidratación, en vez de ofrecer recuperación transparente de archivos SMB."
+      },
+      {
+        "text": "Organización por niveles en la nube de Azure File Sync",
+        "rationale": "La característica deja la estructura y los archivos representados localmente y recupera a demanda el contenido almacenado en Azure Files."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Sincronización de Azure Files",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction"
+      },
+      {
+        "label": "Transferencia de archivos",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/7-identify-azure-file-movement-options"
+      }
+    ]
+  },
+  {
+    "id": "azure-72",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Identidades en un dominio administrado",
+    "prompt": "Una organización ya dispone de usuarios y grupos en Entra ID. Al activar Entra Domain Services, ¿qué dirección de sincronización se usa para esas identidades?",
+    "options": [
+      {
+        "text": "Del dominio administrado hacia Entra ID únicamente",
+        "rationale": "El dominio administrado no publica por ese mecanismo cambios de identidades de vuelta al directorio."
+      },
+      {
+        "text": "De Entra ID hacia el dominio administrado",
+        "rationale": "El servicio sincroniza usuarios y grupos en una sola dirección desde Entra ID hacia el dominio administrado."
+      },
+      {
+        "text": "En ambas direcciones de forma automática",
+        "rationale": "El servicio no proporciona sincronización bidireccional para esas identidades."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Dominios de Microsoft Entra Domain Services",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/domain-services/overview"
+      },
+      {
+        "label": "Servicios de directorio de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/2-directory-services"
+      }
+    ]
+  },
+  {
+    "id": "azure-73",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Identidad de clientes",
+    "prompt": "Una cadena de tiendas crea un sitio para consumidores. Quiere que los compradores puedan registrarse y acceder a sus pedidos mediante una experiencia de identidad externa de cliente. ¿Qué modalidad corresponde?",
+    "options": [
+      {
+        "text": "Microsoft Entra External ID para clientes en un inquilino externo",
+        "rationale": "La configuración de cliente permite crear flujos de registro e inicio de sesión para aplicaciones orientadas a consumidores."
+      },
+      {
+        "text": "Colaboración B2B en el inquilino del personal",
+        "rationale": "B2B permite acceso de invitados a recursos de colaboración de una organización."
+      },
+      {
+        "text": "Microsoft Entra Domain Services",
+        "rationale": "Este servicio aporta compatibilidad con protocolos de dominio para recursos de una organización."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Identidades externas",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/4-external-identities"
+      }
+    ]
+  },
+  {
+    "id": "azure-74",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Elementos de una asignación RBAC",
+    "prompt": "Un equipo tiene que explicar quién realiza qué acciones y dónde. ¿Qué elementos se combinan en una asignación de rol de Azure? Selecciona tres opciones.",
+    "options": [
+      {
+        "text": "Una entidad de seguridad",
+        "rationale": "Identifica al usuario, grupo, entidad de servicio o identidad administrada que recibe el acceso."
+      },
+      {
+        "text": "Una definición de rol",
+        "rationale": "Agrupa las operaciones que el rol permite realizar."
+      },
+      {
+        "text": "La región emparejada",
+        "rationale": "La ubicación secundaria no forma parte de la asignación."
+      },
+      {
+        "text": "Un ámbito",
+        "rationale": "Delimita los recursos a los que se aplica la asignación."
+      }
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Azure RBAC",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/6-role-based-access-control"
+      }
+    ]
+  },
+  {
+    "id": "azure-75",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Supuesto de brecha",
+    "prompt": "Tras detectar una cuenta comprometida, seguridad rediseña la red para limitar cuántas aplicaciones pueden resultar afectadas si se compromete otra cuenta. ¿Qué medida refleja el principio de asumir una brecha?",
+    "options": [
+      {
+        "text": "Colocar todos los servicios en un único segmento con acceso mutuo",
+        "rationale": "La conectividad sin límites amplía el alcance potencial del incidente."
+      },
+      {
+        "text": "Confiar en todas las conexiones internas después de iniciar sesión",
+        "rationale": "La confianza implícita facilita que un atacante reutilice el acceso concedido."
+      },
+      {
+        "text": "Segmentar el acceso y supervisar desplazamientos entre segmentos",
+        "rationale": "La segmentación limita el radio de impacto y la supervisión ayuda a detectar actividad anómala."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Confianza cero",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/7-describe-zero-trust-model"
+      }
+    ]
+  },
+  {
+    "id": "azure-76",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Capa de seguridad de aplicaciones",
+    "prompt": "En un diseño con defensa en profundidad, el equipo corrige una validación de entradas defectuosa en su API. ¿En qué capa actúa directamente esta corrección?",
+    "options": [
+      {
+        "text": "Capa física",
+        "rationale": "La capa física protege el acceso a instalaciones y hardware."
+      },
+      {
+        "text": "Capa de red",
+        "rationale": "La capa de red controla la conectividad y el flujo de tráfico."
+      },
+      {
+        "text": "Seguridad de aplicaciones",
+        "rationale": "La validación forma parte de la lógica y los controles del código de aplicación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Defensa en profundidad",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/8-describe-defense-depth"
+      }
+    ]
+  },
+  {
+    "id": "azure-77",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Resiliencia regional",
+    "prompt": "Las instancias de una aplicación sobreviven a la pérdida de una zona. Ahora se exige recuperación ante la indisponibilidad de toda su región. ¿Qué ampliación responde al nuevo alcance?",
+    "options": [
+      {
+        "text": "Añadir otra subred en la región principal",
+        "rationale": "Otra subred no mueve capacidad fuera de la región."
+      },
+      {
+        "text": "Preparar recursos y datos recuperables en una segunda región",
+        "rationale": "Una segunda región proporciona una ubicación independiente sobre la que ejecutar el plan de recuperación regional."
+      },
+      {
+        "text": "Aumentar la capacidad en las mismas zonas",
+        "rationale": "Añadir capacidad local no cubre una interrupción que afecta a toda la región."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Regiones y zonas de disponibilidad",
+        "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-overview"
+      },
+      {
+        "label": "Regiones emparejadas",
+        "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-paired"
+      }
+    ]
+  },
+  {
+    "id": "azure-78",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Pertenencia a grupos de recursos",
+    "prompt": "Dos equipos quieren que una misma cuenta de almacenamiento pertenezca simultáneamente a sus dos grupos de recursos. ¿Qué diseño respeta Azure Resource Manager?",
+    "options": [
+      {
+        "text": "Mantener la cuenta en un grupo y conceder acceso a los dos equipos",
+        "rationale": "Un recurso pertenece a un solo grupo a la vez, y el acceso de ambos equipos puede administrarse mediante permisos."
+      },
+      {
+        "text": "Registrar la misma cuenta como miembro de los dos grupos",
+        "rationale": "Azure no permite que un recurso tenga dos grupos de recursos simultáneos."
+      },
+      {
+        "text": "Mover la cuenta a un grupo de administración como recurso hijo directo",
+        "rationale": "El grupo de administración organiza suscripciones y otros grupos de administración."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Ámbitos de Azure Resource Manager",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-79",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Conectividad de máquinas virtuales",
+    "prompt": "Durante una migración se quiere cambiar la configuración de IP privada de una VM. ¿En qué recurso de Azure reside la configuración IP con la que se conecta a la subred?",
+    "options": [
+      {
+        "text": "En el disco del sistema operativo",
+        "rationale": "El disco proporciona almacenamiento para el sistema de la VM y no representa la conexión a la subred en Azure."
+      },
+      {
+        "text": "En el conjunto de disponibilidad",
+        "rationale": "El conjunto distribuye las VM entre dominios de error y actualización."
+      },
+      {
+        "text": "En la interfaz de red",
+        "rationale": "La interfaz contiene la configuración IP privada y vincula la VM con su subred."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Máquinas virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/2-virtual-machines"
+      },
+      {
+        "label": "Interfaces de red de Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface"
+      }
+    ]
+  },
+  {
+    "id": "azure-80",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Puntos de conexión de servicio",
+    "prompt": "Una empresa habilita un punto de conexión de servicio de Azure Storage en una subred. ¿Qué lo distingue de un punto de conexión privado?",
+    "options": [
+      {
+        "text": "Crea en la subred una interfaz con una IP privada para la cuenta",
+        "rationale": "Esa es la característica del punto de conexión privado."
+      },
+      {
+        "text": "La subred se identifica ante Storage y se sigue usando el punto público del servicio",
+        "rationale": "El punto de conexión de servicio habilita el acceso por la red troncal para la subred autorizada sin crear una interfaz privada para la cuenta."
+      },
+      {
+        "text": "Publica en Internet las IP privadas de las VM de la subred",
+        "rationale": "El punto de conexión de servicio no asigna IP públicas a las VM ni publica sus IP privadas."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Puntos de conexión de servicio para redes virtuales",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview"
+      },
+      {
+        "label": "Puntos de conexión privados",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-81",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Aislamiento de contenedores y VM",
+    "prompt": "Un curso compara contenedores Linux en un host con VM completas. ¿Qué diferencia explica que un contenedor normalmente se inicie sin arrancar un sistema operativo invitado completo?",
+    "options": [
+      {
+        "text": "Los contenedores de ese host comparten el núcleo del sistema",
+        "rationale": "Los contenedores normalmente aíslan procesos y dependencias utilizando el núcleo del entorno anfitrión."
+      },
+      {
+        "text": "Las VM comparten el mismo sistema operativo invitado",
+        "rationale": "Cada VM ejecuta su propio sistema operativo invitado."
+      },
+      {
+        "text": "Todo contenedor arranca un sistema operativo invitado exclusivo",
+        "rationale": "El modelo habitual de contenedores no requiere iniciar un sistema operativo completo por contenedor."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Contenedores de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/5-containers"
+      },
+      {
+        "label": "Máquinas virtuales de Azure",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/2-virtual-machines"
+      }
+    ]
+  },
+  {
+    "id": "azure-82",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Escalado de funciones",
+    "prompt": "Una tarea eventual se ejecuta con Azure Functions en un plan que admite escalar a cero. ¿Qué propiedad permite reducir la capacidad reservada durante periodos sin eventos?",
+    "options": [
+      {
+        "text": "El alojamiento conserva siempre la capacidad máxima reservada",
+        "rationale": "Conservar la capacidad máxima impide escalar a cero."
+      },
+      {
+        "text": "El programador cambia a mano el tamaño de las VM para cada evento",
+        "rationale": "Cambiar el tamaño manualmente no es necesario en el plan descrito."
+      },
+      {
+        "text": "El plan puede retirar las instancias de ejecución cuando no hay demanda",
+        "rationale": "Los planes compatibles ajustan la capacidad según la carga y pueden liberar todas las instancias durante la inactividad."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Azure Functions",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/6-functions"
+      },
+      {
+        "label": "Planes de hospedaje de Azure Functions",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale"
+      }
+    ]
+  },
+  {
+    "id": "azure-83",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Publicación de aplicaciones remotas",
+    "prompt": "Los diseñadores solo necesitan abrir una aplicación Windows en el escritorio local, sin entrar al escritorio remoto completo. ¿Qué modalidad de Azure Virtual Desktop publica esa experiencia?",
+    "options": [
+      {
+        "text": "Escritorio completo",
+        "rationale": "Entrega una sesión con el escritorio remoto de Windows."
+      },
+      {
+        "text": "RemoteApp",
+        "rationale": "Publica aplicaciones individuales que el usuario puede iniciar con su cliente de escritorio remoto."
+      },
+      {
+        "text": "Una zona DNS privada",
+        "rationale": "Resuelve nombres internos y no transmite aplicaciones."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Azure Virtual Desktop",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/4-virtual-desktop"
+      },
+      {
+        "label": "Información general de Azure Virtual Desktop",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-desktop/overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-84",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Cifrado en conectividad privada",
+    "prompt": "Un auditor pregunta si el tráfico del circuito ExpressRoute está cifrado de forma predeterminada por el hecho de viajar por una conexión privada. ¿Cuál es la respuesta correcta?",
+    "options": [
+      {
+        "text": "La conexión privada evita Internet público, pero el cifrado requiere diseñar una capa adicional",
+        "rationale": "ExpressRoute no cifra el tráfico por defecto. Existen opciones como MACsec con ExpressRoute Direct o IPsec según el diseño."
+      },
+      {
+        "text": "ExpressRoute siempre aplica IPsec de forma automática",
+        "rationale": "IPsec requiere configuración y no se activa por crear el circuito."
+      },
+      {
+        "text": "ExpressRoute cifra solo los registros DNS de la conexión",
+        "rationale": "El circuito aporta transporte privado, no cifrado automático de registros DNS."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Azure ExpressRoute",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-networking-services/4-expressroute"
+      },
+      {
+        "label": "Preguntas frecuentes de ExpressRoute",
+        "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs"
+      }
+    ]
+  },
+  {
+    "id": "azure-85",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Registros de Azure DNS",
+    "prompt": "Un administrador debe definir en Azure DNS el nombre api dentro de una zona y asignarle la dirección IPv4 fija 192.0.2.10. ¿Qué tipo de registro corresponde?",
+    "options": [
+      {
+        "text": "AAAA",
+        "rationale": "AAAA vincula un nombre con una dirección IPv6."
+      },
+      {
+        "text": "CNAME",
+        "rationale": "Un registro CNAME indica otro nombre DNS como destino, no una dirección IPv4 literal."
+      },
+      {
+        "text": "A",
+        "rationale": "Un registro A asocia el nombre de host con una dirección IPv4."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Zonas y registros de Azure DNS",
+        "url": "https://learn.microsoft.com/en-us/azure/dns/dns-zones-records"
+      }
+    ]
+  },
+  {
+    "id": "azure-86",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Procesamiento de mensajes de cola",
+    "prompt": "Un trabajador obtiene un mensaje de Azure Queue Storage, completa el trabajo y quiere impedir que la misma entrada reaparezca cuando termine su periodo de invisibilidad. ¿Qué debe hacer?",
+    "options": [
+      {
+        "text": "Insertar de nuevo el mensaje con el mismo texto",
+        "rationale": "Eso agregaría otra entrada a la cola."
+      },
+      {
+        "text": "Esperar a que termine el periodo de invisibilidad",
+        "rationale": "Si el mensaje sigue en la cola al terminar ese periodo, otro consumidor puede obtenerlo."
+      },
+      {
+        "text": "Eliminar el mensaje procesado de la cola",
+        "rationale": "Leer el mensaje para procesarlo lo oculta temporalmente. Eliminarlo después de completar el trabajo retira esa entrada."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Creación y uso de colas de almacenamiento",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/queues/storage-quickstart-queues-portal"
+      }
+    ]
+  },
+  {
+    "id": "azure-87",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Tipos de blobs",
+    "prompt": "Un componente modifica segmentos arbitrarios de un archivo grande mediante lecturas y escrituras por posición. ¿Qué tipo de blob corresponde a ese patrón de acceso aleatorio?",
+    "options": [
+      {
+        "text": "Blob en páginas",
+        "rationale": "Los blobs en páginas se optimizan para lecturas y escrituras aleatorias por rangos."
+      },
+      {
+        "text": "Blob de anexión",
+        "rationale": "Está optimizado para agregar bloques al final, como en un registro de eventos."
+      },
+      {
+        "text": "Blob en bloques",
+        "rationale": "Es apropiado para objetos o archivos transferidos como bloques, no está optimizado para escrituras aleatorias por páginas."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cuentas de almacenamiento",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/2-accounts"
+      },
+      {
+        "label": "Tipos de blobs",
+        "url": "https://learn.microsoft.com/en-us/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs"
+      }
+    ]
+  },
+  {
+    "id": "azure-88",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Recuperación de un blob de archivo",
+    "prompt": "Una auditoría solicita un blob que ya está en el nivel Archive. ¿Qué paso se necesita para poder leer su contenido?",
+    "options": [
+      {
+        "text": "Cambiar de LRS a ZRS",
+        "rationale": "Los modos de redundancia no vuelven legible un blob archivado."
+      },
+      {
+        "text": "Rehidratarlo a un nivel en línea compatible",
+        "rationale": "La rehidratación lleva los datos a un nivel en línea para poder leer el contenido."
+      },
+      {
+        "text": "Configurar un punto de conexión privado",
+        "rationale": "El punto privado cambia la ruta de red y no modifica el nivel de acceso."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Niveles de acceso para blobs",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
+      },
+      {
+        "label": "Rehidratación de blobs archivados",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-overview"
+      }
+    ]
+  },
+  {
+    "id": "azure-89",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Redundancia combinada",
+    "prompt": "Una cuenta debe usar ZRS en la región principal y replicarse de manera asíncrona a una región secundaria. La aplicación accederá al destino solo tras una conmutación. ¿Qué opción incluye esa combinación sin lectura secundaria previa?",
+    "options": [
+      {
+        "text": "ZRS",
+        "rationale": "Usa zonas de disponibilidad de una región y no replica a otra."
+      },
+      {
+        "text": "GRS",
+        "rationale": "Replica en otra región, pero no distribuye las copias primarias entre zonas."
+      },
+      {
+        "text": "GZRS",
+        "rationale": "Combina zonas en la principal con replicación a otra región y no concede lectura secundaria antes de la conmutación."
+      },
+      {
+        "text": "RA-GZRS",
+        "rationale": "Añade acceso de lectura a la secundaria antes de conmutar."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Redundancia de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/3-redundancy"
+      }
+    ]
+  },
+  {
+    "id": "azure-90",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Replicación asincrónica",
+    "prompt": "Un equipo acaba de escribir datos en una cuenta GRS cuando la región primaria queda inaccesible. ¿Qué puede pasar si se fuerza la conmutación por error?",
+    "options": [
+      {
+        "text": "Pueden perderse las escrituras posteriores a la última sincronización",
+        "rationale": "La réplica secundaria se actualiza de forma asíncrona, así que puede no contener las últimas escrituras confirmadas en la primaria."
+      },
+      {
+        "text": "Todas las escrituras confirmadas están garantizadas en la secundaria",
+        "rationale": "GRS confirma las escrituras primarias sin esperar la réplica entre regiones."
+      },
+      {
+        "text": "ZRS reemplaza automáticamente a GRS para recuperar los datos",
+        "rationale": "La redundancia nueva no puede recuperar escrituras que nunca llegaron a la secundaria."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Redundancia de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/3-redundancy"
+      },
+      {
+        "label": "Regiones emparejadas",
+        "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-paired"
+      }
+    ]
+  },
+  {
+    "id": "azure-91",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Relación entre SSO y MFA",
+    "prompt": "Una empleada supera MFA al entrar al portal y después abre dos aplicaciones integradas sin volver a autenticarse durante esa sesión. ¿Qué dos afirmaciones explican lo ocurrido? Selecciona dos opciones.",
+    "options": [
+      {
+        "text": "La reutilización de la sesión reduce MFA a una contraseña",
+        "rationale": "La segunda comprobación ya ocurrió al autenticarse y el uso de la sesión no la elimina."
+      },
+      {
+        "text": "MFA reforzó la comprobación de la identidad al inicio de sesión",
+        "rationale": "La autenticación exigió factores de categorías distintas."
+      },
+      {
+        "text": "SSO concede permisos administrativos en las aplicaciones",
+        "rationale": "SSO autentica al usuario; las aplicaciones siguen aplicando sus permisos."
+      },
+      {
+        "text": "SSO permitió reutilizar la sesión con las aplicaciones integradas",
+        "rationale": "Las aplicaciones confían en la sesión iniciada con el proveedor de identidad."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Métodos de autenticación",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/3-authentication-methods"
+      }
+    ]
+  },
+  {
+    "id": "azure-92",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Cumplimiento del dispositivo",
+    "prompt": "Una empresa condiciona la entrada a nóminas a que el equipo cumpla requisitos de seguridad administrados y haya sido marcado como compatible. ¿Qué control de concesión aplica?",
+    "options": [
+      {
+        "text": "Requerir el rol Propietario en la suscripción",
+        "rationale": "Propietario da control de Azure en un ámbito, sin comprobar el estado del dispositivo."
+      },
+      {
+        "text": "Requerir que el dispositivo esté marcado como compatible",
+        "rationale": "Acceso condicional puede evaluar el requisito de compatibilidad suministrado por la administración de dispositivos."
+      },
+      {
+        "text": "Invitar al usuario como externo",
+        "rationale": "La invitación agrega una identidad de invitado y no demuestra compatibilidad del dispositivo."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Acceso condicional",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/5-conditional-access"
+      }
+    ]
+  },
+  {
+    "id": "azure-93",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Permisos sobre datos de Storage",
+    "prompt": "Una persona con rol Lector en una cuenta ve su configuración, pero recibe acceso denegado al listar blobs usando su identidad de Entra. ¿Qué rol integrado permite leer los blobs sin modificarlos?",
+    "options": [
+      {
+        "text": "Colaborador",
+        "rationale": "Colaborador administra recursos y es más amplio en el plano de administración, pero no concede por sí mismo acceso de datos mediante la identidad."
+      },
+      {
+        "text": "Propietario",
+        "rationale": "Propietario da administración de recursos y permisos en el ámbito; es más amplio y tampoco equivale a un rol de lectura de datos de blobs."
+      },
+      {
+        "text": "Lector de datos de blobs de almacenamiento",
+        "rationale": "El rol autoriza la lectura y enumeración de datos de Blob Storage dentro del ámbito asignado."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Azure RBAC",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/6-role-based-access-control"
+      },
+      {
+        "label": "Roles de administración y de datos",
+        "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles"
+      }
+    ]
+  },
+  {
+    "id": "azure-94",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Protección física",
+    "prompt": "En un modelo de defensa en profundidad, un auditor clasifica los controles de entrada con vigilancia y credenciales para acceder a la sala de equipos. ¿A qué capa corresponden?",
+    "options": [
+      {
+        "text": "Seguridad física",
+        "rationale": "Los controles limitan el acceso presencial a instalaciones y hardware."
+      },
+      {
+        "text": "Seguridad de la aplicación",
+        "rationale": "Esta capa protege el código y el comportamiento de las aplicaciones."
+      },
+      {
+        "text": "Seguridad de red",
+        "rationale": "Esta capa controla conectividad y tráfico entre sistemas."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Defensa en profundidad",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/8-describe-defense-depth"
+      }
+    ]
+  },
+  {
+    "id": "azure-95",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Seguridad en entornos híbridos",
+    "prompt": "Una empresa usa Azure y otro proveedor de nube. Busca una vista de postura de seguridad para los entornos compatibles que conecte y quiere revisar recomendaciones en un solo lugar. ¿Qué capacidad encaja?",
+    "options": [
+      {
+        "text": "Azure DNS privado",
+        "rationale": "Resuelve nombres dentro de las redes configuradas y no evalúa configuraciones de seguridad."
+      },
+      {
+        "text": "Microsoft Defender for Cloud con conectores de nube",
+        "rationale": "Puede incorporar entornos compatibles y mostrar recomendaciones de postura en una vista central."
+      },
+      {
+        "text": "Un único grupo de recursos de Azure",
+        "rationale": "Los grupos de recursos organizan recursos de Azure y no incorporan por sí solos evaluaciones de otra nube."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Microsoft Defender for Cloud",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/9-describe-microsoft-defender-for-cloud"
+      }
+    ]
+  }
+]

@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+@custom-variant dark {
+  :where(html:has(meta[name='color-scheme'][content='dark'])) &,
+  &:where(html:has(meta[name='color-scheme'][content='dark'])) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where(html:not(:has(meta[name='color-scheme'][content='light']))) &,
+    &:where(html:not(:has(meta[name='color-scheme'][content='light']))) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light dark;
+  --background: #f7f9fc;
+  --foreground: #192238;
+  --card: #fff;
+  --primary: #244cc5;
+  --primary-foreground: #fff;
+  --secondary: #edf2fc;
+  --secondary-foreground: #1c3d9b;
+  --muted: #eef1f7;
+  --muted-foreground: #516078;
+  --accent: #eaf0ff;
+  --accent-foreground: #183b9c;
+  --destructive: #a5243c;
+  --destructive-foreground: #fff;
+  --border: #dbe3ee;
+  --input: #bac7db;
+  --ring: #2852d2;
+  --success: #17644d;
+  --success-surface: #eaf7ef;
+  --success-border: #bfdfd2;
+  --pending: #74480a;
+  --pending-surface: #fff3d8;
+  --pending-border: #efce97;
+  --incorrect-surface: #fff0f2;
+  --info-border: #9cb4f1;
+  --hero-border: #dbe6fa;
+  --hero-heading: #162853;
+  --hero-copy: #465876;
+  --hero-badge: #ffffff99;
+  --hero-badge-border: #adbfeb;
+  --hero-glow: #d5e2ff;
+  --hero-start: #f5f8ff;
+  --hero-end: #e8f0ff;
+  --selection-background: #dbe6ff;
+  --selection-foreground: #142b6b;
+  --overlay: #14213d80;
+  --radius: 0.65rem;
+
+  @variant dark {
+    --background: #101726;
+    --foreground: #edf2ff;
+    --card: #182236;
+    --primary: #a2b9ff;
+    --primary-foreground: #112144;
+    --secondary: #27375b;
+    --secondary-foreground: #dce6ff;
+    --muted: #242e43;
+    --muted-foreground: #b5c2da;
+    --accent: #23365e;
+    --accent-foreground: #dbe7ff;
+    --destructive: #ffaaba;
+    --destructive-foreground: #2b121b;
+    --border: #33425c;
+    --input: #5d7399;
+    --ring: #aac0ff;
+    --success: #94ddb8;
+    --success-surface: #15362e;
+    --success-border: #366e5b;
+    --pending: #f8d38b;
+    --pending-surface: #3a2c19;
+    --pending-border: #795a2e;
+    --incorrect-surface: #402734;
+    --info-border: #4b68a5;
+    --hero-border: #354a76;
+    --hero-heading: #f1f5ff;
+    --hero-copy: #b9c7e3;
+    --hero-badge: #223459;
+    --hero-badge-border: #4c6194;
+    --hero-glow: #293d67;
+    --hero-start: #18253e;
+    --hero-end: #1b2b4a;
+    --selection-background: #36579a;
+    --selection-foreground: #f1f5ff;
+    --overlay: #040811c0;
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-success-border: var(--success-border);
+  --color-pending: var(--pending);
+  --color-pending-surface: var(--pending-surface);
+  --color-pending-border: var(--pending-border);
+  --color-incorrect-surface: var(--incorrect-surface);
+  --color-info-border: var(--info-border);
+  --color-hero-border: var(--hero-border);
+  --color-hero-heading: var(--hero-heading);
+  --color-hero-copy: var(--hero-copy);
+  --color-hero-badge: var(--hero-badge);
+  --color-hero-badge-border: var(--hero-badge-border);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    min-width: 0;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :where(button:not(:disabled), summary, label:has(input:not(:disabled))) {
+    cursor: pointer;
+  }
+  :where(a, button, summary, input):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--selection-background);
+    color: var(--selection-foreground);
+  }
+}
+
+.hero-surface {
+  background:
+    radial-gradient(ellipse at 100% 0%, var(--hero-glow) 1%, transparent 62%),
+    linear-gradient(135deg, var(--hero-start), var(--hero-end));
+}
+
+.blueprint {
+  background-color: #193676;
+  background-image:
+    linear-gradient(145deg, #182b56, transparent 75%),
+    repeating-linear-gradient(0deg, transparent 0 23px, #cbe0ff23 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, #cbe0ff23 23px 24px);
+}
+
+.answer-option:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--accent);
+}
+
+.answer-option:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.answer-option input {
+  accent-color: var(--primary);
+}
+
+.domain-progress {
+  accent-color: var(--primary);
+  width: 100%;
+  height: 0.5rem;
+}
+
+.confirmation::backdrop {
+  background: var(--overlay);
+}
+
+@media (forced-colors: active) {
+  :where(a, button, summary, input):focus-visible {
+    outline-color: Highlight;
+  }
+  .answer-option:has(input:checked) {
+    border-color: Highlight;
+  }
+}

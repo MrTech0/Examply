@@ -1,0 +1,2482 @@
+[
+  {
+    "id": "cloud-01",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Definición de nube",
+    "prompt": "Una cooperativa necesita capacidad de cómputo y almacenamiento en pocos minutos. ¿Qué propuesta refleja el modelo de computación en la nube?",
+    "options": [
+      {
+        "text": "Contratar a un técnico para el mantenimiento del CPD.",
+        "rationale": "El mantenimiento contratado cubre labores operativas. La capacidad sigue dependiendo del inventario físico."
+      },
+      {
+        "text": "Comprar servidores para entregarlos dentro de un mes.",
+        "rationale": "La compra de equipos proporciona capacidad cuando se entregan e instalan físicamente."
+      },
+      {
+        "text": "Añadir dos discos al servidor de la oficina.",
+        "rationale": "La ampliación local usa hardware que ya controla la cooperativa."
+      },
+      {
+        "text": "Aprovisionar ambos recursos como servicios accesibles por Internet.",
+        "rationale": "La nube permite obtener capacidad bajo demanda mediante servicios como cómputo y almacenamiento."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Computación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/3-what-cloud-compute"
+      }
+    ]
+  },
+  {
+    "id": "cloud-02",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Nube privada",
+    "prompt": "Un fabricante quiere ofrecer aprovisionamiento bajo demanda a sus equipos desde un entorno de nube reservado íntegramente para la organización. ¿Qué modelo cumple la condición de exclusividad?",
+    "options": [
+      {
+        "text": "Nube híbrida.",
+        "rationale": "Una nube híbrida integra un entorno privado o local con una nube pública."
+      },
+      {
+        "text": "Multinube pública.",
+        "rationale": "La multinube pública usa servicios de varios proveedores públicos."
+      },
+      {
+        "text": "Nube privada.",
+        "rationale": "La infraestructura de una nube privada está dedicada al uso de una sola organización."
+      },
+      {
+        "text": "Nube pública.",
+        "rationale": "La infraestructura de un proveedor público sirve a numerosas organizaciones."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Modelos de implementación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+    ]
+  },
+  {
+    "id": "cloud-03",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Seguridad física",
+    "prompt": "Una tienda ejecuta sus cargas en máquinas virtuales de un centro de datos de Azure. ¿Qué dos tareas corresponden a Microsoft? Selecciona dos respuestas.",
+    "options": [
+      {
+        "text": "Instalar actualizaciones del sistema operativo invitado.",
+        "rationale": "En IaaS el cliente administra el sistema operativo de cada máquina virtual."
+      },
+      {
+        "text": "Sustituir el hardware físico averiado.",
+        "rationale": "El proveedor mantiene los servidores físicos que ofrecen capacidad a las máquinas virtuales."
+      },
+      {
+        "text": "Revocar el acceso de un exempleado a los datos de la aplicación.",
+        "rationale": "El cliente administra las identidades y sus permisos sobre los datos."
+      },
+      {
+        "text": "Controlar el acceso a las salas de servidores.",
+        "rationale": "El proveedor protege físicamente las instalaciones donde se ejecuta la carga."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ]
+  },
+  {
+    "id": "cloud-04",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Pago por uso",
+    "prompt": "Un equipo necesita capacidad adicional durante una prueba de tres días y quiere evitar compromisos futuros de compra. ¿Qué modalidad encaja con ese objetivo?",
+    "options": [
+      {
+        "text": "Compra de servidores.",
+        "rationale": "La compra traslada el coste a una inversión inicial en equipos."
+      },
+      {
+        "text": "Reserva por un año.",
+        "rationale": "La reserva introduce un compromiso de plazo superior al de la prueba."
+      },
+      {
+        "text": "Pago por uso.",
+        "rationale": "El equipo paga el consumo medido durante la prueba según la tarifa del servicio."
+      },
+      {
+        "text": "Plan de ahorro por tres años.",
+        "rationale": "El plan compromete un importe horario durante el plazo contratado."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Modelo basado en el consumo",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/6-describe-consumption-based-model"
+      },
+      {
+        "label": "Reservas y planes de ahorro de Azure",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation"
+      }
+    ]
+  },
+  {
+    "id": "cloud-05",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Desencadenadores",
+    "prompt": "Un museo quiere generar una miniatura cuando alguien suba una foto. ¿Qué patrón describe el comportamiento de una función sin servidor que responde a ese requisito?",
+    "options": [
+      {
+        "text": "Programar un reinicio mensual del servidor de archivos.",
+        "rationale": "El reinicio sigue un calendario independiente de las nuevas imágenes."
+      },
+      {
+        "text": "Procesar las imágenes mediante un servicio que sondea el almacenamiento de forma continua en una VM mantenida por el museo.",
+        "rationale": "El sondeo continuo exige que el museo opere el proceso y su entorno anfitrión."
+      },
+      {
+        "text": "Configurar una sola ejecución al publicar el código.",
+        "rationale": "Una ejecución ligada a la publicación deja sin procesar las cargas posteriores."
+      },
+      {
+        "text": "Ejecutar el código al detectar la carga del archivo.",
+        "rationale": "Un desencadenador de almacenamiento puede iniciar la función cuando se produce la carga."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Información general de Azure Functions",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-functions/functions-overview"
+      },
+      {
+        "label": "Desencadenador de Blob Storage de Azure Functions",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-functions/functions-bindings-storage-blob-trigger"
+      }
+    ]
+  },
+  {
+    "id": "cloud-06",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Alta disponibilidad",
+    "prompt": "Un sistema de control de citas debe seguir aceptando reservas aunque falle una de sus instancias. ¿Qué propiedad describe ese requisito?",
+    "options": [
+      {
+        "text": "Previsibilidad de costes.",
+        "rationale": "Estimar los costes permite planificar el gasto y anticipar desviaciones."
+      },
+      {
+        "text": "Escalabilidad vertical.",
+        "rationale": "Cambiar el tamaño de una instancia incide en su capacidad de proceso."
+      },
+      {
+        "text": "Alta disponibilidad.",
+        "rationale": "El objetivo es mantener accesible el servicio durante la pérdida de un componente."
+      },
+      {
+        "text": "Gobernanza.",
+        "rationale": "La gobernanza ayuda a aplicar reglas organizativas a los recursos."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Alta disponibilidad y escalabilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-07",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Escalado vertical",
+    "prompt": "Un motor de cálculo ejecuta un único proceso que ha alcanzado el límite de memoria de su máquina virtual. ¿Qué cambio es un escalado vertical?",
+    "options": [
+      {
+        "text": "Crear una alerta de uso de memoria.",
+        "rationale": "Una alerta avisa del problema y por sí sola deja la capacidad intacta."
+      },
+      {
+        "text": "Añadir máquinas idénticas y distribuir entre ellas otras tareas.",
+        "rationale": "Añadir instancias es escalado horizontal."
+      },
+      {
+        "text": "Duplicar la máquina en otra región para contingencias.",
+        "rationale": "La réplica regional prepara la recuperación ante un fallo regional."
+      },
+      {
+        "text": "Cambiar la máquina virtual a un tamaño con más memoria.",
+        "rationale": "El escalado vertical aumenta los recursos de una instancia existente."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Alta disponibilidad y escalabilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-08",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Validación de la recuperación",
+    "prompt": "Una empresa configura copias de seguridad para un sistema de inventario. Antes de un incidente quiere comprobar que puede volver a prestar el servicio con esas copias. ¿Qué acción valida directamente esa capacidad de recuperación?",
+    "options": [
+      {
+        "text": "Comprobar solo que el trabajo de copia termina con estado correcto.",
+        "rationale": "Ese estado confirma que se ejecutó la copia. La prueba de restauración comprueba que se puede utilizar."
+      },
+      {
+        "text": "Ejecutar una prueba de carga sobre el inventario original.",
+        "rationale": "La prueba mide el rendimiento del sistema activo, mientras la recuperación se valida en un entorno restaurado."
+      },
+      {
+        "text": "Ensayar la restauración y comprobar que el sistema recuperado funciona.",
+        "rationale": "Una restauración de prueba permite verificar que los datos se pueden recuperar y usar en la aplicación."
+      },
+      {
+        "text": "Aumentar el tamaño de la máquina que genera las copias.",
+        "rationale": "Más capacidad puede cambiar los tiempos del trabajo de copia, pero no valida la recuperación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Redundancia, replicación y copia de seguridad",
+        "url": "https://learn.microsoft.com/es-es/azure/reliability/concept-redundancy-replication-backup"
+      },
+      {
+        "label": "Continuidad, disponibilidad y recuperación",
+        "url": "https://learn.microsoft.com/es-es/azure/reliability/concept-business-continuity-high-availability-disaster-recovery"
+      }
+    ]
+  },
+  {
+    "id": "cloud-09",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Gobernanza",
+    "prompt": "Una organización debe impedir que se creen recursos fuera de una lista de ubicaciones autorizadas. ¿Qué ventaja de la nube aprovecha al aplicar esa regla a todos sus equipos?",
+    "options": [
+      {
+        "text": "Gobernanza mediante directivas.",
+        "rationale": "Una directiva puede imponer criterios de cumplimiento como las ubicaciones permitidas."
+      },
+      {
+        "text": "Redundancia geográfica.",
+        "rationale": "La redundancia mantiene copias en distintas ubicaciones para responder a fallos."
+      },
+      {
+        "text": "Elasticidad automática.",
+        "rationale": "La elasticidad modifica capacidad según la demanda de la aplicación."
+      },
+      {
+        "text": "Facturación por consumo.",
+        "rationale": "La facturación registra uso y costes. La autorización geográfica corresponde a una regla de gobernanza."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Seguridad y gobernanza en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud"
+      },
+      {
+        "label": "Información general de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/azure/governance/policy/overview"
+      }
+    ]
+  },
+  {
+    "id": "cloud-10",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Administración visual",
+    "prompt": "Durante una sesión de formación, una persona quiere revisar recursos de Azure con una interfaz gráfica en el navegador. ¿Qué mecanismo encaja con esa preferencia?",
+    "options": [
+      {
+        "text": "Azure PowerShell.",
+        "rationale": "PowerShell administra recursos mediante cmdlets y scripts."
+      },
+      {
+        "text": "Azure Portal.",
+        "rationale": "El portal proporciona una interfaz web visual para revisar y administrar recursos."
+      },
+      {
+        "text": "Azure CLI.",
+        "rationale": "La CLI se usa escribiendo comandos."
+      },
+      {
+        "text": "API de administración de Azure.",
+        "rationale": "La API permite que un programa envíe solicitudes de administración."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Administración en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-11",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Control del sistema operativo",
+    "prompt": "Una aplicación de laboratorio requiere una biblioteca que debe instalarse con privilegios de administrador en un sistema operativo invitado. ¿Qué tipo de servicio concede ese control al equipo?",
+    "options": [
+      {
+        "text": "IaaS.",
+        "rationale": "La máquina virtual de IaaS permite administrar el sistema operativo invitado e instalar dependencias."
+      },
+      {
+        "text": "Función sin servidor en alojamiento bajo demanda.",
+        "rationale": "El proveedor opera los servidores y el sistema de ejecución asociado."
+      },
+      {
+        "text": "PaaS con entorno de ejecución administrado.",
+        "rationale": "En este PaaS el proveedor administra el sistema operativo anfitrión."
+      },
+      {
+        "text": "SaaS.",
+        "rationale": "El usuario de SaaS utiliza una aplicación lista para usar con las opciones que ofrece el proveedor."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Infraestructura como servicio (IaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/2-describe-infrastructure-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-12",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Plataforma web administrada",
+    "prompt": "Un equipo tiene el código de un portal propio y quiere publicarlo manteniendo su código, mientras el proveedor opera el sistema base y el entorno de ejecución. ¿Qué tipo de servicio describe ese reparto?",
+    "options": [
+      {
+        "text": "SaaS de correo empresarial.",
+        "rationale": "El servicio entrega una aplicación terminada con una finalidad distinta."
+      },
+      {
+        "text": "Alojamiento en un servidor físico del equipo.",
+        "rationale": "El equipo tendría a su cargo el servidor y su entorno de ejecución."
+      },
+      {
+        "text": "IaaS con una máquina virtual sin administración delegada.",
+        "rationale": "El cliente de esa máquina configuraría y operaría su sistema invitado."
+      },
+      {
+        "text": "PaaS.",
+        "rationale": "La plataforma hospeda código del cliente sobre un entorno administrado por el proveedor."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Plataforma como servicio (PaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/3-describe-platform-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-13",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Aplicación lista para usar",
+    "prompt": "Una pequeña empresa necesita calendarios compartidos. Quiere crear cuentas y empezar a usar la aplicación el mismo día sin desarrollar ni instalar servidores. ¿Qué opción encaja?",
+    "options": [
+      {
+        "text": "Almacenamiento de objetos con acceso por navegador.",
+        "rationale": "El almacenamiento conserva objetos. La empresa aún necesitaría una aplicación de calendario."
+      },
+      {
+        "text": "Una máquina virtual IaaS por departamento.",
+        "rationale": "La empresa aún tendría que instalar y operar el software de calendario."
+      },
+      {
+        "text": "Un servicio SaaS de correo y calendario.",
+        "rationale": "Los empleados utilizan aplicaciones operadas por el proveedor y el administrador crea sus cuentas."
+      },
+      {
+        "text": "Una plataforma PaaS para hospedar sitios web.",
+        "rationale": "La plataforma ejecutaría una aplicación de calendario que la empresa tendría que aportar."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Software como servicio (SaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/4-describe-software-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-14",
+    "set": 1,
+    "domain": "cloud",
+    "skill": "Previsión del coste",
+    "prompt": "Antes de migrar, finanzas quiere estimar el gasto mensual que tendrían varios diseños. ¿Qué práctica ayuda a lograr esa previsibilidad?",
+    "options": [
+      {
+        "text": "Distribuir el tráfico entre réplicas sin medir su uso.",
+        "rationale": "La distribución mejora la capacidad de respuesta. La previsión requiere estimaciones de consumo y precio."
+      },
+      {
+        "text": "Estimar precios para cada diseño con su consumo esperado.",
+        "rationale": "Relacionar las tarifas con el uso previsto permite comparar las proyecciones."
+      },
+      {
+        "text": "Crear una réplica adicional sin calcular su coste.",
+        "rationale": "La réplica puede mejorar la recuperación y también añade partidas a la estimación."
+      },
+      {
+        "text": "Aumentar el tamaño de todas las instancias por precaución.",
+        "rationale": "El cambio puede elevar el gasto. Por sí solo deja la previsión pendiente."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Fiabilidad y previsibilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-15",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Clases de servicios",
+    "prompt": "Una organización inventaría los servicios que podría adquirir mediante computación en la nube. ¿Qué dos elementos corresponden a servicios de TI suministrados de esta forma? Selecciona dos respuestas.",
+    "options": [
+      {
+        "text": "Capacidad de análisis de datos aprovisionada en línea.",
+        "rationale": "Un proveedor puede poner a disposición del cliente herramientas de análisis mediante la red."
+      },
+      {
+        "text": "Capacidad de almacenamiento contratada por Internet.",
+        "rationale": "El almacenamiento remoto es un ejemplo de servicio de computación en la nube."
+      },
+      {
+        "text": "Mano de obra para cablear el CPD local.",
+        "rationale": "El trabajo de instalación física pertenece al funcionamiento del emplazamiento local."
+      },
+      {
+        "text": "Un disco externo entregado en la oficina.",
+        "rationale": "La entrega del disco transfiere un bien físico que el cliente usa localmente."
+      }
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Computación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/3-what-cloud-compute"
+      }
+    ]
+  },
+  {
+    "id": "cloud-16",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Integración híbrida",
+    "prompt": "Un hospital conserva historiales en su nube privada. Las citas en la nube pública consultan datos autorizados de los historiales mediante un enlace entre ambos entornos. ¿Cuál es el modelo del conjunto?",
+    "options": [
+      {
+        "text": "Nube pública.",
+        "rationale": "La capa de citas está en la nube pública. El conjunto incluye un segundo entorno integrado."
+      },
+      {
+        "text": "Multinube pública.",
+        "rationale": "Este modelo usaría servicios de varios proveedores públicos. La solución incorpora una nube privada."
+      },
+      {
+        "text": "Nube privada.",
+        "rationale": "Este modelo describe el entorno de historiales por separado."
+      },
+      {
+        "text": "Nube híbrida.",
+        "rationale": "La solución integra el servicio público con sistemas en el entorno privado."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Modelos de implementación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+    ]
+  },
+  {
+    "id": "cloud-17",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Capacidad de la nube pública",
+    "prompt": "Un consorcio quiere dar acceso a estudiantes de distintas universidades a capacidad temporal de laboratorio. Acepta que el proveedor atienda a otras organizaciones con la misma infraestructura. ¿Qué propiedad de la nube pública facilita directamente el plan?",
+    "options": [
+      {
+        "text": "Control exclusivo de todos los equipos físicos por parte del consorcio.",
+        "rationale": "La exclusividad corresponde a la infraestructura dedicada de una nube privada."
+      },
+      {
+        "text": "Dependencia de comprar equipos para cada universidad.",
+        "rationale": "La nube pública permite aprovisionar capacidad del proveedor con arreglo a la demanda."
+      },
+      {
+        "text": "Obligación de operar una instalación del proveedor en cada campus.",
+        "rationale": "Los servicios de nube pública se consumen a través de la red desde la infraestructura del proveedor."
+      },
+      {
+        "text": "Acceso a capacidad ofertada por un proveedor a múltiples clientes.",
+        "rationale": "El proveedor ofrece recursos bajo demanda desde un conjunto de infraestructura compartida."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Modelos de implementación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+    ]
+  },
+  {
+    "id": "cloud-18",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Parches del sistema invitado",
+    "prompt": "Una VM IaaS de Azure ejecuta un sistema operativo elegido por la empresa. Se publica un parche de seguridad para ese sistema invitado y el equipo administra la VM directamente. ¿Quién debe encargarse de aplicar el parche?",
+    "options": [
+      {
+        "text": "El equipo que administra la máquina virtual.",
+        "rationale": "En IaaS el cliente tiene la responsabilidad de mantener seguro el sistema invitado."
+      },
+      {
+        "text": "El personal del proveedor que mantiene el hipervisor.",
+        "rationale": "Ese personal administra el sistema anfitrión y la capa de virtualización."
+      },
+      {
+        "text": "El operador del centro de datos que mantiene los servidores físicos.",
+        "rationale": "La operación física es responsabilidad del proveedor. Los parches del invitado pertenecen a otra capa."
+      },
+      {
+        "text": "El proveedor del sistema operativo en todas las máquinas del cliente.",
+        "rationale": "El fabricante publica el parche. La aplicación del parche en la VM corresponde al equipo cliente."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ]
+  },
+  {
+    "id": "cloud-19",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Reserva para uso estable",
+    "prompt": "Una empresa prevé usar el mismo tipo de VM en una sola región durante los próximos 12 meses. ¿Qué alternativa de las siguientes está diseñada para rebajar el precio a cambio de comprometerse a esa configuración durante un plazo?",
+    "options": [
+      {
+        "text": "Un presupuesto mensual de costes.",
+        "rationale": "El presupuesto sirve para seguir el gasto. La tarifa de la VM depende de la modalidad de compra."
+      },
+      {
+        "text": "Pago por uso sin compromiso.",
+        "rationale": "Esta modalidad cobra a la tarifa vigente sin exigir el compromiso de un plazo acordado."
+      },
+      {
+        "text": "Una reserva de Azure aplicable a esa VM.",
+        "rationale": "La reserva concede un descuento vinculado a recursos que coinciden con su ámbito y sus atributos durante el plazo adquirido."
+      },
+      {
+        "text": "Una VM de Azure Spot.",
+        "rationale": "Spot aprovecha capacidad sobrante y admite expulsiones. El descuento procede de usar esa capacidad."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Reservas y planes de ahorro de Azure",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation"
+      }
+    ]
+  },
+  {
+    "id": "cloud-20",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Elasticidad al bajar la demanda",
+    "prompt": "Una plataforma de cursos triplica su capacidad durante la matrícula. Por la noche vuelve automáticamente a su capacidad base cuando bajan las solicitudes. ¿Qué parte del comportamiento ilustra la elasticidad en la bajada?",
+    "options": [
+      {
+        "text": "Retirar las instancias adicionales tras caer la carga.",
+        "rationale": "Ajustar la capacidad a una demanda menor libera recursos durante periodos tranquilos."
+      },
+      {
+        "text": "Mantener todas las instancias hasta la próxima matrícula.",
+        "rationale": "Mantenerlas deja la capacidad dimensionada para el pico."
+      },
+      {
+        "text": "Crear una copia permanente en otra región.",
+        "rationale": "La copia prepara la continuidad regional y responde a un objetivo distinto."
+      },
+      {
+        "text": "Conservar el número de instancias y aumentar su memoria.",
+        "rationale": "Aumentar la memoria amplía capacidad en sentido vertical."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Alta disponibilidad y escalabilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-21",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Escalado horizontal",
+    "prompt": "Un sitio reparte las solicitudes entre réplicas equivalentes. ¿Qué ajuste aumenta horizontalmente su capacidad antes de un evento?",
+    "options": [
+      {
+        "text": "Pasar cada réplica al siguiente tamaño de máquina.",
+        "rationale": "Aumentar el tamaño de cada réplica corresponde al escalado vertical."
+      },
+      {
+        "text": "Añadir réplicas y dirigirles parte del tráfico.",
+        "rationale": "Cada réplica agrega capacidad de proceso y atiende un subconjunto de las solicitudes."
+      },
+      {
+        "text": "Aumentar la capacidad del disco de cada réplica.",
+        "rationale": "El cambio amplía el almacenamiento por instancia sin añadir réplicas."
+      },
+      {
+        "text": "Sustituir la imagen de cada réplica por otra idéntica.",
+        "rationale": "La sustitución mantiene la capacidad instalada si tamaños y cantidades coinciden."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Alta disponibilidad y escalabilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-22",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Responsabilidades del cliente en SaaS",
+    "prompt": "Una asesoría contrata un SaaS de gestión documental. ¿Qué dos responsabilidades conserva la asesoría? Selecciona dos respuestas.",
+    "options": [
+      {
+        "text": "Clasificar los documentos antes de decidir quién puede verlos.",
+        "rationale": "El cliente mantiene la responsabilidad sobre sus datos y su clasificación."
+      },
+      {
+        "text": "Parchear el sistema operativo que ejecuta el servicio.",
+        "rationale": "El proveedor opera la plataforma subyacente en SaaS."
+      },
+      {
+        "text": "Desactivar las cuentas de empleados que dejan la empresa.",
+        "rationale": "El cliente controla el ciclo de vida de las identidades y sus accesos."
+      },
+      {
+        "text": "Reparar el sistema de refrigeración del centro de datos.",
+        "rationale": "El proveedor se encarga de la infraestructura física."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ]
+  },
+  {
+    "id": "cloud-23",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Operación de la aplicación SaaS",
+    "prompt": "Una asociación usa una herramienta de videoconferencia SaaS. ¿A quién corresponde instalar las nuevas versiones de la aplicación que se ejecuta en la infraestructura del servicio?",
+    "options": [
+      {
+        "text": "Al proveedor que opera el SaaS.",
+        "rationale": "El proveedor mantiene y actualiza la aplicación alojada que consumen los usuarios."
+      },
+      {
+        "text": "A cada anfitrión de una reunión.",
+        "rationale": "Los anfitriones controlan las opciones de la reunión dentro de la aplicación."
+      },
+      {
+        "text": "A la persona que administra las cuentas de la asociación.",
+        "rationale": "Ese rol gestiona el acceso y la configuración disponible para la organización."
+      },
+      {
+        "text": "Al equipo de redes de la asociación.",
+        "rationale": "Ese equipo puede mantener la conectividad local. Las versiones del servicio alojado son responsabilidad del proveedor."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Software como servicio (SaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/4-describe-software-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-24",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Base de datos administrada",
+    "prompt": "Un comercio desarrolla su interfaz de pedidos. Quiere seguir gestionando el esquema y las consultas, mientras el proveedor mantiene el motor de base de datos y el sistema operativo. ¿Qué opción encaja?",
+    "options": [
+      {
+        "text": "Una aplicación SaaS de facturación.",
+        "rationale": "La aplicación ofrece una función empresarial acabada. El escenario requiere alojar los datos de una aplicación propia."
+      },
+      {
+        "text": "Un servicio PaaS de base de datos administrada.",
+        "rationale": "El comercio conserva el esquema y las consultas sobre un motor operado por el proveedor."
+      },
+      {
+        "text": "Un motor instalado en una VM IaaS por el comercio.",
+        "rationale": "El comercio tendría que encargarse del sistema invitado y del mantenimiento del motor que instala."
+      },
+      {
+        "text": "Un volumen en la nube sin motor de base de datos.",
+        "rationale": "El volumen proporciona almacenamiento. El motor tendría que instalarse y operarse aparte."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Plataforma como servicio (PaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/3-describe-platform-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-25",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Despliegues mediante plantillas",
+    "prompt": "Tres equipos crean entornos de pruebas que deberían tener la misma configuración. ¿Qué método reduce directamente las diferencias introducidas durante la creación?",
+    "options": [
+      {
+        "text": "Desplegar los entornos a partir de la misma plantilla.",
+        "rationale": "La plantilla declara una configuración repetible que puede aplicarse en los tres despliegues."
+      },
+      {
+        "text": "Crear configuraciones manuales partiendo de una captura de pantalla.",
+        "rationale": "Cada equipo tendría que reproducir los detalles con precisión de forma manual."
+      },
+      {
+        "text": "Crear una alerta tras el primer incidente en cada entorno.",
+        "rationale": "La alerta detectaría incidentes una vez desplegados los entornos."
+      },
+      {
+        "text": "Distribuir las máquinas entre distintas ubicaciones.",
+        "rationale": "La distribución cambia dónde operan los recursos. La configuración común sigue dependiendo del despliegue."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Administración en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-26",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Grado de control operativo",
+    "prompt": "Al comparar IaaS, PaaS y SaaS, ¿qué modelo entrega más capas técnicas al proveedor y deja al cliente elegir entre las opciones de una aplicación ya operativa?",
+    "options": [
+      {
+        "text": "SaaS.",
+        "rationale": "El proveedor opera la aplicación y sus capas subyacentes. El cliente administra los datos, el acceso y las opciones que el producto ofrece."
+      },
+      {
+        "text": "PaaS.",
+        "rationale": "El proveedor opera la plataforma y el cliente mantiene el código de la aplicación que aporta."
+      },
+      {
+        "text": "IaaS.",
+        "rationale": "El cliente controla capas como el sistema operativo invitado y el software desplegado."
+      },
+      {
+        "text": "Una plataforma privada operada por el cliente.",
+        "rationale": "En este caso el cliente opera físicamente la plataforma o se encarga de su administración."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Software como servicio (SaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/4-describe-software-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-27",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Auditoría de cumplimiento",
+    "prompt": "Una directiva exige que los entornos de pruebas lleven una etiqueta de propietario. Ya hay cientos de recursos creados. ¿Qué capacidad ayuda a localizar los recursos que incumplen la directiva?",
+    "options": [
+      {
+        "text": "El escalado automático por uso de CPU.",
+        "rationale": "El escalado automático ajusta capacidad según métricas de carga."
+      },
+      {
+        "text": "El cifrado de los discos virtuales.",
+        "rationale": "El cifrado protege los datos en disco. El inventario de etiquetas se evalúa mediante directivas."
+      },
+      {
+        "text": "La replicación regional.",
+        "rationale": "La replicación protege frente al fallo de una ubicación. Los metadatos se revisan con una evaluación de cumplimiento."
+      },
+      {
+        "text": "La auditoría de la configuración contra la directiva.",
+        "rationale": "La evaluación de cumplimiento identifica recursos existentes para los que falta la etiqueta exigida."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Seguridad y gobernanza en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud"
+      },
+      {
+        "label": "Información general de Azure Policy",
+        "url": "https://learn.microsoft.com/es-es/azure/governance/policy/overview"
+      }
+    ]
+  },
+  {
+    "id": "cloud-28",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Diseño para fallos regionales",
+    "prompt": "Todas las réplicas de un servicio se encuentran en una sola región. Si cae toda esa región, ¿qué cambio ofrece una ubicación alternativa desde la que recuperar el servicio?",
+    "options": [
+      {
+        "text": "Asignar más CPU a las réplicas actuales.",
+        "rationale": "Más CPU puede procesar más trabajo cuando la región funciona."
+      },
+      {
+        "text": "Desplegar una copia operativa en otra región con un mecanismo de conmutación por error.",
+        "rationale": "Una región independiente y la conmutación permiten reanudar la operación cuando la región principal queda inactiva."
+      },
+      {
+        "text": "Añadir réplicas exclusivamente en la región principal.",
+        "rationale": "Esas réplicas comparten la exposición al fallo que abarca toda la región."
+      },
+      {
+        "text": "Configurar una alerta de pérdida de conectividad en la región principal.",
+        "rationale": "La alerta comunica el fallo y el diseño sigue necesitando un destino operativo de recuperación."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Fiabilidad y previsibilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud"
+      },
+      {
+        "label": "Redundancia, replicación y copia de seguridad",
+        "url": "https://learn.microsoft.com/es-es/azure/reliability/concept-redundancy-replication-backup"
+      }
+    ]
+  },
+  {
+    "id": "cloud-29",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "CapEx y OpEx",
+    "prompt": "Al preparar el presupuesto, finanzas compara comprar servidores con alquilar capacidad con pago por uso. ¿Qué dos partidas ilustran esos modelos, una como desembolso de capital y otra como gasto operativo? Selecciona dos respuestas.",
+    "options": [
+      {
+        "text": "Límite mensual en una alerta de presupuesto.",
+        "rationale": "Un límite fija un umbral de seguimiento. La factura depende de los recursos consumidos."
+      },
+      {
+        "text": "Compra inicial de servidores propios.",
+        "rationale": "Adquirir activos físicos implica un desembolso de capital."
+      },
+      {
+        "text": "Ampliación automática que no ha ocurrido ni se ha facturado.",
+        "rationale": "Una ampliación que aún no se ejecuta no representa un desembolso producido."
+      },
+      {
+        "text": "Factura mensual por capacidad consumida en la nube.",
+        "rationale": "El consumo del servicio se registra como gasto operativo recurrente en esta comparación."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Modelo basado en el consumo",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/6-describe-consumption-based-model"
+      }
+    ]
+  },
+  {
+    "id": "cloud-30",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Alojamiento de nube privada",
+    "prompt": "Un proveedor externo opera equipos en sus propias instalaciones. Todo ese entorno de nube está dedicado a una única aseguradora. ¿Qué característica determina que el modelo pueda ser privado?",
+    "options": [
+      {
+        "text": "Que la aseguradora use un navegador para administrarlo.",
+        "rationale": "La interfaz de administración puede ser la misma en diferentes modelos de nube."
+      },
+      {
+        "text": "El uso exclusivo por una organización.",
+        "rationale": "Una nube privada también puede estar en instalaciones de un tercero si se dedica a una sola organización."
+      },
+      {
+        "text": "Que un tercero opere el hardware.",
+        "rationale": "Un tercero puede operar infraestructura pública o privada."
+      },
+      {
+        "text": "La ubicación fuera del edificio de la aseguradora.",
+        "rationale": "La ubicación externa por sí sola es compatible con nubes públicas y privadas."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Modelos de implementación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+    ]
+  },
+  {
+    "id": "cloud-31",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Picos en una nube híbrida",
+    "prompt": "Una empresa de animación usa su propia nube para renderizar en días normales. Cuando acumula trabajo, envía tareas sobrantes a la nube pública desde la misma cola. ¿Qué ventaja del modelo híbrido se usa en este caso?",
+    "options": [
+      {
+        "text": "Ampliar temporalmente la capacidad de su nube privada con capacidad pública.",
+        "rationale": "Las tareas sobrantes aprovechan recursos públicos mientras el entorno privado mantiene la carga habitual."
+      },
+      {
+        "text": "Obtener el mismo precio por tarea con independencia del proveedor.",
+        "rationale": "El precio depende de los costes de cada entorno y del uso que se haga de ellos."
+      },
+      {
+        "text": "Reservar todos los servidores del proveedor para que sean de su propiedad.",
+        "rationale": "Crear recursos públicos no transfiere la propiedad de los servidores al cliente."
+      },
+      {
+        "text": "Aislar por completo los sistemas privados de toda comunicación con la nube pública.",
+        "rationale": "La cola compone el flujo precisamente al enviar trabajo entre ambos entornos."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Modelos de implementación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+    ]
+  },
+  {
+    "id": "cloud-32",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Capacidad interrumpible",
+    "prompt": "Un proceso recalcula previsualizaciones a partir de archivos que conserva en almacenamiento persistente. El equipo quiere reducir el coste de cómputo y admite que los trabajadores se expulsen cuando Azure necesite recuperar capacidad. ¿Qué opción aprovecha esa tolerancia?",
+    "options": [
+      {
+        "text": "Un plan de ahorro de proceso.",
+        "rationale": "El plan aplica descuentos a cambio de un compromiso de gasto horario."
+      },
+      {
+        "text": "Máquinas virtuales de Azure Spot.",
+        "rationale": "Spot ofrece capacidad sobrante a un precio reducido y Azure puede recuperar esa capacidad."
+      },
+      {
+        "text": "Una reserva de máquinas virtuales.",
+        "rationale": "La reserva ofrece un descuento por compromiso de plazo, con condiciones de uso compatibles."
+      },
+      {
+        "text": "Máquinas virtuales con pago por uso estándar.",
+        "rationale": "El pago por uso estándar proporciona acceso sin un compromiso de plazo, con otra estructura de precios."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Máquinas virtuales de Azure Spot",
+        "url": "https://learn.microsoft.com/es-es/azure/virtual-machines/spot-vms"
+      },
+      {
+        "label": "Reservas y planes de ahorro de Azure",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation"
+      }
+    ]
+  },
+  {
+    "id": "cloud-33",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Escalado a cero",
+    "prompt": "Un equipo hospeda una función en el plan Flex Consumption de Azure Functions y no configura instancias siempre listas. Si deja de haber eventos y termina el trabajo activo, ¿cómo puede ajustar el plan la capacidad de la función?",
+    "options": [
+      {
+        "text": "Migra la función automáticamente a una máquina virtual administrada por el cliente.",
+        "rationale": "El alojamiento continúa dentro de Azure Functions pese a la variación de la demanda."
+      },
+      {
+        "text": "Puede reducir a cero las instancias de ejecución bajo demanda.",
+        "rationale": "El plan admite escalar a cero cuando no hay trabajo ni instancias siempre listas configuradas."
+      },
+      {
+        "text": "Mantiene al menos un servidor dedicado por desencadenador.",
+        "rationale": "La capacidad bajo demanda responde a eventos. Las instancias siempre listas requieren una configuración explícita."
+      },
+      {
+        "text": "Aumenta las instancias para completar un mínimo mensual de ejecuciones.",
+        "rationale": "El escalado responde a carga de trabajo y a la configuración del plan."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Plan Flex Consumption de Azure Functions",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-functions/flex-consumption-plan"
+      }
+    ]
+  },
+  {
+    "id": "cloud-34",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Compromisos de disponibilidad",
+    "prompt": "Dos servicios candidatos publican compromisos de disponibilidad distintos. ¿Qué documento debe revisar el equipo para conocer el compromiso de cada proveedor y las condiciones en que se aplica?",
+    "options": [
+      {
+        "text": "El presupuesto mensual de cada equipo.",
+        "rationale": "El presupuesto fija un objetivo de gasto para el seguimiento financiero."
+      },
+      {
+        "text": "La matriz interna de permisos.",
+        "rationale": "La matriz define quién puede realizar acciones sobre los recursos."
+      },
+      {
+        "text": "La lista de tamaños de las máquinas virtuales.",
+        "rationale": "El catálogo indica características de cómputo que pueden formar parte del diseño."
+      },
+      {
+        "text": "El acuerdo de nivel de servicio de cada opción.",
+        "rationale": "El SLA describe métricas de disponibilidad y condiciones del compromiso publicado."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Alta disponibilidad y escalabilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-35",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Previsibilidad del rendimiento",
+    "prompt": "Una aplicación ya dispone de varias réplicas sanas. Los tiempos de respuesta empeoran cuando todas las solicitudes llegan a una sola réplica y las demás quedan desocupadas. ¿Qué capacidad ayuda a lograr un rendimiento más previsible con las réplicas existentes?",
+    "options": [
+      {
+        "text": "Añadir más réplicas sin dirigirles tráfico.",
+        "rationale": "Las réplicas añadidas permanecerían ociosas bajo el mismo patrón de encaminamiento."
+      },
+      {
+        "text": "Un cálculo previo del coste de almacenamiento.",
+        "rationale": "El cálculo aporta previsibilidad financiera. El tráfico sigue llegando a la misma réplica."
+      },
+      {
+        "text": "Una política de etiquetas en las suscripciones.",
+        "rationale": "La política ayuda a normalizar el inventario de recursos."
+      },
+      {
+        "text": "Equilibrio de carga entre las réplicas.",
+        "rationale": "Repartir las solicitudes evita concentrar el trabajo en una instancia con capacidad finita."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Fiabilidad y previsibilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-36",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Interfaces programables",
+    "prompt": "Un proceso automatizado debe consultar y modificar recursos de Azure sin abrir un navegador. ¿Qué dos interfaces permiten ejecutar estas operaciones desde código o scripts? Selecciona dos respuestas.",
+    "options": [
+      {
+        "text": "Vista gráfica de Azure Portal.",
+        "rationale": "El modo gráfico sirve a un operador que interactúa con el navegador."
+      },
+      {
+        "text": "Correo de alerta de disponibilidad.",
+        "rationale": "El correo comunica el estado al destinatario. Para modificar un recurso se necesita una interfaz de administración."
+      },
+      {
+        "text": "API de administración de Azure.",
+        "rationale": "La API permite enviar las solicitudes de administración desde un programa."
+      },
+      {
+        "text": "Azure CLI.",
+        "rationale": "El proceso puede ejecutar comandos de Azure CLI desde un script con la identidad correspondiente."
+      }
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Administración en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-37",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Migración con cambios mínimos",
+    "prompt": "Una universidad debe desalojar un CPD y trasladar un sistema antiguo conservando el programa, el sistema operativo compatible y sus servicios instalados. ¿Qué modalidad facilita este primer traslado con menos cambios?",
+    "options": [
+      {
+        "text": "Almacenamiento de archivos en la nube sin cómputo.",
+        "rationale": "El almacenamiento permite copiar archivos, mientras la ejecución del sistema requiere capacidad de cómputo."
+      },
+      {
+        "text": "PaaS con ejecución exclusiva de fragmentos iniciados por eventos.",
+        "rationale": "Este patrón exige adaptar el diseño del sistema antiguo a las funciones."
+      },
+      {
+        "text": "IaaS con máquinas virtuales para reproducir el entorno existente.",
+        "rationale": "IaaS conserva el control sobre el sistema invitado y facilita una migración de realojamiento."
+      },
+      {
+        "text": "SaaS de gestión académica que sustituya al programa.",
+        "rationale": "La sustitución cambia el programa que la universidad quiere conservar."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Infraestructura como servicio (IaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/2-describe-infrastructure-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-38",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Equipo de plataforma",
+    "prompt": "Un equipo compara su servicio PaaS de aplicaciones con una VM que tendría que administrar. ¿Qué dos tareas asume el proveedor en el entorno PaaS descrito? Selecciona dos respuestas.",
+    "options": [
+      {
+        "text": "Corregir la lógica de cálculo del código propio.",
+        "rationale": "La lógica de la aplicación pertenece al equipo que la escribe y despliega."
+      },
+      {
+        "text": "Decidir qué datos podrán exportar los usuarios de la empresa.",
+        "rationale": "El cliente define qué acceso y permisos concede conforme a sus reglas."
+      },
+      {
+        "text": "Mantener los componentes del entorno de ejecución suministrado.",
+        "rationale": "El proveedor opera el middleware y el entorno que forman parte de la plataforma contratada."
+      },
+      {
+        "text": "Mantener el sistema operativo de la plataforma.",
+        "rationale": "PaaS incluye la operación del sistema base sobre el que corre el código."
+      }
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Plataforma como servicio (PaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/3-describe-platform-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-39",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Seguridad del código propio",
+    "prompt": "Se detecta que la API de una empresa hospedada en PaaS devuelve información a usuarios con permisos insuficientes por un error en su lógica. ¿Quién debe corregir ese código?",
+    "options": [
+      {
+        "text": "La empresa que desarrolló y publicó la API.",
+        "rationale": "El proveedor protege las capas administradas. El cliente conserva responsabilidad sobre el código que despliega y sus controles de acceso."
+      },
+      {
+        "text": "El cliente que formuló la solicitud a la API.",
+        "rationale": "El consumidor de la API carece de control sobre la lógica publicada por la empresa."
+      },
+      {
+        "text": "El operador que mantiene el hardware de red.",
+        "rationale": "La operación de red física es una responsabilidad distinta de la autorización dentro de la API."
+      },
+      {
+        "text": "El proveedor que actualiza el sistema anfitrión.",
+        "rationale": "Actualizar la plataforma no modifica la lógica del código del cliente."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ]
+  },
+  {
+    "id": "cloud-40",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Protección integrada",
+    "prompt": "Un servicio administrado ya ofrece protección frente a ataques distribuidos en la infraestructura del proveedor. ¿Cómo debe interpretar la empresa esta característica al decidir su postura de seguridad?",
+    "options": [
+      {
+        "text": "Como una capa de protección que se suma a los controles y configuraciones de su carga.",
+        "rationale": "Las protecciones integradas reducen riesgos dentro de su alcance y la empresa sigue gestionando las capas que le corresponden."
+      },
+      {
+        "text": "Como una garantía automática de cumplimiento de toda normativa aplicable.",
+        "rationale": "El cumplimiento depende de las obligaciones y los controles que se apliquen en cada caso."
+      },
+      {
+        "text": "Como una forma de asignar más memoria ante picos de tráfico legítimo.",
+        "rationale": "Cambiar la capacidad disponible es una operación de escalado."
+      },
+      {
+        "text": "Como una transferencia al proveedor de la gestión de cuentas y permisos de la empresa.",
+        "rationale": "La protección de infraestructura protege frente a ciertos ataques. La gestión de accesos sigue siendo del cliente."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Seguridad y gobernanza en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud"
+      },
+      {
+        "label": "Protección contra DDoS en Azure",
+        "url": "https://learn.microsoft.com/es-es/azure/ddos-protection/ddos-protection-overview"
+      },
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ]
+  },
+  {
+    "id": "cloud-41",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Automatización programada",
+    "prompt": "A las 02:00 de cada día se debe lanzar un cierre contable breve. ¿Qué opción permite que se ejecute código sin que el equipo opere una máquina para mantener un planificador propio?",
+    "options": [
+      {
+        "text": "Una VM con una tarea programada instalada por el equipo.",
+        "rationale": "El planificador se ejecuta en un sistema invitado que el equipo debe operar."
+      },
+      {
+        "text": "Una función con un desencadenador de temporizador.",
+        "rationale": "El servicio invoca el código conforme a la programación definida."
+      },
+      {
+        "text": "Una función iniciada únicamente al crear un archivo.",
+        "rationale": "Ese desencadenador espera un evento de almacenamiento. La hora se tendría que trasladar a otro componente."
+      },
+      {
+        "text": "Una alerta de presupuesto configurada a las 02:00.",
+        "rationale": "La alerta compara un umbral de gasto. El cierre necesita un desencadenador de ejecución."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Información general de Azure Functions",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-functions/functions-overview"
+      },
+      {
+        "label": "Desencadenador de temporizador de Azure Functions",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-functions/functions-bindings-timer"
+      }
+    ]
+  },
+  {
+    "id": "cloud-42",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Medidores de consumo",
+    "prompt": "Una factura de almacenamiento muestra dos conceptos medidos, espacio ocupado y operaciones de lectura. La aplicación conserva el mismo volumen de archivos, pero los usuarios los leen con más frecuencia. Si las tarifas permanecen iguales, ¿qué partida puede subir por ese cambio?",
+    "options": [
+      {
+        "text": "La partida de espacio ocupado por cada lectura adicional.",
+        "rationale": "Leer archivos existentes no amplía el volumen de datos conservados."
+      },
+      {
+        "text": "Un cargo fijo por contratar una reserva nueva.",
+        "rationale": "El número de lecturas no implica contratar una reserva ni cambia un compromiso de compra."
+      },
+      {
+        "text": "El coste de compra de los servidores físicos del proveedor repercutido como compra del cliente.",
+        "rationale": "La factura descrita mide almacenamiento y lecturas. Esas partidas corresponden al servicio consumido."
+      },
+      {
+        "text": "La partida por operaciones de lectura.",
+        "rationale": "El número de lecturas puede aumentar sin modificar el volumen almacenado. Cada partida utiliza su propio medidor."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Modelo basado en el consumo",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/6-describe-consumption-based-model"
+      },
+      {
+        "label": "Planeamiento de costes de Blob Storage",
+        "url": "https://learn.microsoft.com/es-es/azure/storage/blobs/blob-storage-estimate-costs"
+      }
+    ]
+  },
+  {
+    "id": "cloud-43",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Dependencia de la conectividad",
+    "prompt": "Una sucursal usa un servicio en la nube sin caché local ni enlace alternativo. El proveedor informa que el servicio está sano, pero la sucursal pierde su única conexión de red. ¿Qué característica del consumo de servicios en la nube explica el impacto en ese local?",
+    "options": [
+      {
+        "text": "El servicio remoto se detiene en todas las regiones cuando una sucursal pierde su enlace.",
+        "rationale": "Un fallo local de acceso puede aislar esa sede aunque el servicio remoto siga operativo."
+      },
+      {
+        "text": "Los recursos pasan automáticamente a funcionar en los equipos de la sucursal.",
+        "rationale": "La ejecución local requiere una arquitectura que la implemente."
+      },
+      {
+        "text": "La sucursal necesita conectividad para llegar al servicio remoto.",
+        "rationale": "La computación en la nube entrega capacidad mediante una red. La ruta de acceso forma parte de la experiencia del usuario."
+      },
+      {
+        "text": "La suscripción de la nube se cancela cuando falla el enlace.",
+        "rationale": "La interrupción de conectividad no elimina la cuenta ni los recursos aprovisionados."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Computación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/3-what-cloud-compute"
+      }
+    ]
+  },
+  {
+    "id": "cloud-44",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Control de infraestructura privada",
+    "prompt": "Una compañía exige que su personal autorice y ejecute cada sustitución de hardware en un entorno de nube dedicado operado por ella. ¿Qué característica del modelo privado que opera la compañía satisface el requisito?",
+    "options": [
+      {
+        "text": "El sistema invitado de una VM pública es equivalente al servidor físico del proveedor.",
+        "rationale": "El administrador invitado opera una máquina virtual. El hardware subyacente sigue siendo del proveedor."
+      },
+      {
+        "text": "El proveedor público garantiza al cliente acceso físico a sus salas de servidores.",
+        "rationale": "El proveedor público protege y opera su infraestructura física."
+      },
+      {
+        "text": "La compañía conserva el control directo sobre el hardware del entorno dedicado.",
+        "rationale": "Una organización que opera su propia nube privada puede controlar sus equipos y su mantenimiento."
+      },
+      {
+        "text": "La integración híbrida transfiere a la compañía el control de todo el hardware público.",
+        "rationale": "El componente público conserva la separación de responsabilidades del proveedor."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Modelos de implementación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+    ]
+  },
+  {
+    "id": "cloud-45",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Distinción entre híbrida y multinube",
+    "prompt": "Una empresa aloja su aplicación frontal en un proveedor público y el procesamiento en otro proveedor público. Carece de infraestructura privada y local en esta solución. ¿Cómo se clasifica el uso conjunto de proveedores?",
+    "options": [
+      {
+        "text": "Nube híbrida.",
+        "rationale": "El modelo híbrido incluye la integración de nube pública con un entorno privado o local."
+      },
+      {
+        "text": "Multinube pública.",
+        "rationale": "Hay servicios de dos proveedores públicos distintos en la misma solución."
+      },
+      {
+        "text": "Nube pública de un único proveedor.",
+        "rationale": "La aplicación abarca dos proveedores públicos."
+      },
+      {
+        "text": "Nube privada alojada.",
+        "rationale": "Los servicios descritos proceden de entornos públicos de sus proveedores."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Modelos de implementación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+    ]
+  },
+  {
+    "id": "cloud-46",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Cambio de local a la nube",
+    "prompt": "Una empresa traslada su sistema de un centro de datos propio a una VM de Azure y mantiene la misma aplicación. ¿Qué cambio de responsabilidades debe reflejar en su documentación operativa?",
+    "options": [
+      {
+        "text": "Microsoft pasa a administrar las cuentas de los empleados y la empresa mantiene los conmutadores físicos de Azure.",
+        "rationale": "La empresa administra las identidades que controla. Microsoft opera su red física."
+      },
+      {
+        "text": "La empresa pasa a administrar la seguridad física de ambos centros de datos.",
+        "rationale": "Al usar IaaS, Microsoft mantiene la seguridad física de los centros de datos donde hospeda la VM."
+      },
+      {
+        "text": "Microsoft pasa a operar el hipervisor que ejecuta la VM y la empresa sigue administrando la aplicación.",
+        "rationale": "La plataforma de virtualización queda a cargo del proveedor de IaaS. La aplicación que instala el cliente sigue bajo su control."
+      },
+      {
+        "text": "La empresa sigue operando el hipervisor físico y Microsoft asume su lógica de negocio.",
+        "rationale": "El proveedor opera la virtualización. El código instalado en la VM corresponde al cliente."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      },
+      {
+        "label": "Modelo de responsabilidad compartida",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/4-describe-shared-responsibility-model"
+      }
+    ]
+  },
+  {
+    "id": "cloud-47",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Flexibilidad de un plan de ahorro",
+    "prompt": "El equipo de plataforma prevé un gasto horario de cómputo estable, aunque cambiará tamaños de VM y regiones durante el próximo año. Quiere un descuento por compromiso aplicable a cómputo elegible bajo esos cambios. ¿Qué opción encaja mejor?",
+    "options": [
+      {
+        "text": "Azure Spot para todas las VM.",
+        "rationale": "Spot depende de la capacidad sobrante y permite expulsiones. Su descuento no deriva de un compromiso horario."
+      },
+      {
+        "text": "Un plan de ahorro de Azure para proceso.",
+        "rationale": "Este plan aplica el compromiso horario a uso elegible de cómputo con flexibilidad entre configuraciones y regiones."
+      },
+      {
+        "text": "Pago por uso estándar.",
+        "rationale": "La tarifa estándar evita el compromiso y carece del descuento por compromiso que busca el equipo."
+      },
+      {
+        "text": "Una reserva para una configuración concreta de VM en una región.",
+        "rationale": "Una reserva de VM se aplica al uso que coincide con sus atributos y puede dejar de cubrir el consumo que cambia de región."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Reservas y planes de ahorro de Azure",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation"
+      }
+    ]
+  },
+  {
+    "id": "cloud-48",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Infraestructura sin servidor",
+    "prompt": "Un arquitecto explica qué significa «sin servidor» a un equipo que va a publicar funciones. ¿Qué afirmación debe incluir?",
+    "options": [
+      {
+        "text": "El proveedor opera los servidores utilizados para ejecutar el código.",
+        "rationale": "En un servicio sin servidor, la administración del entorno de servidores se delega en el proveedor."
+      },
+      {
+        "text": "El código puede ejecutarse sin capacidad de cómputo.",
+        "rationale": "Las funciones usan recursos de cómputo aunque el proveedor se ocupe de administrarlos."
+      },
+      {
+        "text": "El consumidor configura personalmente los parches del sistema operativo anfitrión.",
+        "rationale": "El mantenimiento del anfitrión queda a cargo del proveedor en este modelo."
+      },
+      {
+        "text": "El código se ejecuta exclusivamente en el navegador de cada usuario.",
+        "rationale": "Las funciones se ejecutan en la infraestructura de cómputo del proveedor."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Información general de Azure Functions",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-functions/functions-overview"
+      }
+    ]
+  },
+  {
+    "id": "cloud-49",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Interpretación de un cambio de escala",
+    "prompt": "Una aplicación pasa de cuatro réplicas con 8 GB de memoria cada una a dos réplicas con 16 GB cada una. ¿Qué movimientos de capacidad ha realizado en esas dos dimensiones?",
+    "options": [
+      {
+        "text": "Ha aumentado tanto el número de réplicas como su tamaño.",
+        "rationale": "La memoria por réplica sube, pero el número de réplicas baja."
+      },
+      {
+        "text": "Ha conservado el tipo de configuración porque la memoria total no cambia.",
+        "rationale": "La memoria total coincide, aunque cambian la distribución de instancias y la memoria que tiene cada una."
+      },
+      {
+        "text": "Ha reducido el número de réplicas y aumentado el tamaño por réplica.",
+        "rationale": "Pasar de cuatro a dos es una reducción horizontal. Aumentar la memoria por réplica es un aumento vertical."
+      },
+      {
+        "text": "Ha aumentado el número de réplicas y reducido su tamaño.",
+        "rationale": "El cambio descrito tiene el sentido opuesto en ambas dimensiones."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Alta disponibilidad y escalabilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-50",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Seguimiento del gasto",
+    "prompt": "Durante el primer mes en la nube, finanzas quiere comprobar si el gasto real sigue el pronóstico y reaccionar antes de fin de mes. ¿Qué práctica aporta previsibilidad durante la operación?",
+    "options": [
+      {
+        "text": "Estimar todos los meses solo a partir del precio de compra de los servidores antiguos.",
+        "rationale": "El precio de equipos propios no refleja el consumo real de los servicios actuales."
+      },
+      {
+        "text": "Contar las regiones del proveedor sin revisar uso ni tarifas.",
+        "rationale": "El recuento carece de los datos de consumo y precio necesarios para comparar con el presupuesto."
+      },
+      {
+        "text": "Revisar el consumo y el gasto acumulado frente al presupuesto a lo largo del mes.",
+        "rationale": "El seguimiento continuo permite detectar desviaciones del pronóstico mientras se generan costes."
+      },
+      {
+        "text": "Revisar únicamente el SLA de disponibilidad.",
+        "rationale": "El SLA describe compromisos del servicio y no indica el gasto acumulado del cliente."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Fiabilidad y previsibilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud"
+      },
+      {
+        "label": "Prácticas de administración de costos",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/cost-mgt-best-practices"
+      }
+    ]
+  },
+  {
+    "id": "cloud-51",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Responsabilidad de cumplimiento",
+    "prompt": "Un proveedor publica certificaciones de seguridad para su plataforma. Una empresa quiere desplegar allí una aplicación regulada. ¿Qué debe hacer la empresa con esta información?",
+    "options": [
+      {
+        "text": "Comprobar el alcance de las certificaciones y evaluar los controles de su propia carga.",
+        "rationale": "La evidencia del proveedor cubre un alcance definido. El cliente debe verificar el cumplimiento de las partes que le corresponden."
+      },
+      {
+        "text": "Medir solo la capacidad de escalado de la aplicación.",
+        "rationale": "La capacidad de escalado responde al rendimiento y no demuestra por sí misma el cumplimiento."
+      },
+      {
+        "text": "Dar por cubiertos todos los requisitos de la aplicación desde el primer despliegue.",
+        "rationale": "La configuración y la operación que controla el cliente pueden afectar al cumplimiento."
+      },
+      {
+        "text": "Tomar el certificado como permiso para omitir la revisión de accesos.",
+        "rationale": "La empresa administra los accesos que concede y debe evaluarlos conforme a sus requisitos."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Seguridad y gobernanza en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud"
+      },
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ]
+  },
+  {
+    "id": "cloud-52",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Alertas operativas",
+    "prompt": "Un equipo quiere enterarse en minutos cuando un recurso deja de responder, sin revisar la consola manualmente cada hora. ¿Qué opción aprovecha una capacidad de administración de la nube?",
+    "options": [
+      {
+        "text": "Cambiar la modalidad de facturación del recurso.",
+        "rationale": "La modalidad determina precios y compromisos. El estado requiere monitorización."
+      },
+      {
+        "text": "Configurar monitorización de estado con una alerta dirigida al equipo.",
+        "rationale": "La monitorización detecta la condición y la alerta envía el aviso al equipo."
+      },
+      {
+        "text": "Etiquetar el recurso con el nombre del equipo.",
+        "rationale": "La etiqueta identifica al propietario. El aviso necesita una regla de alerta."
+      },
+      {
+        "text": "Crear la misma máquina con una plantilla en cada región.",
+        "rationale": "La plantilla ofrece despliegues reproducibles y no avisa de la caída."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Administración en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+      }
+    ]
+  },
+  {
+    "id": "cloud-53",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Recursos básicos de IaaS",
+    "prompt": "Un equipo usa IaaS para montar su propio entorno de simulación. ¿Qué dos recursos puede aprovisionar directamente de esa capa antes de instalar su software de simulación? Selecciona dos respuestas.",
+    "options": [
+      {
+        "text": "Un entorno de ejecución administrado para desplegar funciones sin operar el sistema invitado.",
+        "rationale": "Ese entorno administra la plataforma de ejecución. El equipo busca recursos de infraestructura para montar la suya."
+      },
+      {
+        "text": "Máquinas virtuales con capacidad de CPU y memoria.",
+        "rationale": "Las VM proporcionan capacidad de cómputo de infraestructura que admite software instalado por el cliente."
+      },
+      {
+        "text": "Una aplicación de simulación lista para usar mantenida por el proveedor.",
+        "rationale": "Esa aplicación terminada se consumiría como SaaS."
+      },
+      {
+        "text": "Discos virtuales para los datos de las simulaciones.",
+        "rationale": "El almacenamiento virtual es un recurso de infraestructura que el cliente puede conectar al entorno."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Infraestructura como servicio (IaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/2-describe-infrastructure-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-54",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Plataforma frente a producto",
+    "prompt": "Un municipio evalúa una plataforma para desplegar un formulario que su equipo programa y una herramienta de encuestas que viene terminada. ¿Cómo se clasifican, en ese orden?",
+    "options": [
+      {
+        "text": "IaaS y PaaS.",
+        "rationale": "La primera se describe como una plataforma administrada y la segunda ya entrega la aplicación."
+      },
+      {
+        "text": "PaaS e IaaS.",
+        "rationale": "La primera encaja como plataforma. La herramienta terminada es software consumido como servicio."
+      },
+      {
+        "text": "SaaS y PaaS.",
+        "rationale": "Ese orden asigna los tipos al revés de las tareas de cada servicio."
+      },
+      {
+        "text": "PaaS y SaaS.",
+        "rationale": "La primera ofrece una plataforma para código propio y la segunda entrega una aplicación lista para usar."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Plataforma como servicio (PaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/3-describe-platform-service"
+      },
+      {
+        "label": "Software como servicio (SaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/4-describe-software-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-55",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Red física y configuración lógica",
+    "prompt": "En una solución IaaS de Azure fallan un conmutador físico del centro de datos y una regla que la empresa configuró para su red virtual. ¿Cómo se reparten las dos correcciones?",
+    "options": [
+      {
+        "text": "Microsoft repara el conmutador y la empresa corrige su regla de red virtual.",
+        "rationale": "La infraestructura física corresponde al proveedor y el cliente administra la configuración de red lógica que define en IaaS."
+      },
+      {
+        "text": "La empresa repara el conmutador y Microsoft corrige la regla del cliente.",
+        "rationale": "La división propuesta invierte las responsabilidades sobre el hardware y la configuración de la carga."
+      },
+      {
+        "text": "Microsoft corrige tanto el conmutador como la regla configurada por la empresa.",
+        "rationale": "El proveedor mantiene la infraestructura y el cliente controla sus reglas de red en IaaS."
+      },
+      {
+        "text": "La empresa repara ambos elementos.",
+        "rationale": "La operación del conmutador físico permanece bajo control del proveedor."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ]
+  },
+  {
+    "id": "cloud-56",
+    "set": 4,
+    "domain": "cloud",
+    "skill": "Coste de un diseño redundante",
+    "prompt": "Un equipo propone mantener una réplica adicional de cada componente para reducir el impacto de un fallo. ¿Qué efecto directo debe incluir finanzas en su estimación?",
+    "options": [
+      {
+        "text": "El coste desaparece cuando el diseño cumple un objetivo de disponibilidad.",
+        "rationale": "El objetivo de disponibilidad orienta el diseño. Los componentes necesarios para cumplirlo conservan sus costes."
+      },
+      {
+        "text": "La capacidad de las copias adicionales puede incrementar el coste recurrente.",
+        "rationale": "Las réplicas consumen recursos de cómputo o almacenamiento que deben presupuestarse."
+      },
+      {
+        "text": "El coste se mantiene porque solo puede facturarse el componente que empezó a funcionar primero.",
+        "rationale": "La facturación depende de los recursos que se mantengan aprovisionados o se consuman según su modalidad."
+      },
+      {
+        "text": "El presupuesto puede omitir todas las copias si se colocan en otra región.",
+        "rationale": "La ubicación alternativa también usa recursos y puede introducir costes propios."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Redundancia, replicación y copia de seguridad",
+        "url": "https://learn.microsoft.com/es-es/azure/reliability/concept-redundancy-replication-backup"
+      }
+    ]
+  },
+  {
+    "id": "cloud-57",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Modelo de nube y tipo de servicio",
+    "prompt": "Una empresa compra un servicio de máquinas virtuales a un proveedor de nube pública. Un auditor afirma que clasificarlo como IaaS impide clasificarlo como nube pública. ¿Cuál es la interpretación correcta?",
+    "options": [
+      {
+        "text": "Nube pública es el nombre que recibe cualquier aplicación SaaS.",
+        "rationale": "Pública describe el modelo de implementación. SaaS describe la entrega de una aplicación lista para usar."
+      },
+      {
+        "text": "Las dos etiquetas se excluyen porque ambas indican quién parchea la aplicación.",
+        "rationale": "El reparto de operación depende del tipo de servicio. El modelo público describe cómo se ofrece el entorno."
+      },
+      {
+        "text": "IaaS describe las capas operadas por cada parte y pública describe el modelo de implementación.",
+        "rationale": "La misma solución puede consumir infraestructura como servicio en un entorno de nube pública."
+      },
+      {
+        "text": "IaaS se aplica únicamente a la infraestructura en un CPD propio.",
+        "rationale": "Las máquinas virtuales bajo demanda de un proveedor son un caso habitual de IaaS."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Modelos de implementación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      },
+      {
+        "label": "Infraestructura como servicio (IaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/2-describe-infrastructure-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-58",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Acceso privado en nube pública",
+    "prompt": "Una fábrica crea máquinas virtuales en Azure y solo permite que sus empleados accedan a ellas por una red privada. Las VM usan infraestructura compartida del proveedor. ¿Cómo se clasifica el entorno de nube donde están las VM?",
+    "options": [
+      {
+        "text": "Nube privada porque los empleados son los únicos usuarios autorizados de las VM.",
+        "rationale": "Una nube privada requiere un entorno dedicado a una organización. La restricción de acceso a las VM se aplica a las cargas."
+      },
+      {
+        "text": "Multinube porque los clientes comparten la infraestructura del proveedor.",
+        "rationale": "Multinube implica varios proveedores de nube. El escenario identifica a un solo proveedor."
+      },
+      {
+        "text": "Nube híbrida solo por usar direcciones privadas.",
+        "rationale": "Las direcciones privadas pueden existir en la nube pública. Híbrida requiere que la solución integre un entorno local o privado."
+      },
+      {
+        "text": "Nube pública con acceso a las cargas restringido por el cliente.",
+        "rationale": "La infraestructura se ofrece como parte de una nube pública y el cliente puede controlar quién llega a sus recursos."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Modelos de implementación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+    ]
+  },
+  {
+    "id": "cloud-59",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Servicios de nivel superior",
+    "prompt": "Un equipo considera que la nube solo ofrece capacidad de servidores remotos. ¿Qué ejemplo demuestra que el catálogo de computación en la nube también incluye capacidades de nivel superior?",
+    "options": [
+      {
+        "text": "Copiar archivos entre dos discos conectados a una estación de trabajo.",
+        "rationale": "La copia usa almacenamiento local y no consume un servicio remoto."
+      },
+      {
+        "text": "Enviar texto a una API de traducción administrada por el proveedor.",
+        "rationale": "La computación en la nube también entrega servicios especializados de software e inteligencia artificial."
+      },
+      {
+        "text": "Ampliar la memoria de un servidor en la oficina.",
+        "rationale": "El equipo amplía su hardware local para obtener más memoria."
+      },
+      {
+        "text": "Alquilar una VM vacía a un proveedor.",
+        "rationale": "La VM representa precisamente el cómputo de nivel de infraestructura que el equipo ya reconoce."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Computación en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/3-what-cloud-compute"
+      }
+    ]
+  },
+  {
+    "id": "cloud-60",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Coste sin actividad del usuario",
+    "prompt": "Una aplicación deja de recibir visitas, aunque continúa almacenando facturas en un servicio que cobra por el espacio ocupado. ¿Qué puede esperar el responsable en un modelo de consumo?",
+    "options": [
+      {
+        "text": "El coste de almacenamiento se anula hasta que un usuario vuelva a abrir una factura.",
+        "rationale": "La tarifa descrita se aplica al espacio ocupado. Los accesos podrían tener su propia medición."
+      },
+      {
+        "text": "El coste queda fijado para siempre en el importe de la última factura mensual.",
+        "rationale": "El coste puede variar al cambiar la cantidad almacenada o la tarifa aplicable."
+      },
+      {
+        "text": "El almacenamiento de las facturas sigue generando cargos según su uso medido.",
+        "rationale": "La ocupación es una dimensión de consumo independiente de las visitas a la aplicación."
+      },
+      {
+        "text": "El proveedor convierte automáticamente ese servicio a una reserva.",
+        "rationale": "La compra de una reserva requiere un compromiso y no es consecuencia de que bajen las visitas."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Modelo basado en el consumo",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/6-describe-consumption-based-model"
+      },
+      {
+        "label": "Planeamiento de costes de Blob Storage",
+        "url": "https://learn.microsoft.com/es-es/azure/storage/blobs/blob-storage-estimate-costs"
+      }
+    ]
+  },
+  {
+    "id": "cloud-61",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Seguridad de los dispositivos del cliente",
+    "prompt": "Una clínica detecta que un portátil suyo con acceso a un SaaS de agenda ha dejado de recibir actualizaciones de seguridad. ¿Qué responsabilidad conserva la clínica?",
+    "options": [
+      {
+        "text": "Dar por protegido el portátil porque se conecta por HTTPS.",
+        "rationale": "HTTPS protege el tránsito de la conexión. El dispositivo todavía necesita sus propios controles de seguridad."
+      },
+      {
+        "text": "Pedir al proveedor que se haga cargo de todos los portátiles por usar su SaaS.",
+        "rationale": "El SaaS entrega una aplicación. La clínica conserva la responsabilidad de proteger sus terminales."
+      },
+      {
+        "text": "Actualizar el sistema operativo donde el proveedor aloja la agenda.",
+        "rationale": "El proveedor administra la plataforma donde se ejecuta la aplicación SaaS."
+      },
+      {
+        "text": "Proteger su portátil y gestionar el riesgo de su acceso al servicio.",
+        "rationale": "Aunque el SaaS incluya algunas capacidades de gestión, la clínica protege sus dispositivos y aplica sus reglas de acceso."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ]
+  },
+  {
+    "id": "cloud-62",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Latencia de inicio en frío",
+    "prompt": "En el plan Flex Consumption, la primera petición HTTP tras un periodo sin actividad tarda más. El negocio acepta un coste base para reducir esa latencia. ¿Qué configuración aborda específicamente ese objetivo?",
+    "options": [
+      {
+        "text": "Cambiar un desencadenador HTTP por uno de almacenamiento.",
+        "rationale": "Ese cambio altera qué evento inicia la función y no mantiene lista una instancia para solicitudes HTTP."
+      },
+      {
+        "text": "Reducir a cero el número de instancias siempre listas.",
+        "rationale": "La configuración favorece el escalado a cero. La primera solicitud puede requerir iniciar una instancia."
+      },
+      {
+        "text": "Configurar instancias siempre listas para el grupo HTTP.",
+        "rationale": "Estas instancias se mantienen preparadas y pueden atender la primera petición sin esperar el arranque desde cero."
+      },
+      {
+        "text": "Aumentar solo el límite máximo de instancias bajo demanda.",
+        "rationale": "El límite permite crecer hasta más instancias con carga. Por sí solo no mantiene instancias preparadas."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Plan Flex Consumption de Azure Functions",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-functions/flex-consumption-plan"
+      }
+    ]
+  },
+  {
+    "id": "cloud-63",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Disponibilidad del sistema completo",
+    "prompt": "Una aplicación depende para cada petición de un único componente de datos. La capa web tiene varias réplicas, pero una avería del componente de datos interrumpe todas las peticiones. ¿Qué debe hacer el equipo para mejorar la disponibilidad percibida?",
+    "options": [
+      {
+        "text": "Añadir etiquetas de importancia al componente de datos.",
+        "rationale": "Las etiquetas facilitan su identificación. Para mantener el acceso hace falta gestionar la continuidad del componente."
+      },
+      {
+        "text": "Añadir más réplicas exclusivamente a la capa web.",
+        "rationale": "Las réplicas web seguirían dependiendo de la misma instancia de datos."
+      },
+      {
+        "text": "Redimensionar al alza las réplicas web para atender más peticiones.",
+        "rationale": "Añadir CPU web aumenta la capacidad de esa capa. La dependencia de datos sigue expuesta al fallo."
+      },
+      {
+        "text": "Reducir la dependencia de esa única instancia de datos mediante un diseño redundante con conmutación.",
+        "rationale": "Hay que abordar el punto único de fallo que bloquea incluso las réplicas web sanas."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Alta disponibilidad y escalabilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      },
+      {
+        "label": "Redundancia, replicación y copia de seguridad",
+        "url": "https://learn.microsoft.com/es-es/azure/reliability/concept-redundancy-replication-backup"
+      }
+    ]
+  },
+  {
+    "id": "cloud-64",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Rendimiento ante carga anticipada",
+    "prompt": "Un servicio de resultados deportivos conoce de antemano la hora del partido y prevé una subida brusca de tráfico. ¿Qué práctica permite preparar capacidad con antelación para sostener el rendimiento durante la subida?",
+    "options": [
+      {
+        "text": "Dividir el presupuesto anual entre las horas del partido.",
+        "rationale": "La operación puede orientar una estimación de costes pero no prepara recursos para servir peticiones."
+      },
+      {
+        "text": "Esperar a la factura mensual para decidir cuánta capacidad añadir.",
+        "rationale": "La factura informa del consumo a posteriori. La preparación para ese pico debe hacerse antes."
+      },
+      {
+        "text": "Programar capacidad adicional antes del evento a partir del patrón de demanda.",
+        "rationale": "El escalado planificado permite disponer de capacidad cuando empieza un pico previsible."
+      },
+      {
+        "text": "Reducir deliberadamente el número de instancias justo antes de la subida.",
+        "rationale": "Retirar capacidad en esa fase aumenta el riesgo de saturación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Fiabilidad y previsibilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud"
+      },
+      {
+        "label": "Escalado automático en Azure",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/autoscale/autoscale-overview"
+      }
+    ]
+  },
+  {
+    "id": "cloud-65",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Recuperación tras un error humano",
+    "prompt": "Una aplicación replica las escrituras de su base de datos, incluidas las eliminaciones. Un operador borra por error una tabla y la eliminación llega a todas las réplicas. ¿Qué protección creada con antelación permite volver a un estado anterior?",
+    "options": [
+      {
+        "text": "Copias de seguridad que permitan restaurar un punto anterior al borrado.",
+        "rationale": "Una copia recuperable de antes del incidente contiene la tabla que desapareció de las réplicas activas."
+      },
+      {
+        "text": "Un reinicio coordinado de los servidores de base de datos.",
+        "rationale": "El reinicio vuelve a cargar el estado persistente en el que ya consta la eliminación."
+      },
+      {
+        "text": "Una réplica adicional que aplique las mismas eliminaciones.",
+        "rationale": "Esa réplica también reflejaría la eliminación una vez procesada."
+      },
+      {
+        "text": "Un límite mayor de conexiones a la base de datos.",
+        "rationale": "El límite cambia el número de sesiones admitidas. La tabla borrada sigue ausente."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Redundancia, replicación y copia de seguridad",
+        "url": "https://learn.microsoft.com/es-es/azure/reliability/concept-redundancy-replication-backup"
+      }
+    ]
+  },
+  {
+    "id": "cloud-66",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Gobernanza de la retención",
+    "prompt": "Distintos departamentos guardan contratos en la nube. Una directiva interna establece un plazo de retención diferente para cada categoría de contrato. ¿Qué dos acciones convierten la directiva en un control aplicable? Selecciona dos respuestas.",
+    "options": [
+      {
+        "text": "Asignar a cada contrato la categoría correspondiente.",
+        "rationale": "La clasificación identifica qué requisitos se aplican a cada contrato."
+      },
+      {
+        "text": "Elegir una fecha de eliminación común según el espacio libre.",
+        "rationale": "La capacidad libre no refleja los plazos distintos que establece la directiva."
+      },
+      {
+        "text": "Crear una réplica adicional sin reglas de retención.",
+        "rationale": "La replicación ayuda a la continuidad. No determina cuánto tiempo conservar cada contrato."
+      },
+      {
+        "text": "Configurar reglas de retención con el plazo de cada categoría.",
+        "rationale": "Las reglas llevan el requisito de la directiva a la administración del ciclo de vida de los datos."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Seguridad y gobernanza en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud"
+      },
+      {
+        "label": "Responsabilidad compartida en la nube",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ]
+  },
+  {
+    "id": "cloud-67",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Automatización de capacidad",
+    "prompt": "Un sistema de análisis recibe trabajo a horas imprevisibles y su cola crece si falta capacidad. ¿Qué configuración reduce la intervención diaria del equipo y adapta el número de trabajadores a la carga real?",
+    "options": [
+      {
+        "text": "Un tamaño fijo calculado para la hora de mayor carga observada.",
+        "rationale": "La capacidad fija puede absorber ese máximo y permanece igual cuando baja el trabajo."
+      },
+      {
+        "text": "Un calendario de reinicios de trabajadores a la misma hora todos los días.",
+        "rationale": "Un reinicio programado actúa por tiempo y deja sin resolver la variación imprevisible de la cola."
+      },
+      {
+        "text": "Una alerta de correo que avise al equipo y deje el ajuste manual.",
+        "rationale": "La alerta informa del cambio y sigue requiriendo que una persona modifique la capacidad."
+      },
+      {
+        "text": "Una regla de escalado automático basada en la longitud de la cola.",
+        "rationale": "La plataforma puede aumentar o reducir el número de instancias cuando cambia la métrica elegida."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Administración en la nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+      },
+      {
+        "label": "Escalado automático en Azure",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/autoscale/autoscale-overview"
+      }
+    ]
+  },
+  {
+    "id": "cloud-68",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Versiones de la plataforma",
+    "prompt": "Un entorno PaaS ejecuta el código de un equipo en un runtime administrado. El proveedor va a retirar la versión seleccionada por la aplicación. ¿Qué decisión corresponde al equipo que publica el código?",
+    "options": [
+      {
+        "text": "Parchear directamente el sistema operativo anfitrión para reinstalar la versión retirada.",
+        "rationale": "El sistema anfitrión del entorno administrado lo opera el proveedor."
+      },
+      {
+        "text": "Pedir a cada usuario final que instale el runtime para el servidor.",
+        "rationale": "Las ejecuciones tienen lugar en el servicio y la aplicación debe ser compatible allí."
+      },
+      {
+        "text": "Cambiar a una reserva de cómputo para prolongar el soporte de la versión.",
+        "rationale": "Una modalidad de precio cambia los compromisos de consumo. El soporte del runtime depende del servicio."
+      },
+      {
+        "text": "Adaptar y probar su aplicación para que funcione en una versión compatible que ofrezca el servicio.",
+        "rationale": "El proveedor mantiene los runtimes disponibles. El cliente controla la compatibilidad del código propio y la versión que selecciona."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Plataforma como servicio (PaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/3-describe-platform-service"
+      },
+      {
+        "label": "Directiva de soporte de lenguajes de App Service",
+        "url": "https://learn.microsoft.com/es-es/azure/app-service/language-support-policy"
+      }
+    ]
+  },
+  {
+    "id": "cloud-69",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Servicio desde dos perspectivas",
+    "prompt": "Un proveedor de software ejecuta en máquinas virtuales de Azure un planificador de rutas que él mismo desarrolla y mantiene. Las empresas suscritas entran por el navegador y usan el planificador terminado. ¿Cómo consume el servicio cada parte?",
+    "options": [
+      {
+        "text": "El proveedor de software consume IaaS y sus empresas suscritas consumen SaaS.",
+        "rationale": "El proveedor administra sus VM y la aplicación. Los suscriptores consumen el software terminado que este opera."
+      },
+      {
+        "text": "El proveedor y los suscriptores consumen PaaS porque el planificador tiene una interfaz web.",
+        "rationale": "Una interfaz web no traslada la administración del entorno base a una plataforma. Cada parte recibe capas diferentes."
+      },
+      {
+        "text": "El proveedor consume SaaS y los suscriptores consumen IaaS.",
+        "rationale": "Ese orden invierte los papeles. Las empresas usuarias no administran las máquinas que ejecutan el planificador."
+      },
+      {
+        "text": "Ambas partes consumen IaaS porque el planificador se ejecuta sobre máquinas virtuales.",
+        "rationale": "La infraestructura sostiene el software. Los suscriptores reciben únicamente acceso al producto terminado."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Infraestructura como servicio (IaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/2-describe-infrastructure-service"
+      },
+      {
+        "label": "Software como servicio (SaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/4-describe-software-service"
+      }
+    ]
+  },
+  {
+    "id": "cloud-70",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Configuración de un producto SaaS",
+    "prompt": "Una biblioteca usa un SaaS para gestionar préstamos. Necesita que solo el personal autorizado pueda exportar los datos y el producto ofrece permisos por rol. ¿Qué acción encaja con su papel de cliente?",
+    "options": [
+      {
+        "text": "Modificar el código fuente interno del proveedor para que bloquee la exportación.",
+        "rationale": "La aplicación ya viene operada por el proveedor. El control descrito está disponible en la configuración."
+      },
+      {
+        "text": "Configurar el permiso de exportación para los roles autorizados.",
+        "rationale": "El cliente administra las opciones y los accesos ofrecidos por la aplicación SaaS."
+      },
+      {
+        "text": "Instalar un cortafuegos en los servidores del proveedor.",
+        "rationale": "La infraestructura del servicio la opera el proveedor. El permiso se gestiona en el producto."
+      },
+      {
+        "text": "Autorizar todas las exportaciones porque el proveedor mantiene la aplicación.",
+        "rationale": "El mantenimiento del producto no toma por la biblioteca las decisiones sobre el acceso a sus datos."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Software como servicio (SaaS)",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-service-types/4-describe-software-service"
+      }
+    ]
+  }
+]

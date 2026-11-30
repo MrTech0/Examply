@@ -1,0 +1,173 @@
+import { expect, test, type Page } from '@playwright/test'
+
+async function answerCurrent(page: Page, correct: boolean) {
+  const question = await page.evaluate(() => {
+    const { active } = JSON.parse(localStorage.getItem('examply.progress') ?? '{}')
+    return active.questions[active.index] as { correct: number[]; options: { text: string }[] }
+  })
+  const selected = correct
+    ? question.correct
+    : [question.options.findIndex((_, index) => !question.correct.includes(index)), ...question.correct.slice(1)]
+
+  for (const index of selected) {
+    await page.getByLabel(question.options[index].text, { exact: false }).last().check()
+  }
+}
+
+async function startSimulation(page: Page) {
+  await page.getByRole('button', { name: 'Elegir simulacro' }).click()
+  await page.getByRole('button', { name: 'Iniciar simulacro 1' }).click()
+  await expect(page.getByText('Pregunta 1 de 50', { exact: true })).toBeVisible()
+}
+
+test('el tema oscuro sigue el sistema y recuerda una elección manual', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  const toggle = page.getByRole('button', { name: 'Tema oscuro' })
+  const body = page.locator('body')
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  const darkBackground = await body.evaluate((element) => getComputedStyle(element).backgroundColor)
+
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await expect(body).not.toHaveCSS('background-color', darkBackground)
+  await toggle.click()
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
+  await expect(body).toHaveCSS('background-color', darkBackground)
+
+  await page.reload()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Empezar práctica' }).click()
+  await expect(page.getByText('Pregunta 1 de 50', { exact: true })).toBeVisible()
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
+  await toggle.click()
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light dark')
+  await expect(body).not.toHaveCSS('background-color', darkBackground)
+})
+
+test('práctica permite marcar, retroceder y consultar la corrección', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Empezar práctica' }).click()
+  await page.getByRole('button', { name: 'Marcar pendiente' }).click()
+  await page.getByRole('button', { name: 'Siguiente', exact: true }).click()
+  await page.getByRole('button', { name: /Pregunta 1, pendiente/ }).click()
+  await expect(page.getByRole('button', { name: 'Quitar marca de pendiente' })).toBeVisible()
+  await answerCurrent(page, false)
+  await page.getByRole('button', { name: 'Comprobar respuesta' }).click()
+  await expect(page.getByText('Respuesta incorrecta', { exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Microsoft Learn/ }).first()).toBeVisible()
+  await page.getByRole('button', { name: 'Siguiente', exact: true }).click()
+  await answerCurrent(page, true)
+  await page.getByRole('button', { name: 'Comprobar respuesta' }).click()
+  await expect(page.getByText('Respuesta correcta', { exact: true })).toBeVisible()
+  const explanation = page.getByText('Ver explicación', { exact: true })
+  await expect(explanation).toBeVisible()
+  await expect(page.getByRole('link', { name: /Microsoft Learn/ })).toHaveCount(0)
+  await explanation.click()
+  await expect(page.getByRole('link', { name: /Microsoft Learn/ }).first()).toBeVisible()
+})
+
+test('un simulacro se recupera tras recargar y corrige al vencer', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-11-29T12:00:00Z') })
+  await page.goto('/')
+  await startSimulation(page)
+  await answerCurrent(page, true)
+  await page.getByRole('button', { name: 'Siguiente', exact: true }).click()
+  await page.getByRole('button', { name: 'Marcar pendiente' }).click()
+  await page.reload()
+  await page.getByRole('button', { name: 'Retomar intento' }).click()
+  await expect(page.getByRole('button', { name: 'Quitar marca de pendiente' })).toBeVisible()
+  await expect(page.getByText('Respuesta correcta', { exact: true })).toHaveCount(0)
+  await page.clock.fastForward('46:00')
+  await expect(page.getByRole('heading', { name: 'Resultado del simulacro' })).toBeVisible()
+  await expect(page.getByText('Tiempo agotado', { exact: true })).toBeVisible()
+  await expect(page.getByText('1/50', { exact: true })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Prepárate para el AZ-900' })).toBeVisible()
+  await page.getByRole('button', { name: 'Elegir simulacro' }).click()
+  await expect(page.getByRole('button', { name: 'Iniciar simulacro 1' })).toHaveCount(0)
+})
+
+test('la entrega manual confirma las preguntas sin responder', async ({ page }) => {
+  await page.goto('/')
+  await startSimulation(page)
+  await page.getByRole('button', { name: 'Entregar simulacro' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('50 preguntas sin responder')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Entregar simulacro' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await dialog.getByRole('button', { name: 'Entregar ahora' }).click()
+  await expect(page.getByRole('heading', { name: 'Resultado del simulacro' })).toBeVisible()
+  await expect(page.getByText('0/50', { exact: true })).toBeVisible()
+})
+
+test('volver después del plazo corrige directamente las respuestas guardadas', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-11-29T12:00:00Z') })
+  await page.goto('/')
+  await startSimulation(page)
+  await answerCurrent(page, true)
+  await page.goto('about:blank')
+  await page.clock.fastForward('46:00')
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Resultado del simulacro' })).toBeVisible()
+  await expect(page.getByText('1/50', { exact: true })).toBeVisible()
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('examply.progress') ?? '{}').completed['az-900'])).toEqual([1])
+})
+
+test('solo una pestaña edita y otra puede retomar al volver al inicio', async ({ page, context }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Empezar práctica' }).click()
+  const other = await context.newPage()
+  await other.goto('/')
+  await expect(other.getByText(/Examply está activo en otra pestaña/)).toBeVisible()
+  await expect(other.getByRole('button', { name: 'Retomar intento' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Inicio', exact: true }).click()
+  await expect(other.getByRole('button', { name: 'Retomar intento' })).toBeEnabled()
+  await other.getByRole('button', { name: 'Retomar intento' }).click()
+  await expect(other.getByText('Pregunta 1 de 50')).toBeVisible()
+})
+
+test('una confirmación de descarte pierde validez si cambia el intento', async ({ page, context }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Empezar práctica' }).click()
+  await page.getByRole('button', { name: 'Inicio', exact: true }).click()
+  const other = await context.newPage()
+  await other.goto('/')
+  await other.getByRole('button', { name: 'Descartar', exact: true }).click()
+  await expect(other.getByRole('dialog')).toBeVisible()
+  await page.getByRole('button', { name: 'Descartar', exact: true }).click()
+  await page.getByRole('button', { name: 'Descartar intento' }).click()
+  await startSimulation(page)
+  await expect(other.getByRole('dialog')).toHaveCount(0)
+  await expect(other.getByText('Simulacro 1 en curso')).toBeVisible()
+})
+
+test('permite entregar cuando una escritura grande supera el espacio disponible', async ({ page }) => {
+  await page.goto('/')
+  await startSimulation(page)
+  await page.evaluate(() => {
+    const setItem = Storage.prototype.setItem
+    Storage.prototype.setItem = function(key, value) {
+      if (key === 'examply.progress' && value.length > 1000) throw new DOMException('Quota exceeded', 'QuotaExceededError')
+      return setItem.call(this, key, value)
+    }
+  })
+  await answerCurrent(page, true)
+  await expect(page.getByText(/El navegador no puede guardar el progreso/)).toBeVisible()
+  await page.getByRole('button', { name: 'Entregar simulacro' }).click()
+  await page.getByRole('button', { name: 'Entregar ahora' }).click()
+  await expect(page.getByText('1/50', { exact: true })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Retomar intento' })).toHaveCount(0)
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('examply.progress') ?? '{}').completed['az-900'])).toEqual([1])
+})
+
+test('sin bloqueo de pestañas usa un intento temporal', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'locks', { value: undefined }))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Empezar práctica' }).click()
+  await expect(page.getByText(/El navegador no puede guardar el progreso/)).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('examply.progress'))).toBeNull()
+})
