@@ -1,0 +1,906 @@
+[
+  {
+    "id": "ccst-tools-01",
+    "set": 1,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "Una usuaria comparte la ventana del programa en Webex. Puede seguir indicaciones y prefiere que soporte solo observe mientras reproduce el error. ¿Cómo debe continuar el técnico?",
+    "options": [
+      {
+        "text": "Solicitar acceso al teclado y ratón para observar con mayor detalle.",
+        "rationale": "El control entrega capacidad de interacción y excede el alcance acordado para esta prueba."
+      },
+      {
+        "text": "Guiar a la usuaria verbalmente mientras ella maneja la aplicación compartida.",
+        "rationale": "La visualización permite observar la reproducción con los permisos ya concedidos."
+      },
+      {
+        "text": "Pedir acceso al escritorio completo antes de observar el fallo.",
+        "rationale": "La ventana compartida ya contiene lo necesario. El escritorio ampliaría los datos visibles."
+      },
+      {
+        "text": "Convertir la asistencia en una sesión de acceso desatendido.",
+        "rationale": "Ese tipo de acceso elimina la participación que la usuaria ha solicitado y no hace falta para esta prueba."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Compartir, solicitar y terminar el control del escritorio",
+        "url": "https://help.webex.com/en-us/article/ndtm2gp"
+      },
+      {
+        "label": "Cisco Webex · Visualización, anotación y control de software compartido",
+        "url": "https://help.webex.com/article/nkk7hvv"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-02",
+    "set": 1,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "Durante una sesión autorizada, la usuaria tiene abiertas ventanas de nóminas que no deben verse. Soporte solo necesita observar un error dentro del visor de informes. ¿Qué debe compartir la usuaria?",
+    "options": [
+      {
+        "text": "Una pantalla completa tras minimizar temporalmente las nóminas.",
+        "rationale": "Compartir la pantalla completa puede mostrar otras ventanas o avisos que aparezcan después."
+      },
+      {
+        "text": "Todos los monitores para poder alternar entre ellos.",
+        "rationale": "El alcance incluye aplicaciones que no intervienen en el diagnóstico."
+      },
+      {
+        "text": "Solo la ventana del visor de informes que muestra el error.",
+        "rationale": "Limitar el contenido compartido a la ventana pertinente reduce la exposición de información ajena al caso."
+      },
+      {
+        "text": "Una grabación de todo el escritorio hecha antes de llamar.",
+        "rationale": "La grabación también podría captar datos de nóminas y conservaría información que no hace falta."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Opciones para compartir pantalla o aplicación",
+        "url": "https://help.webex.com/article/i62jfl"
+      },
+      {
+        "label": "Cisco Webex · Compartir, solicitar y terminar el control del escritorio",
+        "url": "https://help.webex.com/en-us/article/ndtm2gp"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-03",
+    "set": 1,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Un buscador devuelve miles de resultados para «la aplicación falla». La pantalla muestra un código de error específico y soporte conoce el producto y la versión. ¿Qué consulta inicial produce resultados más fáciles de validar?",
+    "options": [
+      {
+        "text": "El nombre de la empresa y una copia de todo el registro.",
+        "rationale": "Incluir el nombre de la empresa y todo el registro amplía la exposición de datos sin mejorar la selección de resultados."
+      },
+      {
+        "text": "Solo el nombre genérico del sistema operativo.",
+        "rationale": "El sistema operativo por sí solo deja fuera el producto y su síntoma."
+      },
+      {
+        "text": "El texto completo del mensaje, incluidas las rutas con nombres de usuario.",
+        "rationale": "Los nombres y rutas privadas no hacen falta para identificar un código conocido."
+      },
+      {
+        "text": "El producto, la versión y el código de error, sin datos de la cuenta.",
+        "rationale": "Esos tres datos acotan la búsqueda y permiten comparar el resultado con la instalación real."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Uso de Bug Search Tool por producto y versión",
+        "url": "https://www.cisco.com/c/en/us/support/web/tools/bst/bsthelp/index.html"
+      },
+      {
+        "label": "Cisco · Datos para abrir un caso de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-04",
+    "set": 1,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Tres técnicos resolvieron el mismo fallo con el mismo paso comprobado. Quieren que otra persona pueda reconocer el problema y aplicar la solución el mes próximo. ¿Qué dos elementos debe aportar el artículo interno? Elige dos.",
+    "options": [
+      {
+        "text": "El síntoma y las condiciones verificadas en las que se reproduce.",
+        "rationale": "Estos datos delimitan cuándo se aplica la solución."
+      },
+      {
+        "text": "El historial íntegro de todas las conversaciones con los clientes.",
+        "rationale": "El historial completo no es necesario para reutilizar la solución y puede contener información personal."
+      },
+      {
+        "text": "La primera hipótesis del equipo, aunque se descartó sin relación con el resultado.",
+        "rationale": "Una hipótesis descartada sin aplicación práctica distrae de la resolución comprobada."
+      },
+      {
+        "text": "La secuencia comprobada y cómo confirmar que el fallo quedó resuelto.",
+        "rationale": "Los pasos y una verificación final permiten repetir el procedimiento y reconocer su resultado."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Guía de operaciones de soporte y bases de conocimiento",
+        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=138"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-05",
+    "set": 2,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "Durante una sesión aprobada de Webex, la usuaria pide detener el manejo remoto para realizar una acción privada. ¿Cómo responde el técnico?",
+    "options": [
+      {
+        "text": "Terminar el control remoto y pedir a la usuaria que deje de compartir si la acción debe quedar fuera de la vista.",
+        "rationale": "Finalizar control y detener la compartición limitan respectivamente la interacción y la visualización."
+      },
+      {
+        "text": "Soltar el ratón, pero mantener el control y la ventana visibles.",
+        "rationale": "La capacidad de manejar el equipo y ver su actividad seguiría activa."
+      },
+      {
+        "text": "Cambiar a una sesión nueva sin cerrar la primera.",
+        "rationale": "La primera sesión conservaría los permisos hasta que se termine."
+      },
+      {
+        "text": "Ocultar solo la ventana del técnico en su propio equipo.",
+        "rationale": "Ocultar la vista local no revoca los permisos en la sesión."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Compartir, solicitar y terminar el control del escritorio",
+        "url": "https://help.webex.com/en-us/article/ndtm2gp"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-06",
+    "set": 2,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "En la consola de asistencia aparecen dos portátiles corporativos con nombres casi iguales. El ticket autoriza intervenir solo sobre uno y la usuaria está disponible. ¿Qué permite seleccionar con seguridad antes de conectarse?",
+    "options": [
+      {
+        "text": "Conectarse a ambos y conservar la sesión en la que se vea el error.",
+        "rationale": "Abrir las dos sesiones excede la autorización del ticket."
+      },
+      {
+        "text": "Pedir a la usuaria que confirme el identificador de activo y cotejarlo con el ticket y la consola.",
+        "rationale": "Ese identificador permite distinguir los portátiles antes de acceder al escritorio."
+      },
+      {
+        "text": "Seleccionar el equipo con la última hora de actividad más reciente.",
+        "rationale": "La actividad reciente no demuestra que sea el activo autorizado."
+      },
+      {
+        "text": "Elegir el primer equipo de la lista si ambos tienen el mismo sistema operativo.",
+        "rationale": "Dos equipos pueden compartir sistema y versión y seguir siendo activos distintos."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Meraki · Escritorio remoto en equipos gestionados",
+        "url": "https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Operate_and_Maintain/How-Tos/Systems_Manager_Remote_Desktop"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-07",
+    "set": 2,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "La mesa de ayuda quiere estimar a qué horas se saturará la cola con datos históricos y preparar borradores de respuesta para preguntas frecuentes. ¿Cómo corresponden esas tareas a los tipos de IA?",
+    "options": [
+      {
+        "text": "IA generativa para pronosticar la cola e IA predictiva para redactar respuestas.",
+        "rationale": "Los resultados pedidos son, respectivamente, una estimación a partir de datos y la creación de texto."
+      },
+      {
+        "text": "Dos usos de IA generativa, porque en ambos se obtiene una salida nueva.",
+        "rationale": "La naturaleza de la salida cambia. Una tarea pronostica demanda y la otra redacta contenido."
+      },
+      {
+        "text": "IA predictiva para estimar la saturación e IA generativa para redactar borradores.",
+        "rationale": "La predicción estima resultados futuros a partir de datos. La generación crea contenido a partir de instrucciones."
+      },
+      {
+        "text": "Dos usos de IA predictiva, porque los ejemplos previos influyen en las dos herramientas.",
+        "rationale": "Usar ejemplos previos no convierte la elaboración de texto en una tarea de pronóstico."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Análisis predictivo",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/networking/what-is-predictive-analytics.html"
+      },
+      {
+        "label": "Cisco · Inteligencia artificial generativa",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/artificial-intelligence/what-is-generative-ai-genai.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-08",
+    "set": 2,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Una herramienta de IA propone solucionar un error con una opción de configuración. No localizas esa opción en la versión instalada y la herramienta no cita una fuente comprobable. ¿Qué procede?",
+    "options": [
+      {
+        "text": "Aplicar un ajuste de nombre parecido en el equipo afectado.",
+        "rationale": "Un nombre parecido no confirma que la opción tenga el efecto descrito."
+      },
+      {
+        "text": "Pedir a la misma IA que repita la respuesta y aplicarla si coincide.",
+        "rationale": "La repetición de una respuesta automatizada no aporta verificación independiente."
+      },
+      {
+        "text": "Publicar primero el procedimiento en la base interna para que otros lo prueben.",
+        "rationale": "Así se difundiría como procedimiento una instrucción aún no comprobada."
+      },
+      {
+        "text": "Contrastar la indicación con la documentación de la versión y comprobarla en un entorno autorizado antes de usarla.",
+        "rationale": "La documentación y una prueba controlada permiten confirmar la existencia y el efecto del ajuste."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Política de IA para proveedores",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/Supplier-AI-Policy.pdf"
+      },
+      {
+        "label": "Cisco · Recursos de asistencia técnica",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-09",
+    "set": 3,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "En una asistencia remota de Webex, una configuración requiere privilegios administrativos y el técnico está conectado con un perfil estándar. ¿Qué paso respeta la separación de permisos?",
+    "options": [
+      {
+        "text": "Considerar que conceder el control remoto ya entrega permisos de administrador.",
+        "rationale": "El permiso de manejar teclado y ratón es independiente de los permisos del sistema."
+      },
+      {
+        "text": "Abrir otra sesión con la misma cuenta estándar para sumar privilegios.",
+        "rationale": "Abrir más sesiones no cambia los permisos asignados a la cuenta."
+      },
+      {
+        "text": "Solicitar por el chat la contraseña de un administrador para escribirla en remoto.",
+        "rationale": "Compartir la contraseña por chat expone una credencial y evita el procedimiento de elevación autorizado."
+      },
+      {
+        "text": "Pedir al equipo con permisos que aplique el cambio a través del proceso corporativo de elevación.",
+        "rationale": "La autorización para una sesión remota no concede permiso para modificar ajustes protegidos."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Compartir, solicitar y terminar el control del escritorio",
+        "url": "https://help.webex.com/en-us/article/ndtm2gp"
+      },
+      {
+        "label": "Cisco Meraki · Permisos limitados para asistencia en equipos gestionados",
+        "url": "https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Operate_and_Maintain/How-Tos/Limited_Access_Roles"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-10",
+    "set": 3,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "La usuaria se unió a la sesión de Webex mediante el navegador. Se necesita conceder control sobre el escritorio de esa usuaria y el artículo de la función en uso exige la aplicación de escritorio en ambos extremos. ¿Qué debe hacer el técnico?",
+    "options": [
+      {
+        "text": "Confirmar que ambas partes usan la aplicación de escritorio aprobada y volver a solicitar el control dentro de la sesión compartida.",
+        "rationale": "La herramienta tiene ese requisito y la usuaria sigue decidiendo si concede el control."
+      },
+      {
+        "text": "Aumentar el ancho de banda disponible con la misma sesión en el navegador.",
+        "rationale": "Un enlace más rápido no cambia los requisitos del cliente para esta función."
+      },
+      {
+        "text": "Cambiar solo a la aplicación de escritorio en el equipo del técnico.",
+        "rationale": "El artículo exige que también la use la persona que comparte su escritorio."
+      },
+      {
+        "text": "Usar un servicio personal de acceso remoto sin revisar la autorización.",
+        "rationale": "El permiso se concedió para la herramienta aprobada y no se extiende a otro servicio."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Compartir, solicitar y terminar el control del escritorio",
+        "url": "https://help.webex.com/en-us/article/ndtm2gp"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-11",
+    "set": 3,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Un foro recomienda un paso para la versión 3 de un producto. El equipo usa la versión 5 y el manual oficial explica que el ajuste se sustituyó en la versión 4. ¿Qué hace soporte con esa información?",
+    "options": [
+      {
+        "text": "Usar el método del foro porque el hilo tiene muchas respuestas.",
+        "rationale": "Un hilo muy comentado puede explicar el caso antiguo. Su popularidad no prueba que ese procedimiento siga vigente."
+      },
+      {
+        "text": "Investigar con el manual de la versión 5 y tratar el hilo antiguo como contexto.",
+        "rationale": "La documentación de la versión instalada describe el ajuste que existe en el equipo actual."
+      },
+      {
+        "text": "Probar primero el ajuste de la versión 3 porque menciona el mismo producto.",
+        "rationale": "El nombre del producto no garantiza que un procedimiento antiguo sea aplicable."
+      },
+      {
+        "text": "Elegir la explicación que aparezca primero en el buscador.",
+        "rationale": "La posición en los resultados no comprueba el rango de versiones."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Uso de Bug Search Tool por producto y versión",
+        "url": "https://www.cisco.com/c/en/us/support/web/tools/bst/bsthelp/index.html"
+      },
+      {
+        "label": "Cisco · Recursos de asistencia técnica",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-12",
+    "set": 3,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "El fabricante solicita registros de diagnóstico para un caso abierto. Los registros incluyen datos personales que no son necesarios para investigar. ¿Qué dos pasos corresponden antes de la entrega? Elige dos.",
+    "options": [
+      {
+        "text": "Subir todo a un sitio público y enviar la dirección al fabricante.",
+        "rationale": "El enlace público amplía indebidamente el acceso al archivo."
+      },
+      {
+        "text": "Revisar el archivo y retirar los datos personales que sean ajenos al diagnóstico.",
+        "rationale": "La revisión conserva la evidencia necesaria y limita la divulgación de datos."
+      },
+      {
+        "text": "Adjuntar el archivo revisado al expediente mediante el canal seguro aprobado.",
+        "rationale": "El vínculo con el caso y el canal controlado limitan quién puede acceder al archivo."
+      },
+      {
+        "text": "Pegar el archivo íntegro en un foro para que otros lo revisen primero.",
+        "rationale": "El foro añade destinatarios que no necesitan ver esos registros."
+      }
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Carga segura de archivos de asistencia",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/tac-customer-file-uploads.html"
+      },
+      {
+        "label": "Cisco · Archivo de diagnóstico y anonimización de datos",
+        "url": "https://www.cisco.com/c/en/us/support/docs/security/secure-access/226028-cisco-endpoint-diagnostics-tool-cedt.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-13",
+    "set": 4,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "Durante el control remoto autorizado en Webex, los caracteres que escribe el técnico salen cambiados. Ambos escriben correctamente en local y los equipos usan distribuciones de teclado distintas. ¿Qué comprobación corresponde?",
+    "options": [
+      {
+        "text": "Cambiar el idioma de la interfaz de la aplicación afectada.",
+        "rationale": "El idioma de los menús no determina cómo se interpreta cada tecla."
+      },
+      {
+        "text": "Coordinar la misma distribución de teclado en ambos equipos y probar letras y símbolos en un campo sin datos sensibles.",
+        "rationale": "La diferencia de distribuciones puede traducir una tecla de forma distinta al otro lado de la sesión."
+      },
+      {
+        "text": "Aumentar los permisos de la cuenta del técnico.",
+        "rationale": "Los privilegios no alteran el mapeo de caracteres del teclado."
+      },
+      {
+        "text": "Cambiar la resolución de la pantalla que se comparte.",
+        "rationale": "La resolución afecta a la imagen transmitida. El fallo está en la interpretación de las teclas."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Compartir, solicitar y terminar el control del escritorio",
+        "url": "https://help.webex.com/en-us/article/ndtm2gp"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-14",
+    "set": 4,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "Durante una sesión remota, un ajuste de red autorizado puede interrumpir la única conexión del equipo. La usuaria está delante del dispositivo. ¿Qué dos preparativos reducen el riesgo de dejar el equipo sin atención? Elige dos.",
+    "options": [
+      {
+        "text": "Confirmar un canal de contacto independiente, como una llamada desde otro dispositivo.",
+        "rationale": "La comunicación puede mantenerse si la conexión del equipo intervenido se corta."
+      },
+      {
+        "text": "Abrir una segunda sesión remota que use esa misma conexión como respaldo.",
+        "rationale": "Si cae el enlace común, las dos sesiones pueden perderse."
+      },
+      {
+        "text": "Anotar el ajuste anterior y acordar cómo revertirlo localmente si se pierde la sesión.",
+        "rationale": "Así la usuaria puede recuperar la configuración conocida aunque se interrumpa el control."
+      },
+      {
+        "text": "Guardar la contraseña de la usuaria en el chat para el siguiente acceso.",
+        "rationale": "Registrar esa credencial no recupera la red y expone datos de autenticación."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Diagnóstico de una sesión remota que pierde conectividad",
+        "url": "https://www.cisco.com/c/en/us/support/docs/security/secure-access/221733-troubleshoot-secure-access-error-the-vp.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-15",
+    "set": 4,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Un artículo interno indica un paso que sigue funcionando para la versión 2. La versión 3, que ya usan varios clientes, precisa una secuencia diferente y comprobada. ¿Cómo mantiene el artículo su utilidad para ambos grupos?",
+    "options": [
+      {
+        "text": "Reemplazar los pasos anteriores y conservar el mismo alcance sin indicar ninguna versión.",
+        "rationale": "Las instalaciones de la versión 2 perderían una instrucción que aún es válida."
+      },
+      {
+        "text": "Mezclar ambas secuencias en un solo listado para que cada técnico deduzca qué pasos ejecutar.",
+        "rationale": "Sin la condición de versión, se pueden combinar pasos incompatibles."
+      },
+      {
+        "text": "Distinguir por versión los procedimientos vigentes y sus respectivas verificaciones.",
+        "rationale": "Especificar el alcance permite aplicar la secuencia correcta en cada instalación."
+      },
+      {
+        "text": "Vincular al ticket más reciente y suprimir el procedimiento del artículo.",
+        "rationale": "Un ticket atiende un caso concreto y no ofrece por sí solo instrucciones reutilizables para ambas versiones."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Guía de operaciones de soporte y bases de conocimiento",
+        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=138"
+      },
+      {
+        "label": "Cisco · Uso de Bug Search Tool por producto y versión",
+        "url": "https://www.cisco.com/c/en/us/support/web/tools/bst/bsthelp/index.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-16",
+    "set": 4,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Una aplicación de reuniones conecta, pero una persona sufre audio intermitente. Soporte quiere obtener métricas del servicio y de la conexión del cliente durante el problema con una herramienta aprobada. ¿Qué recurso proporciona esa evidencia?",
+    "options": [
+      {
+        "text": "El catálogo de instaladores.",
+        "rationale": "El catálogo sirve para elegir una versión y no mide la calidad de una llamada."
+      },
+      {
+        "text": "El historial de notificaciones del sistema.",
+        "rationale": "Las notificaciones pueden marcar eventos, pero no dan las métricas de conexión de la aplicación."
+      },
+      {
+        "text": "Un hilo del foro sobre auriculares que reproduce un síntoma similar.",
+        "rationale": "El hilo aporta hipótesis, no mediciones del cliente afectado."
+      },
+      {
+        "text": "El comprobador de estado y diagnóstico de conexión integrado en la aplicación.",
+        "rationale": "La herramienta recoge indicadores de conexión y calidad necesarios para investigar el problema observado."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Comprobación de servicios y conectividad",
+        "url": "https://help.webex.com/article/n2g8glg"
+      },
+      {
+        "label": "Cisco · Catálogo de herramientas de asistencia",
+        "url": "https://www.cisco.com/c/en/us/support/web/tools-catalog.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-17",
+    "set": 5,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "El procedimiento corporativo permite abrir una sesión gráfica de Windows en una estación de pruebas reservada, con una cuenta autorizada y por el canal interno. ¿Qué herramienta corresponde si el procedimiento indica el protocolo RDP?",
+    "options": [
+      {
+        "text": "Un cliente para transferir archivos por SFTP.",
+        "rationale": "La transferencia de archivos no presenta el escritorio de la máquina."
+      },
+      {
+        "text": "El cliente de Escritorio remoto de Windows.",
+        "rationale": "El cliente utiliza RDP para enviar la interacción y mostrar la sesión gráfica remota."
+      },
+      {
+        "text": "Un cliente SSH de terminal.",
+        "rationale": "SSH ofrece una sesión de terminal en este contexto y no establece la sesión RDP solicitada."
+      },
+      {
+        "text": "Un cliente VNC.",
+        "rationale": "VNC también permite asistencia gráfica, pero requiere su propio protocolo y servidor en el equipo."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Diferencias entre protocolos de acceso remoto",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/cyber_vision/Release-5-6-x/Admin-Guide/new-ui/cisco-cyber-vision-new-ui-administration-guide-release-5-6-x/wrapper-sra/access-methods.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-18",
+    "set": 5,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "El equipo organiza una reunión abierta de demostración. La anfitriona quiere compartir una aplicación y evitar que el público pueda pedir control remoto. ¿Qué ajuste de la reunión actúa sobre ese riesgo concreto?",
+    "options": [
+      {
+        "text": "Deshabilitar las cámaras de los asistentes.",
+        "rationale": "La cámara afecta a los canales de vídeo y no a las solicitudes de control."
+      },
+      {
+        "text": "Desactivar el chat de la reunión y mantener sus permisos de control.",
+        "rationale": "El chat es independiente de las solicitudes para manejar contenido compartido."
+      },
+      {
+        "text": "Desactivar el control remoto para los asistentes en las opciones de la reunión.",
+        "rationale": "La restricción conserva la presentación y bloquea esa facultad para el público asistente."
+      },
+      {
+        "text": "Dejar de compartir cualquier contenido mientras dure la reunión.",
+        "rationale": "Eso elimina la demostración junto con el acceso a la aplicación. La anfitriona quiere mantenerla visible."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Cómo desactivar solicitudes de control remoto de asistentes",
+        "url": "https://help.webex.com/article/nz69zre"
+      },
+      {
+        "label": "Cisco Webex · Restricciones de colaboración y control remoto",
+        "url": "https://help.webex.com/en-us/article/nlapmibb"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-19",
+    "set": 5,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "La empresa permite consultar un asistente de IA aprobado solo con ejemplos que no contengan datos de clientes. El error real aparece junto a un identificador de cliente y un token. ¿Qué entrada cumple la condición y conserva valor técnico?",
+    "options": [
+      {
+        "text": "El registro original, con una instrucción para que el asistente no lo almacene.",
+        "rationale": "Los datos sensibles ya se habrían enviado al servicio y una instrucción no sustituye esa regla."
+      },
+      {
+        "text": "El texto completo pegado en una captura de pantalla.",
+        "rationale": "Una captura sigue exponiendo el identificador y el token."
+      },
+      {
+        "text": "El registro sin el identificador del cliente pero con el token real.",
+        "rationale": "El token continúa siendo un dato sensible sin utilidad en la consulta."
+      },
+      {
+        "text": "Una descripción breve y desidentificada que conserve el código genérico y la versión, sin el identificador ni el token.",
+        "rationale": "La descripción conserva el contexto técnico y respeta la condición sobre los datos que entran al asistente."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Política de IA para proveedores",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/Supplier-AI-Policy.pdf"
+      },
+      {
+        "label": "Cisco · Privacidad en el uso responsable de IA",
+        "url": "https://blogs.cisco.com/news/responsible-ai-is-built-on-a-foundation-of-privacy"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-20",
+    "set": 5,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Una herramienta interna muestra «Perfil pendiente de validación». El mismo texto aparece en foros sobre productos sin relación y la herramienta usa términos propios de la empresa. ¿Dónde buscaría primero soporte para interpretar ese estado?",
+    "options": [
+      {
+        "text": "En el manual interno vigente de esa herramienta o en su base de conocimiento autorizada.",
+        "rationale": "El estado pertenece al flujo de trabajo de la empresa y su definición puede depender de sus reglas internas."
+      },
+      {
+        "text": "En el primer resultado público con la misma frase exacta.",
+        "rationale": "Coincidir en el texto no implica que el otro producto use el mismo estado o flujo."
+      },
+      {
+        "text": "En la documentación de un producto público cuyo nombre se parece.",
+        "rationale": "Un nombre parecido no da acceso a los significados ni a los procedimientos internos."
+      },
+      {
+        "text": "En el catálogo genérico de aplicaciones de escritorio.",
+        "rationale": "El catálogo indica programas disponibles, pero no describe el estado de ese flujo."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Guía de operaciones de soporte y bases de conocimiento",
+        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=138"
+      },
+      {
+        "label": "Cisco · Recursos de asistencia técnica",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-21",
+    "set": null,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "En una sesión de formación autorizada, la usuaria controla su aplicación. Pide al técnico que señale visualmente un botón, pero que no interactúe con el programa. La plataforma admite anotaciones y ningún participante controla en remoto. ¿Qué función corresponde?",
+    "options": [
+      {
+        "text": "Solicitar acceso al ratón y mover el puntero desde el otro equipo.",
+        "rationale": "El control remoto concede interacción con el programa y excede lo que pidió la usuaria."
+      },
+      {
+        "text": "Utilizar la anotación sobre el contenido compartido con permiso de la usuaria.",
+        "rationale": "La anotación permite señalar el botón en la imagen sin accionar su interfaz."
+      },
+      {
+        "text": "Solicitar permiso para transferir un archivo con la posición del botón.",
+        "rationale": "Transferir un archivo añade un intercambio innecesario y no indica el control sobre la imagen."
+      },
+      {
+        "text": "Finalizar la compartición y abrir una sesión remota nueva.",
+        "rationale": "La vista que necesitan ya existe y una sesión nueva no aporta la función de señalar."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Visualización, anotación y control de software compartido",
+        "url": "https://help.webex.com/article/nkk7hvv"
+      },
+      {
+        "label": "Cisco Webex · Compartir, solicitar y terminar el control del escritorio",
+        "url": "https://help.webex.com/en-us/article/ndtm2gp"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-22",
+    "set": null,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "El procedimiento interno permite observar por pantalla un fallo, pero exige autorización adicional para guardar una grabación. La usuaria ha aceptado compartir su ventana y no se ha concedido esa autorización. ¿Qué puede hacer soporte?",
+    "options": [
+      {
+        "text": "Grabar la sesión y publicar el vídeo solo en el espacio de soporte.",
+        "rationale": "La ubicación del vídeo no concede el permiso de grabación que pide el procedimiento."
+      },
+      {
+        "text": "Guardar una grabación local con la intención de borrarla al cerrar el ticket.",
+        "rationale": "La grabación ya sería una copia persistente y requiere la autorización adicional."
+      },
+      {
+        "text": "Observar en directo y consignar por escrito los resultados técnicos autorizados.",
+        "rationale": "La observación se mantiene dentro del permiso concedido y el ticket puede recoger las conclusiones necesarias."
+      },
+      {
+        "text": "Grabar únicamente tras terminar la reunión mediante una herramienta externa.",
+        "rationale": "Usar otra herramienta no cambia las condiciones de autorización para conservar una copia."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Compartir, solicitar y terminar el control del escritorio",
+        "url": "https://help.webex.com/en-us/article/ndtm2gp"
+      },
+      {
+        "label": "Cisco Webex · Seguridad de reuniones y control del contenido",
+        "url": "https://help.webex.com/en-us/article/nhxkyce"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-23",
+    "set": null,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Soporte mantiene tres productos y necesita enterarse cuando un proveedor publica avisos y defectos conocidos que afectan a sus respectivas familias. ¿Qué recurso evita depender de búsquedas manuales tras cada fallo?",
+    "options": [
+      {
+        "text": "El historial del navegador del técnico.",
+        "rationale": "El historial conserva visitas pasadas y no recibe cambios del proveedor."
+      },
+      {
+        "text": "Una captura del catálogo de versiones de hoy.",
+        "rationale": "Una captura es una referencia estática que no avisa de publicaciones posteriores."
+      },
+      {
+        "text": "La exportación semanal de los tickets internos.",
+        "rationale": "La exportación refleja incidencias registradas internamente, sin avisar por sí misma de boletines del proveedor."
+      },
+      {
+        "text": "Suscribirse a las alertas oficiales por producto y tipo de publicación.",
+        "rationale": "Las notificaciones del proveedor permiten recibir novedades sobre los productos pertinentes."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Catálogo de herramientas de asistencia",
+        "url": "https://www.cisco.com/c/en/us/support/web/tools-catalog.html"
+      },
+      {
+        "label": "Cisco · Recursos de asistencia técnica",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-tools-24",
+    "set": null,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Una recomendación interna se dejó de aplicar porque el fabricante retiró la solución temporal tras corregir el problema. Varios tickets cerrados siguen apuntando al artículo como registro histórico. ¿Qué cambios conservan el uso histórico y guían a quien consulte hoy? Elige dos.",
+    "options": [
+      {
+        "text": "Marcar la solución temporal como obsoleta e indicar a qué versiones se aplicaba.",
+        "rationale": "El lector puede interpretar el procedimiento usado antes sin aplicarlo al caso actual."
+      },
+      {
+        "text": "Eliminar el artículo y dejar rotas las referencias de los tickets anteriores.",
+        "rationale": "Se perdería la explicación de los pasos que se realizaron en esos casos."
+      },
+      {
+        "text": "Mantener destacada la solución temporal como recomendación principal.",
+        "rationale": "Presentar una instrucción retirada como vigente aumenta el riesgo de aplicarla a instalaciones actuales."
+      },
+      {
+        "text": "Añadir un enlace a la solución vigente o a la nota oficial que documenta la corrección.",
+        "rationale": "La referencia indica el procedimiento actual y permite verificar por qué cambió."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Guía de operaciones de soporte y bases de conocimiento",
+        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=138"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  }
+]

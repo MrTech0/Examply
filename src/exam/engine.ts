@@ -40,7 +40,11 @@ export function createAttempt(
       ? shuffle(
           exam.domains.flatMap(({ id: domain, quota }) =>
             shuffle(
-              bank.filter((question) => question.domain === domain),
+              bank.filter(
+                (question) =>
+                  question.domain === domain &&
+                  (exam.separatePractice ? question.set === null : question.set !== null),
+              ),
               random,
             ).slice(0, quota),
           ),

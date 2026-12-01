@@ -42,7 +42,10 @@ export function AnswerExplanation({ question, answer }: { question: Question; an
               rel="noreferrer"
             >
               <span>
-                {source.label} <span className="font-normal">· Microsoft Learn</span>
+                {source.label}
+                {source.url.startsWith('https://learn.microsoft.com/') && (
+                  <span className="font-normal"> · Microsoft Learn</span>
+                )}
               </span>
               <ExternalLink className="relative top-0.5 size-3.5 shrink-0" aria-hidden="true" />
               <span className="sr-only"> (abre una pestaña nueva)</span>

@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "ccst-prevention-01",
+    "set": 1,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "En un equipo aparecen de repente archivos ilegibles y una nota que exige dinero para recuperar el acceso. El protocolo de la empresa autoriza a soporte a aislar un equipo sospechoso de la red. ¿Qué debe hacer primero?",
+    "options": [
+      {
+        "text": "Aislar el equipo de la red y activar el canal de respuesta a incidentes",
+        "rationale": "El aislamiento ayuda a contener la propagación y el equipo de respuesta evalúa el alcance y conserva evidencias."
+      },
+      {
+        "text": "Enviar una consulta al contacto indicado en la nota para confirmar el incidente",
+        "rationale": "La comunicación con quien exige el pago no sustituye la contención ni el aviso interno."
+      },
+      {
+        "text": "Abrir más archivos compartidos desde el equipo afectado para comprobar cuántos fallan",
+        "rationale": "La actividad adicional prolonga la conexión y aumenta la exposición de otros recursos."
+      },
+      {
+        "text": "Iniciar una restauración completa antes de avisar",
+        "rationale": "Restaurar sobre el sistema en ese momento puede destruir evidencias y no contiene la comunicación del equipo."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Ransomware",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-ransomware.html"
+      },
+      {
+        "label": "Cisco · Guía de protección frente a brechas",
+        "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-security/breach-protection-suite-dg.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-02",
+    "set": 1,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Se recibe un mensaje inesperado con enlace a una supuesta advertencia de nómina. La persona aún no ha pulsado el enlace. El procedimiento pide usar el botón corporativo de reporte, que conserva el mensaje original. ¿Qué hace la persona?",
+    "options": [
+      {
+        "text": "Abrir el enlace para adjuntar una captura de lo que encuentre",
+        "rationale": "Para reportar el mensaje no hace falta visitar la página sospechosa."
+      },
+      {
+        "text": "Copiar el enlace en un mensaje al chat de la oficina para preguntar si alguien lo conoce",
+        "rationale": "Difundir el enlace aumenta el número de personas que podrían abrirlo y no conserva todo el original."
+      },
+      {
+        "text": "Borrar el mensaje de inmediato sin reportarlo",
+        "rationale": "Con ello el equipo de seguridad puede perder una muestra útil para detectar la campaña."
+      },
+      {
+        "text": "Usar el botón de reporte sin seguir el enlace y dejar el análisis a seguridad",
+        "rationale": "El canal autorizado conserva la evidencia necesaria para evaluar el mensaje sin visitar el destino."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Identificación de phishing",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-phishing.html"
+      },
+      {
+        "label": "Cisco Trust Center · Reconocer y reportar ingeniería social",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/phishing-program-infographic.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-03",
+    "set": 1,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "El panel de protección avisa «Archivo malicioso puesto en cuarentena» al descargar un documento. La persona pide recuperarlo porque lo esperaba de un cliente. ¿Qué respuesta corresponde?",
+    "options": [
+      {
+        "text": "Restaurar el archivo y abrirlo en el ordenador del usuario para comprobar si funciona",
+        "rationale": "Restaurar revierte la contención antes de que se valide el archivo."
+      },
+      {
+        "text": "Mantenerlo en cuarentena y solicitar revisión a seguridad por el canal autorizado",
+        "rationale": "La cuarentena contiene el objeto mientras se verifica la detección y su procedencia."
+      },
+      {
+        "text": "Incluir la carpeta de descargas en las exclusiones permanentes del antivirus",
+        "rationale": "La exclusión reduciría la protección de futuras descargas y no valida esta detección."
+      },
+      {
+        "text": "Dar el caso por resuelto porque el nombre coincide con un documento esperado",
+        "rationale": "El nombre por sí solo no demuestra que su contenido sea legítimo."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad de equipos de usuario",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-endpoint-security.html"
+      },
+      {
+        "label": "Cisco · Guía de protección frente a brechas",
+        "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-security/breach-protection-suite-dg.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-04",
+    "set": 1,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Una persona que llama a soporte dice ser la directora de la sede y solicita un restablecimiento inmediato. El número entrante coincide con el de la oficina, pero no se ha completado la identificación exigida. ¿Cómo procede el técnico?",
+    "options": [
+      {
+        "text": "Validar la urgencia por el calendario y omitir la comprobación de identidad",
+        "rationale": "La urgencia puede ser real y sigue sin acreditar quién llama."
+      },
+      {
+        "text": "Restablecer la credencial y completar la verificación en el siguiente contacto",
+        "rationale": "El reset ya habría ocurrido antes de comprobar que se trata de la titular."
+      },
+      {
+        "text": "Mantener el proceso de verificación de identidad antes de autorizar el restablecimiento",
+        "rationale": "El cargo declarado y el número que muestra la llamada no sustituyen los pasos de verificación del titular."
+      },
+      {
+        "text": "Pedir a la persona que indique el nombre de su departamento y aceptar esa sola prueba",
+        "rationale": "El nombre de un departamento es información que también puede conocer otra persona."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Ingeniería social",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+      },
+      {
+        "label": "Cisco · Seguridad de usuarios y equipos",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-user-security.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-05",
+    "set": 1,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Contabilidad recibe un correo que comunica un cambio de cuenta bancaria de un proveedor antes de un pago. Procede de la dirección habitual y el tono es normal. ¿Qué comprobación reduce el riesgo antes de cambiar los datos?",
+    "options": [
+      {
+        "text": "Aceptar el cambio si el nombre del archivo coincide con el de la factura anterior",
+        "rationale": "El nombre de archivo no verifica el titular de la nueva cuenta."
+      },
+      {
+        "text": "Autorizar primero un pago menor para probar que la transferencia llega a algún banco",
+        "rationale": "La ejecución de un pago no confirma que la cuenta pertenezca al proveedor."
+      },
+      {
+        "text": "Responder al mismo correo para solicitar que repita el número de cuenta",
+        "rationale": "La respuesta sigue dependiendo del mismo buzón o conversación."
+      },
+      {
+        "text": "Confirmar el cambio llamando al contacto de confianza registrado por una vía independiente",
+        "rationale": "La confirmación externa al mensaje ayuda a detectar instrucciones fraudulentas incluso si el correo habitual fue comprometido."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Fraude por correo empresarial",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-business-email-compromise-bec.html"
+      },
+      {
+        "label": "Cisco Trust Center · Reconocer y reportar ingeniería social",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/phishing-program-infographic.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-06",
+    "set": 1,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Un caso de soporte de interfaz necesita una captura que muestre el texto del error. La captura original también contiene nombres y teléfonos de clientes que son ajenos al fallo. ¿Qué versión adjuntas al ticket interno?",
+    "options": [
+      {
+        "text": "Una captura recortada o enmascarada que conserve el error y oculte esos datos",
+        "rationale": "La evidencia conserva lo que necesita el diagnóstico y reduce exposición de datos personales."
+      },
+      {
+        "text": "La imagen completa, porque un sistema interno puede contener cualquier detalle visible",
+        "rationale": "El carácter interno no convierte en necesarios los datos que no intervienen en el caso."
+      },
+      {
+        "text": "Una copia de toda la pantalla guardada en almacenamiento personal",
+        "rationale": "Esa copia aumenta innecesariamente la difusión y usa un medio fuera del procedimiento."
+      },
+      {
+        "text": "La imagen completa en un archivo con otro nombre",
+        "rationale": "Renombrar el archivo no elimina los datos que contiene."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Información de identificación personal",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/cisco-personal-identifiable-information.pdf"
+      },
+      {
+        "label": "Cisco Trust Center · Política global de privacidad",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/global-privacy-policy.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-07",
+    "set": 1,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "La política marca un informe de nóminas como «Restringido» y permite compartirlo solo con el equipo de nóminas por el repositorio corporativo. Ese equipo necesita revisarlo. ¿Qué método cumple la política?",
+    "options": [
+      {
+        "text": "Crear un enlace accesible para cualquiera que lo reciba y enviarlo al equipo",
+        "rationale": "El destinatario podría reenviarlo y el control no se limita al equipo autorizado."
+      },
+      {
+        "text": "Enviar el informe a una lista general con «Restringido» en el asunto",
+        "rationale": "La etiqueta identifica la sensibilidad y no limita los destinatarios."
+      },
+      {
+        "text": "Compartir el informe en el repositorio con acceso limitado al equipo autorizado",
+        "rationale": "El repositorio aprobado y los permisos limitados aplican la clasificación a este intercambio."
+      },
+      {
+        "text": "Usar una cuenta de archivos personal para evitar añadir permisos en el repositorio",
+        "rationale": "El medio alternativo elude el repositorio exigido por la política."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Clasificación de datos en Secure Access",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-classifications-intro/manage-data-classifications.html"
+      },
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-08",
+    "set": 2,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Una persona informa que introdujo su contraseña corporativa en una página engañosa. El equipo de respuesta tiene un procedimiento para credenciales expuestas. ¿Qué dos acciones encajan en el inicio del procedimiento? Elige dos respuestas.",
+    "options": [
+      {
+        "text": "Solicitar otro código de acceso desde la página sospechosa antes de desconectarse",
+        "rationale": "Volver a interactuar con la página incrementa la exposición sin ayudar a recuperar la credencial."
+      },
+      {
+        "text": "Reportar de inmediato el hecho, la hora y la cuenta afectada por el canal acordado",
+        "rationale": "La notificación temprana permite al equipo de respuesta investigar y coordinar la contención."
+      },
+      {
+        "text": "Iniciar el restablecimiento de esa credencial mediante el portal oficial según el procedimiento",
+        "rationale": "El restablecimiento oficial reduce el periodo en que la credencial expuesta puede seguir utilizándose."
+      },
+      {
+        "text": "Pedir a la persona que escriba la contraseña en el ticket para confirmar qué entregó",
+        "rationale": "Registrar la contraseña ampliaría su exposición y el equipo no la necesita para iniciar la respuesta."
+      }
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Identificación de phishing",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-phishing.html"
+      },
+      {
+        "label": "Cisco · Seguridad de usuarios y equipos",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-user-security.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-09",
+    "set": 2,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Un aviso dentro de una página pública aparece con el mensaje «Se han encontrado infecciones» y exige llamar a un teléfono indicado allí. La consola corporativa no muestra la alerta. ¿Qué debe hacer la persona con el aviso?",
+    "options": [
+      {
+        "text": "Seguir las instrucciones de la página si la ventana tiene el logotipo del sistema operativo",
+        "rationale": "Un gráfico puede imitarse y no acredita que el aviso provenga del sistema."
+      },
+      {
+        "text": "Evitar la llamada y usar el canal de soporte conocido para que se verifique el aviso",
+        "rationale": "Una alerta de una página puede ser engañosa y el canal oficial permite comprobar el estado del equipo."
+      },
+      {
+        "text": "Instalar la utilidad que ofrece la página para ver si el aviso desaparece",
+        "rationale": "El software propuesto no está autorizado ni verificado."
+      },
+      {
+        "text": "Llamar al número de la página y solicitar que confirme el nombre del fabricante",
+        "rationale": "La persona que atienda ese número controla la respuesta y no es una verificación independiente."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Ingeniería social",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+      },
+      {
+        "label": "Cisco Trust Center · Reconocer y reportar ingeniería social",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/phishing-program-infographic.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-10",
+    "set": 2,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Tras abrir un archivo, la herramienta de seguridad detecta ejecución sospechosa en el equipo. El procedimiento indica preservar la información para investigación y escalar. ¿Qué contenido resulta más útil en la primera notificación?",
+    "options": [
+      {
+        "text": "Solo la marca de los monitores y la lista de impresoras del usuario",
+        "rationale": "Esos datos no ubican la detección ni aclaran qué ocurrió antes."
+      },
+      {
+        "text": "Una estimación del coste del equipo sin mencionar el aviso",
+        "rationale": "El coste no permite correlacionar el evento técnico ni priorizar según la detección."
+      },
+      {
+        "text": "El archivo ejecutado enviado a todos los integrantes del departamento",
+        "rationale": "Difundir el archivo puede ampliar la exposición y no preserva la alerta ni la cronología."
+      },
+      {
+        "text": "Identificador del equipo, hora, acción previa y texto o identificador de la alerta",
+        "rationale": "Los datos permiten correlacionar el aviso con los registros y con la secuencia observada."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Guía de protección frente a brechas",
+        "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-security/breach-protection-suite-dg.html"
+      },
+      {
+        "label": "Cisco · Seguridad de equipos de usuario",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-endpoint-security.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-11",
+    "set": 2,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Llega una notificación inesperada de un repositorio que afirma que hay documentos de una reunión disponibles. Hay una reunión real y la persona conoce la dirección oficial del repositorio. ¿Qué dos acciones permiten buscar los documentos sin confiar en el mensaje? Elige dos respuestas.",
+    "options": [
+      {
+        "text": "Abrir el repositorio mediante la dirección oficial conocida y buscar el documento allí",
+        "rationale": "El acceso parte del sitio ya identificado y evita depender del destino que incluye la notificación."
+      },
+      {
+        "text": "Abrir el botón del mensaje porque incluye el nombre correcto de la reunión",
+        "rationale": "El nombre de una reunión no acredita el origen del botón."
+      },
+      {
+        "text": "Usar la dirección de contacto que figura solo en la propia notificación",
+        "rationale": "Ese contacto depende de la misma comunicación cuya legitimidad se está comprobando."
+      },
+      {
+        "text": "Preguntar a la persona organizadora por el canal habitual si compartió el documento",
+        "rationale": "Una comprobación por un canal conocido aclara si la invitación era esperada."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Identificación de phishing",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-phishing.html"
+      },
+      {
+        "label": "Cisco Trust Center · Reconocer y reportar ingeniería social",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/phishing-program-infographic.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-12",
+    "set": 2,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Un desconocido con cajas pide entrar detrás de un empleado por una puerta con lector de credenciales. Indica que necesita entregar el material y no muestra acreditación. ¿Qué respuesta sigue el control de acceso físico?",
+    "options": [
+      {
+        "text": "Dejarlo entrar si promete que solo estará un minuto",
+        "rationale": "La duración de la visita no establece la autorización de entrada."
+      },
+      {
+        "text": "Sostener la puerta porque lleva las manos ocupadas",
+        "rationale": "La ayuda permitiría entrar a una persona que no se ha verificado."
+      },
+      {
+        "text": "Dirigirlo a recepción para verificarlo por el proceso de visitas",
+        "rationale": "El proceso permite una entrega legítima mientras mantiene la comprobación de identidad y autorización."
+      },
+      {
+        "text": "Prestarle la tarjeta y recuperarla al final de la entrega",
+        "rationale": "La tarjeta identifica al titular y el préstamo rompe esa verificación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Ingeniería social",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+      },
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-13",
+    "set": 2,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "En una hoja no aparecen nombres, pero cada fila incluye el identificador de empleado que el directorio interno vincula a una persona. El equipo responsable puede hacer esa vinculación. ¿Cómo clasifica soporte ese identificador al manejar la hoja?",
+    "options": [
+      {
+        "text": "Como dato personal porque permite identificar indirectamente a la persona",
+        "rationale": "La identificación es posible mediante la correspondencia disponible en el directorio."
+      },
+      {
+        "text": "Como dato personal solo si aparece también una contraseña",
+        "rationale": "La identificación indirecta ya es posible aunque no se incluyan credenciales."
+      },
+      {
+        "text": "Como dato técnico público porque contiene números",
+        "rationale": "El tipo de caracteres no determina si se puede vincular el dato a una persona."
+      },
+      {
+        "text": "Como dato anónimo porque la columna «Nombre» fue eliminada",
+        "rationale": "Eliminar los nombres no rompe la vinculación mediante el identificador."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Información de identificación personal",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/cisco-personal-identifiable-information.pdf"
+      },
+      {
+        "label": "Cisco Trust Center · Política global de privacidad",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/global-privacy-policy.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-14",
+    "set": 2,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Una hoja con direcciones de clientes se envió por error fuera del grupo autorizado. El correo ya salió y existe un canal interno específico para incidentes de privacidad. ¿Qué paso corresponde?",
+    "options": [
+      {
+        "text": "Borrar solo el mensaje de «Enviados» y cerrar el incidente",
+        "rationale": "Eliminar la copia local no retira la copia entregada ni informa al equipo responsable."
+      },
+      {
+        "text": "Esperar a que el destinatario conteste antes de informar",
+        "rationale": "La demora retrasa la evaluación de una divulgación ya ocurrida."
+      },
+      {
+        "text": "Mandar otra copia a una lista mayor para identificar a alguien que pueda encargarse",
+        "rationale": "Se ampliaría la exposición y ya existe un canal definido para escalar."
+      },
+      {
+        "text": "Avisar por ese canal e indicar qué datos se enviaron, a quién y cuándo",
+        "rationale": "El equipo responsable necesita esos datos para valorar el alcance y coordinar las medidas."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Protección de datos personales",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/gdpr.html"
+      },
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-15",
+    "set": 3,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "El gestor de contraseñas aprobado avisa de que la misma credencial se reutiliza en dos portales de trabajo. ¿Qué cambio reduce el impacto de que uno de los portales sufra una exposición?",
+    "options": [
+      {
+        "text": "Generar contraseñas distintas con el gestor aprobado para cada portal",
+        "rationale": "Una contraseña expuesta en un servicio deja de servir para iniciar sesión en el otro."
+      },
+      {
+        "text": "Guardar la contraseña común en dos entradas con títulos diferentes",
+        "rationale": "La separación de entradas no cambia el valor que protege ambas cuentas."
+      },
+      {
+        "text": "Añadir únicamente el mismo sufijo fijo a ambas contraseñas",
+        "rationale": "Las dos credenciales seguirían siendo iguales entre sí."
+      },
+      {
+        "text": "Conservar la misma contraseña y cambiar solo la fecha de renovación",
+        "rationale": "La nueva fecha no elimina la reutilización mientras ambas credenciales sigan iguales."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad y protección de contraseñas",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-are-password-security-and-protection.html"
+      },
+      {
+        "label": "Cisco · Seguridad de usuarios y equipos",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-user-security.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-16",
+    "set": 3,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "El sistema envía una alerta fiable de un inicio de sesión desde un equipo no reconocido y la titular confirma que estaba ausente. El procedimiento asigna a respuesta a incidentes la revocación de sesiones. ¿Cuál es la actuación de soporte?",
+    "options": [
+      {
+        "text": "Cambiar el rol de la titular para darle más permisos durante la revisión",
+        "rationale": "Ampliar el acceso no contiene una sesión que podría estar comprometida."
+      },
+      {
+        "text": "Pedir a la titular que pruebe primero si su contraseña todavía funciona",
+        "rationale": "Una contraseña aún válida no descarta que otra persona tenga una sesión abierta."
+      },
+      {
+        "text": "Notificar la posible toma de cuenta al equipo de respuesta e incluir los datos de la alerta",
+        "rationale": "Ese equipo puede investigar el acceso y revocar sesiones conforme a sus permisos."
+      },
+      {
+        "text": "Suponer que corresponde a una renovación habitual y archivar el aviso",
+        "rationale": "La titular niega la actividad y la alerta merece evaluación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad de usuarios y equipos",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-user-security.html"
+      },
+      {
+        "label": "Cisco · Comprobaciones de seguridad de identidad",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/identity/understanding-check-failures/understanding-check-failures.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-17",
+    "set": 3,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Tras abrir una descarga inesperada, el equipo presenta actividad extraña sin señales de un incidente activo que requiera aislamiento inmediato. El procedimiento pide una comprobación inicial con el agente corporativo de seguridad. ¿Qué indicación puede dar soporte?",
+    "options": [
+      {
+        "text": "Realizar la comprobación solo desde otro ordenador que no abrió la descarga",
+        "rationale": "El análisis debe revisar el equipo en el que se observó el comportamiento."
+      },
+      {
+        "text": "Iniciar el análisis autorizado y registrar el momento, resultado e identificador de cualquier detección",
+        "rationale": "La herramienta aprobada comprueba el equipo y sus resultados ayudan a decidir el siguiente paso."
+      },
+      {
+        "text": "Eliminar la descarga y omitir el análisis porque ya no aparece en la carpeta",
+        "rationale": "Quitar el archivo no comprueba si produjo cambios o dejó otros objetos en el equipo."
+      },
+      {
+        "text": "Instalar un segundo escáner sugerido en la página de la descarga",
+        "rationale": "La procedencia de ese programa también es incierta y el equipo ya tiene una herramienta aprobada."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Análisis de malware de Secure Endpoint en Windows",
+        "url": "https://www.cisco.com/c/en/us/support/docs/security/secure-endpoint/220362-review-secure-endpoint-cse-windows-sca.html"
+      },
+      {
+        "label": "Cisco · Seguridad de equipos de usuario",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-endpoint-security.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-18",
+    "set": 3,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Junto a la impresora aparece una memoria USB sin propietario con una etiqueta que dice «Cuadrante de vacaciones». El centro dispone de un procedimiento para soportes desconocidos. ¿Qué actuación reduce el riesgo de caer en ese señuelo?",
+    "options": [
+      {
+        "text": "Conectarla a un puesto sin iniciar sesión y abrir su contenido",
+        "rationale": "El sistema interactúa con el dispositivo al conectarlo aunque el usuario no haya iniciado sesión."
+      },
+      {
+        "text": "Formatearla en el ordenador antes de informar",
+        "rationale": "Formatear exige conectar el soporte y puede alterar la evidencia que el centro necesite gestionar."
+      },
+      {
+        "text": "Probarla en un equipo personal porque está separado del centro",
+        "rationale": "Ese equipo también puede quedar expuesto y sigue sin aplicarse el procedimiento previsto."
+      },
+      {
+        "text": "Dejarla sin conectar y entregarla según el procedimiento del centro",
+        "rationale": "La etiqueta despierta curiosidad y no acredita el origen del dispositivo."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Ingeniería social",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+      },
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-19",
+    "set": 3,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Sobre el cartel habitual de registro de visitantes aparece una pegatina nueva con un código QR que promete un acceso más rápido. Nadie de recepción la reconoce. ¿Qué medida evita usar un código de origen dudoso?",
+    "options": [
+      {
+        "text": "Acudir a recepción para abrir el formulario por el canal confirmado y avisar de la pegatina",
+        "rationale": "El texto del cartel no demuestra que esa etiqueta lleve al destino oficial."
+      },
+      {
+        "text": "Escanear la pegatina y escribir los datos solo si el formulario tiene el logotipo habitual",
+        "rationale": "El logotipo aparece en la página y puede copiarse."
+      },
+      {
+        "text": "Pedir a otro visitante que lo escanee primero y usarlo si termina rápidamente",
+        "rationale": "La rapidez del formulario no verifica que quien recibe los datos esté autorizado."
+      },
+      {
+        "text": "Usar el código si el teléfono indica que la página tiene conexión HTTPS",
+        "rationale": "El cifrado de la conexión puede existir también en sitios ajenos a la organización."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Riesgos de los enlaces en códigos QR",
+        "url": "https://www.cisco.com/c/dam/global/en_sg/assets/pdfs/don-t-get-left-behind-exploring-the-future-of-email-security-in-2024.pdf#page=18"
+      },
+      {
+        "label": "Cisco · Ingeniería social",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-20",
+    "set": 3,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Ha vencido el plazo de conservación de unas exportaciones con datos de clientes y no existe ninguna obligación de retenerlas. La política indica un método corporativo de eliminación. ¿Qué instrucción procede?",
+    "options": [
+      {
+        "text": "Cambiar el nombre de todos los archivos para que no aparezcan en la búsqueda habitual",
+        "rationale": "Los datos siguen presentes y la retención no se resuelve ocultándolos."
+      },
+      {
+        "text": "Eliminar las copias de trabajo mediante el procedimiento de eliminación aprobado",
+        "rationale": "Se respeta tanto la vigencia de los datos como el método definido para su retirada."
+      },
+      {
+        "text": "Mover las copias a otra carpeta por si resulta útil conservarlas",
+        "rationale": "Cambiar de ubicación conserva los datos más allá del plazo permitido."
+      },
+      {
+        "text": "Pedir a una persona que las guarde en una cuenta ajena a la empresa",
+        "rationale": "La copia persistiría fuera de los controles corporativos."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Política global de privacidad",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/global-privacy-policy.html"
+      },
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-21",
+    "set": 3,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Soporte retira un disco de un equipo que trató datos personales y debe entregarlo para retirada. La política exige destrucción o saneamiento certificado con registro de custodia. ¿Qué opción cumple el procedimiento?",
+    "options": [
+      {
+        "text": "Etiquetarlo como «fuera de servicio» y usarlo para transportar archivos",
+        "rationale": "La etiqueta no sanea el contenido que pueda seguir almacenado."
+      },
+      {
+        "text": "Usar el servicio autorizado y registrar el número de serie y la entrega",
+        "rationale": "El procedimiento trata los datos del soporte y deja constancia de quién lo recibió."
+      },
+      {
+        "text": "Entregarlo al primer técnico externo disponible y anotar solo el día",
+        "rationale": "Faltan el método certificado y la trazabilidad del soporte concreto."
+      },
+      {
+        "text": "Eliminar carpetas visibles y depositar el disco en el contenedor general de hardware",
+        "rationale": "El borrado visible no garantiza saneamiento y el contenedor no aporta custodia."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      },
+      {
+        "label": "Cisco Trust Center · Política global de privacidad",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/global-privacy-policy.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-22",
+    "set": 4,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "En un teléfono aparecen varias solicitudes MFA cuando la titular no está iniciando sesión. El mensaje de la aplicación permite rechazar y denunciar la solicitud. ¿Qué debe hacer?",
+    "options": [
+      {
+        "text": "Aprobar la primera solicitud para detener la serie y después contactar con soporte",
+        "rationale": "La primera aprobación ya podría confirmar el inicio de sesión que la titular no inició."
+      },
+      {
+        "text": "Compartir una captura con los compañeros para que alguno apruebe la solicitud",
+        "rationale": "Otra persona no debe autorizar un inicio de sesión de la titular."
+      },
+      {
+        "text": "Cambiar el teléfono a modo silencioso y asumir que el acceso no se completó",
+        "rationale": "Silenciar el aviso no registra el rechazo ni permite investigar el intento."
+      },
+      {
+        "text": "Rechazar las solicitudes, denunciarlas y avisar por el canal corporativo",
+        "rationale": "Una aprobación concedería acceso a un intento ajeno y el aviso permite verificar la cuenta."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Autenticación multifactor",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-multi-factor-authentication-mfa.html"
+      },
+      {
+        "label": "Cisco · Seguridad de usuarios y equipos",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-user-security.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-23",
+    "set": 4,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Tras instalar una extensión ajena al catálogo aprobado, un navegador envía búsquedas a una página distinta. La política ordena preservar evidencias y escalar comportamientos anómalos. ¿Qué dos datos ayudan a evaluar esa extensión concreta? Elige dos respuestas.",
+    "options": [
+      {
+        "text": "Nombre o identificador de la extensión y momento aproximado de instalación",
+        "rationale": "Permiten localizar el componente y relacionar el cambio con la cronología."
+      },
+      {
+        "text": "Contenido de las contraseñas guardadas en el navegador",
+        "rationale": "Los secretos no identifican la extensión y su recogida ampliaría el riesgo."
+      },
+      {
+        "text": "Ejemplos de destinos observados y momento de las redirecciones",
+        "rationale": "Permiten correlacionar el comportamiento con los registros sin abrir nuevas páginas sospechosas."
+      },
+      {
+        "text": "Una URL elegida al azar que nunca apareció en el equipo",
+        "rationale": "Una dirección sin relación con el incidente no ayuda a estudiar el comportamiento observado."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad de equipos de usuario",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-endpoint-security.html"
+      },
+      {
+        "label": "Cisco · Guía de protección frente a brechas",
+        "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-security/breach-protection-suite-dg.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-24",
+    "set": 4,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "En diez minutos llegan siete tickets sobre mensajes con remitentes distintos. Todos llevan a la misma dirección de destino y solicitan la misma acción. ¿Cómo aprovecha soporte ese hallazgo al escalar?",
+    "options": [
+      {
+        "text": "Escalar solo el ticket más reciente sin señalar las coincidencias",
+        "rationale": "Se perdería la evidencia de repetición y el número de usuarios potencialmente afectados."
+      },
+      {
+        "text": "Separar siempre los casos porque cada remitente es distinto",
+        "rationale": "Los remitentes visibles pueden variar y el destino común permite correlacionarlos."
+      },
+      {
+        "text": "Relacionar los tickets como posible campaña y comunicar a seguridad el indicador común y el alcance observado",
+        "rationale": "El destino compartido y el intervalo permiten investigar el patrón sin dar por probada la identidad del atacante."
+      },
+      {
+        "text": "Marcar todos como falsos positivos porque son idénticos en el destino",
+        "rationale": "Una coincidencia puede ser parte de una campaña y no demuestra que los avisos sean benignos."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Identificación de phishing",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-phishing.html"
+      },
+      {
+        "label": "Cisco · Guía de protección frente a brechas",
+        "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-security/breach-protection-suite-dg.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-25",
+    "set": 4,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Alguien que dice ser de soporte llama desde un número desconocido y pide que se le lea un código de un solo uso recibido en el móvil. ¿Qué regla protege mejor frente a esa solicitud?",
+    "options": [
+      {
+        "text": "Colgar sin compartir el código y volver a contactar con soporte desde el directorio oficial",
+        "rationale": "El código verifica la identidad en un inicio de sesión y el contacto independiente comprueba la solicitud."
+      },
+      {
+        "text": "Enviar el código por mensaje para que no se escuche en la oficina",
+        "rationale": "Cambiar de canal sigue entregando el factor a una identidad sin verificar."
+      },
+      {
+        "text": "Solicitar que la persona repita la petición desde el mismo teléfono más tarde",
+        "rationale": "Repetir la llamada no verifica de forma independiente a quien la efectúa."
+      },
+      {
+        "text": "Leer el código solo si la persona conoce el nombre del empleado",
+        "rationale": "El nombre puede conocerse por otras vías y no autoriza a recibir un factor de autenticación."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Ingeniería social",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+      },
+      {
+        "label": "Cisco · Suplantación mediante llamadas de voz",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-vishing.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-26",
+    "set": 4,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "La empresa quiere que el personal practique cómo señalar mensajes sospechosos y que el equipo pueda mejorar el proceso. ¿Qué intervención cumple ambos objetivos?",
+    "options": [
+      {
+        "text": "Enviar un cartel mensual sin explicar cómo reportar un mensaje",
+        "rationale": "La comunicación puede informar, pero omite practicar la acción que se quiere mejorar."
+      },
+      {
+        "text": "Medir solo cuántos mensajes de prueba fueron eliminados",
+        "rationale": "La eliminación no enseña ni mide que se notificó el mensaje por el canal acordado."
+      },
+      {
+        "text": "Pedir a todos que presenten su contraseña para confirmar que reconocieron el ejercicio",
+        "rationale": "La formación no requiere recopilar credenciales y esa petición debilita hábitos seguros."
+      },
+      {
+        "text": "Realizar una simulación autorizada que permita usar el canal real de reporte y dar retroalimentación",
+        "rationale": "La práctica refuerza el comportamiento esperado y muestra cómo funciona el canal con ejemplos controlados."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad de usuarios y equipos",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-user-security.html"
+      },
+      {
+        "label": "Cisco · Ingeniería social",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-27",
+    "set": 4,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Una herramienta personal sincroniza automáticamente todo lo que llega a la carpeta Descargas. La política prohíbe enviar archivos internos de clientes a servicios no aprobados. Es necesario descargar uno para resolver un ticket. ¿Qué preparación respeta la norma?",
+    "options": [
+      {
+        "text": "Guardar en Descargas y cerrar la ventana del navegador después",
+        "rationale": "El cierre del navegador no deshace ni detiene necesariamente la sincronización de esa carpeta."
+      },
+      {
+        "text": "Elegir una ubicación corporativa autorizada que quede fuera de esa sincronización",
+        "rationale": "Se evita que una función automática copie el archivo a un servicio no aprobado."
+      },
+      {
+        "text": "Cambiar la extensión del archivo y guardarlo en Descargas",
+        "rationale": "El nombre puede cambiar y la herramienta todavía puede sincronizarlo."
+      },
+      {
+        "text": "Guardar en Descargas y mover el archivo tras comprobar que se visualiza correctamente",
+        "rationale": "La sincronización puede copiarlo antes de que se mueva."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      },
+      {
+        "label": "Cisco Trust Center · Política global de privacidad",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/global-privacy-policy.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-28",
+    "set": 4,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "El correo corporativo bloquea el envío externo de un fichero con identificadores de clientes y muestra una regla de prevención de pérdida de datos. El envío aún no tiene autorización. ¿Qué gestión corresponde?",
+    "options": [
+      {
+        "text": "Pedir al destinatario que desactive una regla en su buzón",
+        "rationale": "El bloqueo se origina en la política de salida corporativa y la autorización sigue pendiente."
+      },
+      {
+        "text": "Cambiar el nombre al fichero y volver a intentar el envío",
+        "rationale": "Renombrar el fichero no cambia su contenido ni satisface la regla."
+      },
+      {
+        "text": "Confirmar la clasificación y pedir al responsable que tramite el envío por la vía autorizada si procede",
+        "rationale": "El aviso protege datos sensibles y el responsable determina si existe un propósito y un canal aprobados."
+      },
+      {
+        "text": "Repetir el envío desde una cuenta personal",
+        "rationale": "El canal personal no cambia el carácter restringido de los datos ni aporta autorización."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Clasificación de datos en Secure Access",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-classifications-intro/manage-data-classifications.html"
+      },
+      {
+        "label": "Cisco · Reglas de prevención de pérdida de datos por correo",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/t_add-an-email-rule.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-29",
+    "set": 5,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "En una sede aparece una red inalámbrica con nombre casi idéntico al corporativo que pide iniciar sesión en una página desconocida. El servicio de red confirma que ese SSID no pertenece a la organización. ¿Qué debe hacer el usuario?",
+    "options": [
+      {
+        "text": "Ignorar el caso porque nombres parecidos son normales en redes cercanas",
+        "rationale": "La confirmación del equipo de red y la petición de credenciales justifican documentarlo."
+      },
+      {
+        "text": "Pedir a otra persona que lo pruebe con una cuenta que pueda reemplazar",
+        "rationale": "Una cuenta reemplazable sigue siendo una credencial y no es necesario usarla para reportar."
+      },
+      {
+        "text": "Conectarse con la cuenta corporativa para comprobar qué ocurre después del acceso",
+        "rationale": "Se expondría una credencial a una red reconocida como ajena."
+      },
+      {
+        "text": "Evitar la asociación y reportar a redes el SSID, la ubicación y la hora observada",
+        "rationale": "Esos datos ayudan al equipo autorizado a localizar la red sin entregar credenciales."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Puntos de acceso inalámbricos no autorizados",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/networking/rogue-access-point.html"
+      },
+      {
+        "label": "Cisco · Diagnóstico de conectividad inalámbrica",
+        "url": "https://www.cisco.com/c/en/us/support/docs/wireless/aironet-340-series/8117-connectivity.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-30",
+    "set": 5,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Un familiar recibe un SMS que afirma que su cuenta de trabajo se suspenderá y le pide entrar en un enlace acortado. ¿Qué clase de amenaza describe mejor el intento de conseguir credenciales a través de ese mensaje?",
+    "options": [
+      {
+        "text": "Phishing por SMS o smishing",
+        "rationale": "El canal del engaño es el SMS y el propósito aparente es que la persona entregue datos de acceso."
+      },
+      {
+        "text": "Ransomware",
+        "rationale": "El SMS descrito pretende obtener un inicio de sesión y no presenta cifrado ni bloqueo de archivos."
+      },
+      {
+        "text": "Denegación de servicio distribuida",
+        "rationale": "El mensaje intenta manipular a una persona y no se describe saturación de un servicio."
+      },
+      {
+        "text": "Suplantación mediante una llamada de voz o vishing",
+        "rationale": "No hubo una llamada, que es el canal que define el vishing."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Identificación de phishing",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-phishing.html"
+      },
+      {
+        "label": "Cisco · Suplantación de identidad",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-spoofing.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-31",
+    "set": 5,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Una alerta indica que el antivirus bloqueó una descarga antes de que se ejecutara. ¿Qué afirmación puede registrar soporte con los datos disponibles?",
+    "options": [
+      {
+        "text": "El archivo se ejecutó porque apareció su nombre en el panel",
+        "rationale": "El registro puede aparecer durante la descarga y no acredita que el archivo se haya ejecutado."
+      },
+      {
+        "text": "Se confirmó el robo de una cuenta en el momento del bloqueo",
+        "rationale": "La alerta sobre un archivo no demuestra acceso a una cuenta ni robo de credenciales."
+      },
+      {
+        "text": "Se detectó y bloqueó la descarga, y hace falta evidencia adicional para afirmar que hubo ejecución",
+        "rationale": "La descripción de la alerta delimita la acción observada y evita atribuir al equipo un estado no comprobado."
+      },
+      {
+        "text": "La misma descarga está bloqueada en todos los equipos de la red",
+        "rationale": "Un evento de un equipo no prueba el resultado en el resto del parque."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad de equipos de usuario",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-endpoint-security.html"
+      },
+      {
+        "label": "Cisco · Seguridad de usuarios y equipos",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-user-security.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-32",
+    "set": 5,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Un colaborador envía una hoja de cálculo que, según dice, necesita macros. El equipo no esperaba ese archivo y la política solo autoriza macros de orígenes previamente verificados. ¿Qué debe hacer quien lo recibe?",
+    "options": [
+      {
+        "text": "Guardar una copia local y habilitar macros en esa copia",
+        "rationale": "Una copia local sigue ejecutando el contenido de la hoja en el equipo."
+      },
+      {
+        "text": "Mantener las macros desactivadas y verificar el archivo por el proceso corporativo",
+        "rationale": "La verificación permite determinar si el contenido requiere ejecución y si su origen está autorizado."
+      },
+      {
+        "text": "Habilitar macros porque el archivo muestra el nombre de una persona conocida",
+        "rationale": "El nombre mostrado no confirma el origen ni el contenido del archivo."
+      },
+      {
+        "text": "Habilitarlas y volver a desactivarlas si la hoja muestra un resultado extraño",
+        "rationale": "El código podría ejecutarse en cuanto se habilita y no necesita mostrar un cambio visible."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Identificación de phishing",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-phishing.html"
+      },
+      {
+        "label": "Cisco · Seguridad de equipos de usuario",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-endpoint-security.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-33",
+    "set": 5,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Una persona con una credencial de otra empresa pide al agente enviar por chat la lista interna de guardias porque dice estar coordinando con el director de TI. No hay un incidente ni una solicitud registrada. ¿Qué hace el agente?",
+    "options": [
+      {
+        "text": "Pedir a la misma persona que reenvíe un correo que afirma haber recibido del director",
+        "rationale": "El reenvío procede de quien solicita los datos y puede no ser una verificación independiente."
+      },
+      {
+        "text": "Verificar la solicitud con el responsable interno mediante un contacto conocido antes de compartir la lista",
+        "rationale": "La identidad alegada y el permiso para recibir una lista interna se comprueban por un canal de confianza."
+      },
+      {
+        "text": "Enviar solo los nombres y los turnos sin verificar la petición",
+        "rationale": "Los nombres y los turnos siguen siendo parte de la información solicitada."
+      },
+      {
+        "text": "Compartir la lista si la credencial muestra un logotipo de proveedor conocido",
+        "rationale": "La credencial por sí sola no acredita una autorización para esa información."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Ingeniería social",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+      },
+      {
+        "label": "Cisco Trust Center · Reconocer y reportar ingeniería social",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/phishing-program-infographic.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-34",
+    "set": 5,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Un proveedor recibe datos de soporte autorizados solo para resolver incidencias. Otro equipo quiere usar el mismo conjunto con fines promocionales. La finalidad nueva no figura en la autorización. ¿Qué procede antes de reutilizarlo?",
+    "options": [
+      {
+        "text": "Reutilizarlo porque la primera transferencia ya fue autorizada",
+        "rationale": "La autorización para soporte no cubre automáticamente una finalidad diferente."
+      },
+      {
+        "text": "Compartirlo con marketing en cuanto se cambie el propietario de la carpeta",
+        "rationale": "El cambio de propietario no amplía la finalidad permitida."
+      },
+      {
+        "text": "Eliminar únicamente la fecha de extracción y comenzar la campaña",
+        "rationale": "Modificar esa fecha no elimina el vínculo con las personas ni autoriza el nuevo uso."
+      },
+      {
+        "text": "Remitir el nuevo uso al responsable de privacidad y comprobar si existe una autorización aplicable",
+        "rationale": "El uso para una finalidad nueva necesita comprobarse con respecto a la autorización vigente."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Política global de privacidad",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/global-privacy-policy.html"
+      },
+      {
+        "label": "Cisco Trust Center · Protección de datos personales",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/gdpr.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-35",
+    "set": 5,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Se aprobó imprimir un contrato con datos personales en una impresora compartida. La política exige entrega segura por PIN para documentos restringidos y la impresora dispone de esa opción. ¿Cómo controla la entrega el técnico?",
+    "options": [
+      {
+        "text": "Enviar mediante impresión segura y liberar el trabajo al estar ante la impresora",
+        "rationale": "La impresora retiene el trabajo hasta la liberación de la persona autorizada."
+      },
+      {
+        "text": "Enviar a la cola normal con la palabra «Restringido» en el nombre del trabajo",
+        "rationale": "La etiqueta describe la sensibilidad y no impide que se imprima sin presencia."
+      },
+      {
+        "text": "Enviar a la cola normal y recogerlo en algún momento de la jornada",
+        "rationale": "El documento puede quedar visible o ser retirado antes de que llegue la persona autorizada."
+      },
+      {
+        "text": "Solicitar que otra persona recoja el documento sin comprobar su autorización",
+        "rationale": "La recogida por otra persona no garantiza que el destinatario esté permitido."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      },
+      {
+        "label": "Cisco · Clasificación de datos en Secure Access",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-classifications-intro/manage-data-classifications.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-36",
+    "set": null,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Al revisar un correo corporativo, la titular descubre una regla que reenvía mensajes nuevos a una dirección externa desconocida. Ella no la creó y existe un procedimiento de contención de cuentas. ¿Qué debe comunicar primero a respuesta a incidentes?",
+    "options": [
+      {
+        "text": "Solo que puede seguir enviando correo con normalidad",
+        "rationale": "El correo puede seguir funcionando mientras una regla copia los mensajes."
+      },
+      {
+        "text": "Solo la marca y el modelo del monitor del puesto",
+        "rationale": "Los datos del monitor no identifican el correo ni el destino que debe investigarse."
+      },
+      {
+        "text": "La cuenta afectada, el destino de reenvío y cuándo observó la regla",
+        "rationale": "Esos datos permiten evaluar posible divulgación y establecer la secuencia antes de aplicar la contención."
+      },
+      {
+        "text": "El contenido de todos sus mensajes reenviados a un buzón personal de soporte",
+        "rationale": "Eso amplía la posible exposición y no sigue el canal definido."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad de usuarios y equipos",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-user-security.html"
+      },
+      {
+        "label": "Cisco · Reglas de prevención de pérdida de datos por correo",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-loss-prevention-intro/t_add-an-email-rule.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-37",
+    "set": null,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "Llegan decenas de mensajes publicitarios idénticos no solicitados al correo de soporte. En los casos revisados no aparecen peticiones de credenciales, adjuntos ni avisos de infección. ¿Qué categoría describe mejor el hallazgo inicial?",
+    "options": [
+      {
+        "text": "Acceso no autorizado confirmado en todos los buzones",
+        "rationale": "El envío a varios buzones no demuestra que alguien pudiera iniciar sesión en ellos."
+      },
+      {
+        "text": "Correo no deseado o spam",
+        "rationale": "La distribución de publicidad no solicitada es la conducta observada y puede anotarse sin concluir que hubo otra amenaza."
+      },
+      {
+        "text": "Ransomware instalado en el servidor de correo",
+        "rationale": "La recepción de mensajes publicitarios no acredita ejecución de código ni cifrado."
+      },
+      {
+        "text": "Robo de credenciales confirmado",
+        "rationale": "Los mensajes examinados no acreditan que se hayan capturado credenciales."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cómo informar de correo no deseado",
+        "url": "https://www.cisco.com/c/en/us/support/docs/security/email-security-appliance/214133-how-to-submit-email-messages-to-cisco.html"
+      },
+      {
+        "label": "Cisco · Identificación de phishing",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-phishing.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-38",
+    "set": null,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "El teléfono gestionado de un empleado se pierde durante un trayecto. Tiene una sesión de trabajo activa y el canal de seguridad móvil está disponible. ¿Qué debe aportar la persona al reportarlo de inmediato?",
+    "options": [
+      {
+        "text": "La dirección personal del empleado y una copia de todos sus documentos",
+        "rationale": "Esa información excede lo necesario para identificar el dispositivo y su sesión."
+      },
+      {
+        "text": "La contraseña corporativa y los PIN del equipo",
+        "rationale": "El equipo de respuesta puede identificar el dispositivo sin recopilar sus secretos."
+      },
+      {
+        "text": "Solo una solicitud para comprar un teléfono nuevo",
+        "rationale": "La sustitución no contiene el acceso del dispositivo extraviado."
+      },
+      {
+        "text": "Identificador del teléfono, momento aproximado de la pérdida y cuenta corporativa asociada",
+        "rationale": "El equipo autorizado puede identificar el dispositivo y decidir medidas como revocar el acceso."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad de dispositivos",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-device-security.html"
+      },
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-39",
+    "set": null,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Una organización acepta llaves de seguridad que verifican el sitio de inicio de sesión y métodos basados en introducir manualmente un código. Le preocupa que los usuarios puedan entregar códigos en páginas que imitan el portal. ¿Qué política trata ese riesgo de forma más directa?",
+    "options": [
+      {
+        "text": "Cambiar todos los códigos de seis dígitos por códigos de ocho",
+        "rationale": "Aumentar su longitud no evita que el usuario entregue el código a un sitio engañoso."
+      },
+      {
+        "text": "Priorizar llaves de seguridad compatibles que vinculen la autenticación al sitio legítimo",
+        "rationale": "Al vincular la operación al sitio esperado se dificulta que un portal imitador reutilice la prueba."
+      },
+      {
+        "text": "Permitir que los usuarios intercambien códigos por correo con el equipo de soporte",
+        "rationale": "El intercambio amplía la exposición de los códigos y no verifica el sitio."
+      },
+      {
+        "text": "Tomar el logotipo del portal como prueba de autenticidad",
+        "rationale": "Un sitio que imita al portal también puede imitar su logotipo."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Métodos de MFA resistentes al phishing",
+        "url": "https://www.cisco.com/c/en/us/solutions/collateral/security/zero-trust/cisco-duo-cisa-zero-trust-maturity-model.html"
+      },
+      {
+        "label": "Cisco · Autenticación multifactor",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-multi-factor-authentication-mfa.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-40",
+    "set": null,
+    "domain": "prevention",
+    "skill": "5.2",
+    "prompt": "Una persona abre un chat no solicitado, afirma representar a soporte y pide compartir de inmediato toda la pantalla por una supuesta incidencia. No proporciona un número de caso que exista en el sistema corporativo. ¿Qué hace el usuario?",
+    "options": [
+      {
+        "text": "Aceptar si la otra persona inicia primero su propia presentación",
+        "rationale": "Mostrar una pantalla no acredita identidad ni autorización."
+      },
+      {
+        "text": "Compartir toda la pantalla y cerrar archivos sensibles después de iniciar la sesión",
+        "rationale": "La otra parte puede ver lo que estaba abierto antes de que se cierren los archivos."
+      },
+      {
+        "text": "Verificar el caso iniciando contacto con el servicio de soporte conocido antes de compartir pantalla",
+        "rationale": "La comprobación externa al chat valida la solicitud y evita revelar información de la pantalla a quien no se ha identificado."
+      },
+      {
+        "text": "Aceptar la solicitud porque una sesión de solo visualización no permite controlar el equipo",
+        "rationale": "Una sesión de visualización sigue mostrando información que puede ser confidencial."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Ingeniería social",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+      },
+      {
+        "label": "Cisco Trust Center · Reconocer y reportar ingeniería social",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/phishing-program-infographic.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-41",
+    "set": null,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Una prueba de interfaz requiere introducir un nombre, un teléfono y una dirección con formato válido. No necesita clientes reales ni conectarse al registro de producción. ¿Qué datos usa el técnico?",
+    "options": [
+      {
+        "text": "Registros reales con los nombres traducidos a otro idioma",
+        "rationale": "El teléfono y la dirección siguen vinculados a personas concretas."
+      },
+      {
+        "text": "El historial de contactos personal de quien ejecuta la prueba",
+        "rationale": "También incluye datos de personas que no son necesarios para comprobar el formato."
+      },
+      {
+        "text": "Registros reales seleccionados al azar del sistema de producción",
+        "rationale": "El origen aleatorio no elimina la identificación de personas ni justifica copiar sus datos."
+      },
+      {
+        "text": "Datos sintéticos que cumplan el formato sin corresponder a clientes reales",
+        "rationale": "La prueba comprueba la interfaz y evita tratar datos personales innecesarios."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Información de identificación personal",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/cisco-personal-identifiable-information.pdf"
+      },
+      {
+        "label": "Cisco · Clasificación de datos en Secure Access",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/data-classifications-intro/manage-data-classifications.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-prevention-42",
+    "set": null,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Un proyecto autoriza transportar en una memoria USB aprobada datos de contacto de clientes hasta otra sede. La política exige cifrado del soporte y registro de su custodia. ¿Qué acciones corresponden? Elige dos respuestas.",
+    "options": [
+      {
+        "text": "Verificar el cifrado aprobado del soporte antes de copiar los datos",
+        "rationale": "El cifrado protege el contenido almacenado si la memoria se pierde o queda en otras manos."
+      },
+      {
+        "text": "Registrar la persona responsable, el identificador de la memoria y la entrega",
+        "rationale": "El registro permite seguir la custodia del soporte físico durante el transporte."
+      },
+      {
+        "text": "Guardar junto a ella en el mismo sobre la clave de acceso por comodidad",
+        "rationale": "Una persona que obtuviera el sobre tendría a la vez el soporte y su clave."
+      },
+      {
+        "text": "Etiquetar externamente la memoria con los nombres de los clientes",
+        "rationale": "Una etiqueta visible puede divulgar datos y no protege el contenido almacenado."
+      }
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      },
+      {
+        "label": "Cisco Trust Center · Política global de privacidad",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/global-privacy-policy.html"
+      }
+    ]
+  }
+]

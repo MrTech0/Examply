@@ -24,7 +24,7 @@ const definition: ExamDefinition = {
   ],
 }
 
-function makeQuestion(set: number, domain: string, correct: number[]): Question {
+function makeQuestion(set: number | null, domain: string, correct: number[]): Question {
   return {
     id: `${set}-${domain}`,
     set,
@@ -50,6 +50,18 @@ describe('intentos', () => {
     expect(attempt().deadline).toBeNull()
     expect(attempt(2).questions.map(({ id }) => id)).toEqual(['2-one', '2-two'])
     expect(attempt(2).deadline).toBe(1000 + 45 * minute)
+  })
+
+  it('reserva las preguntas de simulacro cuando el examen tiene un banco de práctica propio', () => {
+    const exam = { ...definition, separatePractice: true }
+    const bank = [...questions, makeQuestion(null, 'one', [0]), makeQuestion(null, 'two', [1])]
+    const practice = createAttempt(exam, bank, null, 1000, 'practice', () => 0.99)
+    const simulation = createAttempt(exam, bank, 1, 1000, 'simulation', () => 0.99)
+    expect(practice.questions.map(({ set }) => set)).toEqual([null, null])
+    expect(simulation.questions.map(({ set }) => set)).toEqual([1, 1])
+    expect(() => createAttempt(exam, questions, null, 1000, 'incomplete')).toThrow(
+      'El banco no tiene suficientes preguntas',
+    )
   })
 
   it('conserva selecciones parciales y marcas al navegar hasta confirmar', () => {
