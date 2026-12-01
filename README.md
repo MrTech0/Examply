@@ -2,8 +2,10 @@
 
 Aplicación web para preparar exámenes de certificación tecnológica mediante prácticas y simulacros. El catálogo se organiza por área de estudio, proveedor y examen. El intento activo y los simulacros completados se guardan en el navegador.
 
-- **Cloud → Microsoft → AZ-900** ofrece prácticas de 50 preguntas y cinco simulacros de 45 minutos. Los dos modos usan un banco compartido de 250 preguntas originales con explicaciones respaldadas por Microsoft Learn.
-- **Redes → Cisco → CCST IT Support (100-140)** ofrece cinco simulacros de 50 preguntas y 50 minutos, con otras 50 preguntas para práctica sin límite de tiempo. El reparto por dominio lo define Examply sobre el [temario de Cisco](https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics).
+- **Cloud → Microsoft → AZ-900** ofrece prácticas de 50 preguntas y cinco simulacros de 45 minutos. Los dos modos usan un banco compartido de 260 preguntas originales con explicaciones respaldadas por Microsoft Learn.
+- **Redes → Cisco → CCST IT Support (100-140)** ofrece cinco simulacros de 50 preguntas y 50 minutos, con un banco separado de 52 preguntas para las prácticas sin límite de tiempo. El reparto por dominio lo define Examply sobre el [temario de Cisco](https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics).
+
+Cada intento mezcla 48 preguntas de selección, un ejercicio de ordenar acciones y uno de emparejar elementos. La corrección explica cada opción de selección y cada posición o pareja de los ejercicios.
 
 ## Ejecutar en local
 

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import type { Attempt } from '../src/exam/types'
 
 const az900Path = '/?estudio=cloud/microsoft/az-900'
 const ccstPath = '/?estudio=redes/cisco/100-140'
@@ -28,11 +29,22 @@ test('las rutas inexistentes permiten volver al catálogo', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'Elige un área de estudio' })).toBeVisible()
 })
 
+function readAttempt(page: Page) {
+  return page.evaluate(
+    () => JSON.parse(localStorage.getItem('examply.progress') ?? '{}').active as Attempt,
+  )
+}
+
 async function answerCurrent(page: Page, correct: boolean) {
-  const question = await page.evaluate(() => {
-    const { active } = JSON.parse(localStorage.getItem('examply.progress') ?? '{}')
-    return active.questions[active.index] as { correct: number[]; options: { text: string }[] }
-  })
+  const { questions, index } = await readAttempt(page)
+  const question = questions[index]
+  if (question.interaction) {
+    const selected = correct ? question.correct : [...question.correct.slice(1), question.correct[0]]
+    for (const [position, option] of selected.entries()) {
+      await page.getByRole('combobox').nth(position).selectOption(String(option))
+    }
+    return
+  }
   const selected = correct
     ? question.correct
     : [question.options.findIndex((_, index) => !question.correct.includes(index)), ...question.correct.slice(1)]
@@ -41,6 +53,66 @@ async function answerCurrent(page: Page, correct: boolean) {
     await page.getByLabel(question.options[index].text, { exact: false }).last().check()
   }
 }
+
+test('avisa de las opciones que faltan y explica cada opción al corregir', async ({ page }) => {
+  await page.goto(ccstPath)
+  await page.getByRole('button', { name: 'Empezar práctica' }).click()
+  await expect(page.getByText('Pregunta 1 de 50', { exact: true })).toBeVisible()
+  const { questions } = await readAttempt(page)
+  const index = questions.findIndex(({ interaction, correct }) => !interaction && correct.length > 1)
+  const question = questions[index]
+  await page.getByRole('button', { name: `Pregunta ${index + 1}, sin responder`, exact: true }).click()
+  const check = page.getByRole('button', { name: 'Comprobar respuesta' })
+  const counter = page.getByRole('status').filter({ hasText: /selecciona/i })
+  await expect(counter).toBeVisible()
+  for (let count = 0; count < question.correct.length - 1; count++) {
+    await expect(check).toBeDisabled()
+    await page.getByRole('checkbox').nth(question.correct[count]).check()
+  }
+  await expect(counter).toHaveText('Te falta seleccionar 1 opción.')
+  await expect(check).toBeDisabled()
+  const wrong = question.options.findIndex((_, option) => !question.correct.includes(option))
+  await page.getByRole('checkbox').nth(wrong).check()
+  await expect(counter).toHaveText(`${question.correct.length} de ${question.correct.length} seleccionadas`)
+  await check.click()
+  await expect(page.getByText('Respuesta incorrecta', { exact: true })).toBeVisible()
+  for (const { rationale } of question.options) {
+    await expect(page.getByText(rationale, { exact: true }).first()).toBeVisible()
+  }
+})
+
+test('conserva un ejercicio parcial al recargar y corrige orden y emparejamiento al entregar', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto(ccstPath)
+  await startSimulation(page)
+  const { questions } = await readAttempt(page)
+  const orderIndex = questions.findIndex(({ interaction }) => interaction?.type === 'order')
+  const matchIndex = questions.findIndex(({ interaction }) => interaction?.type === 'match')
+  const order = questions[orderIndex]
+  const match = questions[matchIndex]
+  await page.getByRole('button', { name: `Pregunta ${orderIndex + 1}, sin responder`, exact: true }).click()
+  await page.getByLabel('Paso 2', { exact: true }).selectOption(String(order.correct[1]))
+  await page.getByRole('button', { name: 'Marcar pendiente' }).click()
+  await page.reload()
+  await page.getByRole('button', { name: 'Retomar intento' }).click()
+  await expect(page.getByLabel('Paso 1', { exact: true })).toHaveValue('-1')
+  await expect(page.getByLabel('Paso 2', { exact: true })).toHaveValue(String(order.correct[1]))
+  await expect(
+    page.getByText(order.options[order.correct[1]].text, { exact: true }).filter({ visible: true }),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Quitar marca de pendiente' })).toBeVisible()
+  await answerCurrent(page, true)
+  await page.getByRole('button', { name: `Pregunta ${matchIndex + 1}, sin responder`, exact: true }).click()
+  await answerCurrent(page, false)
+  await expect(page.getByText(match.options[match.correct[0]].rationale, { exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Entregar simulacro' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Entregar ahora' }).click()
+  await expect(page.getByText('1/50', { exact: true })).toBeVisible()
+  await page.locator('summary').filter({ hasText: match.prompt }).click()
+  for (const { rationale } of match.options) {
+    await expect(page.getByText(rationale, { exact: true }).first()).toBeVisible()
+  }
+})
 
 async function startSimulation(page: Page) {
   await page.getByRole('button', { name: 'Elegir simulacro' }).click()

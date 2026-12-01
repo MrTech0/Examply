@@ -1,0 +1,432 @@
+[
+  {
+    "id": "interactive-01",
+    "set": 1,
+    "domain": "azure",
+    "skill": "Importación con Azure Data Box",
+    "prompt": "Un estudio ha recibido un dispositivo Azure Data Box para importar vídeos desde su centro de datos a una cuenta de Azure Storage. Ordena el proceso desde la copia de los archivos locales hasta que el estudio comprueba los datos en Azure.",
+    "options": [
+      {
+        "text": "Comprobar los vídeos en la cuenta de almacenamiento de destino.",
+        "rationale": "Cuando la carga concluye, el estudio verifica que los datos esperados están disponibles en Azure Storage."
+      },
+      {
+        "text": "Devolver el dispositivo Data Box preparado para el envío.",
+        "rationale": "El dispositivo que contiene los archivos debe llegar al centro de datos de Azure para que se inicie la importación."
+      },
+      {
+        "text": "Copiar los vídeos desde el origen local al dispositivo Data Box.",
+        "rationale": "Primero, el estudio usa el dispositivo recibido como destino local para copiar los archivos."
+      },
+      {
+        "text": "Azure carga desde el dispositivo los vídeos en la cuenta de almacenamiento.",
+        "rationale": "La importación se inicia cuando Data Box se recibe y se conecta a la red del centro de datos de Azure."
+      }
+    ],
+    "correct": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Copia de datos en Azure Data Box",
+        "url": "https://learn.microsoft.com/es-es/azure/databox/data-box-deploy-copy-data"
+      },
+      {
+        "label": "Devolución del dispositivo y comprobación de la importación",
+        "url": "https://learn.microsoft.com/es-es/azure/databox/data-box-deploy-picked-up"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "interactive-02",
+    "set": 1,
+    "domain": "governance",
+    "skill": "Alcance de las vistas de estado",
+    "prompt": "Tras recibir avisos de usuarios, un equipo de operaciones necesita consultar el estado de Azure a tres escalas. Empareja cada necesidad con la vista adecuada.",
+    "options": [
+      {
+        "text": "Resource Health",
+        "rationale": "Resource Health muestra el estado de un recurso individual, como una instancia concreta de máquina virtual."
+      },
+      {
+        "text": "Azure Status",
+        "rationale": "Azure Status ofrece una vista pública y global de las interrupciones de los servicios de Azure."
+      },
+      {
+        "text": "Service Health",
+        "rationale": "Service Health muestra los incidentes y el mantenimiento que pueden afectar a los servicios y regiones que utiliza la suscripción."
+      }
+    ],
+    "correct": [
+      2,
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Información general sobre Azure Service Health",
+        "url": "https://learn.microsoft.com/es-es/azure/service-health/overview"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "Consultar si hay mantenimiento planeado para los servicios que usa su suscripción.",
+        "Diagnosticar por qué una máquina virtual concreta figura como no disponible.",
+        "Consultar una página pública para conocer el alcance global de una interrupción generalizada."
+      ]
+    }
+  },
+  {
+    "id": "interactive-03",
+    "set": 2,
+    "domain": "governance",
+    "skill": "Vista previa y aplicación de una plantilla de ARM",
+    "prompt": "Un equipo tiene una plantilla de Azure Resource Manager (ARM) y los parámetros que usará en producción. Su proceso exige prever los cambios en el grupo de recursos, aprobar esa previsión y aplicar el despliegue. Ordena las acciones que debe realizar.",
+    "options": [
+      {
+        "text": "Implementar la plantilla en el grupo de recursos con los parámetros aprobados.",
+        "rationale": "La implementación aplica la plantilla después de que se hayan revisado los cambios previstos."
+      },
+      {
+        "text": "Ejecutar la operación what-if en el grupo de recursos con los parámetros previstos.",
+        "rationale": "What-if genera la previsión de cambios para ese ámbito y esos parámetros sin modificar los recursos."
+      },
+      {
+        "text": "Revisar el resultado de what-if y aprobar los cambios previstos.",
+        "rationale": "El equipo utiliza la salida de what-if para decidir si el despliegue puede continuar."
+      }
+    ],
+    "correct": [
+      1,
+      2,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Operación what-if de plantillas de ARM",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/templates/deploy-what-if"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "interactive-04",
+    "set": 2,
+    "domain": "cloud",
+    "skill": "Reparto de tareas en IaaS, PaaS y SaaS",
+    "prompt": "Una compañía de seguros adapta tres procesos a la nube. Empareja cada reparto de responsabilidades con su tipo de servicio.",
+    "options": [
+      {
+        "text": "Software como servicio (SaaS)",
+        "rationale": "En SaaS el proveedor opera una aplicación terminada. Los administradores de la empresa gestionan su uso, sus datos y el acceso de sus usuarios."
+      },
+      {
+        "text": "Infraestructura como servicio (IaaS)",
+        "rationale": "Una máquina virtual de IaaS permite que el cliente administre el sistema operativo invitado y el software que instala en él."
+      },
+      {
+        "text": "Plataforma como servicio (PaaS)",
+        "rationale": "En PaaS el equipo puede desplegar código propio en una plataforma cuyo sistema operativo subyacente mantiene el proveedor."
+      }
+    ],
+    "correct": [
+      1,
+      2,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Responsabilidad compartida y tipos de servicio",
+        "url": "https://learn.microsoft.com/es-es/azure/security/fundamentals/shared-responsibility"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "Instalar software actuarial que exige cambiar la configuración del sistema operativo invitado.",
+        "Publicar un cotizador desarrollado internamente en un entorno de ejecución administrado por el proveedor.",
+        "Asignar licencias a los empleados de una plataforma de firma electrónica que el proveedor mantiene y actualiza."
+      ]
+    }
+  },
+  {
+    "id": "interactive-05",
+    "set": 3,
+    "domain": "azure",
+    "skill": "Resolución de un punto de conexión privado",
+    "prompt": "Una máquina virtual de Azure accede por nombre a un servicio mediante un punto de conexión privado aprobado. La red virtual y el DNS ya están configurados y el cliente aún debe resolver el nombre. Ordena lo que ocurre desde la consulta DNS hasta el acceso al servicio.",
+    "options": [
+      {
+        "text": "El tráfico llega al servicio de Azure mediante Private Link.",
+        "rationale": "Private Link conecta el punto de conexión privado con el servicio de destino."
+      },
+      {
+        "text": "El cliente consulta el nombre DNS del servicio.",
+        "rationale": "La consulta permite obtener la dirección a la que debe conectar el cliente."
+      },
+      {
+        "text": "El cliente abre la conexión a la IP privada del punto de conexión.",
+        "rationale": "El cliente usa como destino la interfaz del punto de conexión privado en la red virtual."
+      },
+      {
+        "text": "El DNS devuelve la dirección IP privada del punto de conexión.",
+        "rationale": "La configuración de resolución privada hace que el nombre del servicio corresponda a la IP privada del punto de conexión."
+      }
+    ],
+    "correct": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Funcionamiento de un punto de conexión privado",
+        "url": "https://learn.microsoft.com/es-es/azure/private-link/private-endpoint-overview"
+      },
+      {
+        "label": "Configuración de DNS para puntos de conexión privados",
+        "url": "https://learn.microsoft.com/es-es/azure/private-link/private-endpoint-dns"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "interactive-06",
+    "set": 3,
+    "domain": "cloud",
+    "skill": "Elección del modelo de nube",
+    "prompt": "Una productora estudia tres diseños de alojamiento. Empareja cada diseño con el modelo de nube que describe el conjunto.",
+    "options": [
+      {
+        "text": "Nube híbrida",
+        "rationale": "La nube híbrida integra un entorno privado con servicios de nube pública que colaboran en la solución."
+      },
+      {
+        "text": "Nube pública",
+        "rationale": "La nube pública ofrece capacidad bajo demanda desde la infraestructura de un proveedor que atiende a distintas organizaciones."
+      },
+      {
+        "text": "Nube privada",
+        "rationale": "Una nube privada ofrece servicios de nube sobre infraestructura dedicada a una sola organización, que también puede alojar un tercero."
+      }
+    ],
+    "correct": [
+      2,
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Modelos de nube",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "Arrendar una plataforma de nube alojada por un tercero en infraestructura reservada íntegramente para la productora.",
+        "Conservar el catálogo en una nube de uso exclusivo e integrarlo con un servicio de transcodificación de una nube pública.",
+        "Ejecutar todo el procesamiento en la nube de un proveedor que ofrece esa capacidad bajo demanda a distintos clientes."
+      ]
+    }
+  },
+  {
+    "id": "interactive-07",
+    "set": 4,
+    "domain": "governance",
+    "skill": "Funcionamiento de las alertas de presupuesto",
+    "prompt": "Finanzas quiere recibir un correo cuando el gasto real registrado de una suscripción supere el 80 % de su presupuesto mensual. Ordena las acciones desde la configuración hasta el envío de ese aviso.",
+    "options": [
+      {
+        "text": "Cost Management envía la notificación de presupuesto a los destinatarios configurados.",
+        "rationale": "El aviso se emite cuando la evaluación detecta que se ha superado el umbral configurado."
+      },
+      {
+        "text": "Cost Management evalúa el coste real registrado frente al umbral.",
+        "rationale": "La evaluación compara los costes disponibles con el porcentaje del presupuesto que se ha configurado."
+      },
+      {
+        "text": "Finanzas configura el presupuesto y fija un umbral del 80 % evaluado sobre el gasto real.",
+        "rationale": "La configuración indica el importe presupuestado, el porcentaje que activa el aviso, el tipo de coste que se evalúa y quién recibe el correo."
+      }
+    ],
+    "correct": [
+      2,
+      1,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Presupuestos y alertas de Cost Management",
+        "url": "https://learn.microsoft.com/es-es/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "interactive-08",
+    "set": 4,
+    "domain": "azure",
+    "skill": "Elección de un servicio de cómputo",
+    "prompt": "Un laboratorio tiene cuatro necesidades de cómputo. Empareja cada necesidad con el servicio de Azure diseñado para cumplirla directamente.",
+    "options": [
+      {
+        "text": "Azure Virtual Desktop",
+        "rationale": "Azure Virtual Desktop publica escritorios y aplicaciones de Windows a los que los usuarios acceden de forma remota."
+      },
+      {
+        "text": "Azure Functions",
+        "rationale": "Azure Functions permite ejecutar código cuando se produce un evento, como la creación de un blob."
+      },
+      {
+        "text": "Azure Container Instances",
+        "rationale": "Azure Container Instances ejecuta directamente una imagen de contenedor sin que el equipo tenga que aprovisionar máquinas virtuales ni un clúster."
+      },
+      {
+        "text": "Azure Virtual Machine Scale Sets",
+        "rationale": "Un conjunto de escalado permite administrar varias máquinas virtuales como grupo y ajustar el número de instancias según la demanda."
+      }
+    ],
+    "correct": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Selección de un servicio de proceso",
+        "url": "https://learn.microsoft.com/es-es/azure/architecture/guide/technology-choices/compute-decision-tree"
+      },
+      {
+        "label": "Información general sobre Azure Virtual Desktop",
+        "url": "https://learn.microsoft.com/es-es/azure/virtual-desktop/overview"
+      },
+      {
+        "label": "Información general sobre Azure Container Instances",
+        "url": "https://learn.microsoft.com/es-es/azure/container-instances/container-instances-overview"
+      },
+      {
+        "label": "Información general sobre Azure Functions",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-functions/functions-overview"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "Aumentar o reducir automáticamente el número de máquinas virtuales que ejecutan un simulador según una métrica de carga.",
+        "Ejecutar una imagen de contenedor existente para una validación puntual, sin aprovisionar máquinas virtuales ni un clúster.",
+        "Ejecutar un fragmento de código cada vez que se crea un blob con una nueva muestra.",
+        "Publicar una aplicación de Windows para que los investigadores la utilicen desde sus propios equipos."
+      ]
+    }
+  },
+  {
+    "id": "interactive-09",
+    "set": 5,
+    "domain": "azure",
+    "skill": "Coste de capacidad de los niveles de blobs",
+    "prompt": "Una fonoteca compara los niveles de acceso de Azure Blob Storage que aparecen en las opciones. Todos son compatibles con su cuenta. Ordénalos de mayor a menor coste de capacidad para el mismo volumen de datos almacenados en esa cuenta.",
+    "options": [
+      {
+        "text": "Frío (Cold)",
+        "rationale": "Es el nivel en línea con menor coste de capacidad, por debajo de Cool y por encima de Archive."
+      },
+      {
+        "text": "Archivo (Archive)",
+        "rationale": "Archive tiene el menor coste de capacidad y requiere rehidratar los blobs antes de leerlos."
+      },
+      {
+        "text": "Frecuente (Hot)",
+        "rationale": "Hot tiene el mayor coste de capacidad y está pensado para datos de acceso frecuente."
+      },
+      {
+        "text": "Esporádico (Cool)",
+        "rationale": "Cool reduce el coste de capacidad respecto de Hot, con un coste superior al de Cold."
+      }
+    ],
+    "correct": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Comparación de niveles de acceso de Blob Storage",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "interactive-10",
+    "set": 5,
+    "domain": "cloud",
+    "skill": "Ventajas de los servicios en la nube",
+    "prompt": "Una red de bibliotecas prepara el lanzamiento de un servicio de préstamos digitales. Empareja cada objetivo con la ventaja de la nube que mejor lo describe.",
+    "options": [
+      {
+        "text": "Previsibilidad de costes",
+        "rationale": "Estimar los costes a partir de tarifas y consumo esperado ayuda a proyectar el gasto del próximo trimestre."
+      },
+      {
+        "text": "Capacidad de administración",
+        "rationale": "Las herramientas de administración permiten automatizar operaciones repetitivas sobre los recursos."
+      },
+      {
+        "text": "Alta disponibilidad",
+        "rationale": "Ejecutar el servicio en instancias redundantes ayuda a que siga accesible si una deja de responder."
+      },
+      {
+        "text": "Escalabilidad",
+        "rationale": "Añadir instancias aumenta la capacidad para atender más solicitudes cuando crece la demanda."
+      }
+    ],
+    "correct": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Alta disponibilidad y escalabilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      },
+      {
+        "label": "Confiabilidad y previsibilidad",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud"
+      },
+      {
+        "label": "Capacidad de administración",
+        "url": "https://learn.microsoft.com/es-es/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "Mantener el portal en servicio si una instancia de la aplicación falla.",
+        "Proyectar el gasto del próximo trimestre a partir de las tarifas y del número esperado de préstamos.",
+        "Atender más solicitudes simultáneas mediante la incorporación de instancias.",
+        "Automatizar con scripts la creación y retirada de los entornos de prueba."
+      ]
+    }
+  }
+]

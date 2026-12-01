@@ -67,7 +67,7 @@
     "sources": [
       {
         "label": "Cisco · Precauciones con componentes y baterías",
-        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+        "url": "https://www.cisco.com/c/en/us/td/docs/optical/ncs1014/hardware/guide/b-ncs1014-hig/m-safety-guidelines.html"
       },
       {
         "label": "Cisco · Prevención de descargas electrostáticas",
@@ -295,7 +295,7 @@
     "sources": [
       {
         "label": "Cisco · Sustitución de SSD M.2 SATA y NVMe",
-        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/x/hw/x410c-m8/install/b-cisco-ucs-x410c-m8-install.pdf#page=53"
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/x/hw/x410c-m8/install/b-cisco-ucs-x410c-m8-install/m-servicing.html"
       },
       {
         "label": "Cisco · Componentes internos y ranuras de expansión",
@@ -346,7 +346,7 @@
     "set": 1,
     "domain": "hardware",
     "skill": "2.5",
-    "prompt": "Windows lista una webcam recién conectada, pero una aplicación no puede usarla. En el Administrador de dispositivos aparece una advertencia junto a la webcam. ¿Qué dato debes recoger primero para distinguir un problema de controlador de otros fallos del dispositivo?",
+    "prompt": "Windows detecta una cámara web recién conectada, pero una aplicación no puede usarla. En el Administrador de dispositivos aparece una advertencia junto a la cámara. ¿Qué dato debes recoger primero para distinguir un problema de controlador de otros fallos del dispositivo?",
     "options": [
       {
         "text": "El porcentaje de CPU que utiliza la aplicación.",
@@ -561,7 +561,7 @@
     "sources": [
       {
         "label": "Cisco · Puertos de vídeo y USB de la serie Desk",
-        "url": "https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-1015/desk-room-board-administration-guide-roomos-1015.pdf#page=312"
+        "url": "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/webex-desk-pro/datasheet-c78-743105.html"
       },
       {
         "label": "Cisco · Conexiones de vídeo HDMI y DVI",
@@ -603,7 +603,7 @@
       },
       {
         "label": "Cisco · Puertos de vídeo y USB de la serie Desk",
-        "url": "https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-1015/desk-room-board-administration-guide-roomos-1015.pdf#page=312"
+        "url": "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/webex-desk-pro/datasheet-c78-743105.html"
       }
     ]
   },
@@ -714,7 +714,7 @@
     "sources": [
       {
         "label": "Cisco · Precauciones para actualizar el firmware",
-        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/cpld/isr4400_hwfp.pdf#page=2"
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/cpld/isr4400_hwfp.html"
       },
       {
         "label": "Cisco · Efectos de una actualización del firmware",
@@ -773,7 +773,7 @@
       },
       {
         "text": "Quitar solo el anillo y mover la torre dejando conectados los cables traseros.",
-        "rationale": "Los cables conectados pueden tirar del equipo, caer o sufrir daños durante el traslado."
+        "rationale": "Los cables conectados pueden engancharse, tirar de la torre o sufrir daños durante el traslado."
       },
       {
         "text": "Apagar y desconectar los cables, retirar la joyería conductora y preparar una superficie estable con espacio suficiente.",
@@ -832,7 +832,7 @@
       },
       {
         "label": "Cisco · Precauciones con componentes y baterías",
-        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+        "url": "https://www.cisco.com/c/en/us/td/docs/optical/ncs1014/hardware/guide/b-ncs1014-hig/m-safety-guidelines.html"
       }
     ]
   },
@@ -993,11 +993,11 @@
     "set": 3,
     "domain": "hardware",
     "skill": "2.4",
-    "prompt": "Un gabinete de perfil bajo debe recibir una tarjeta gráfica que el fabricante indica como de altura completa y con alimentación auxiliar. La ranura PCIe adecuada está libre. ¿Qué comprobaciones siguen siendo indispensables? Elige dos.",
+    "prompt": "Se va a instalar en una torre compacta una tarjeta gráfica que, según su ficha técnica, requiere alimentación auxiliar. La ranura PCIe adecuada está libre. ¿Qué comprobaciones siguen siendo indispensables? Elige dos.",
     "options": [
       {
-        "text": "Que la altura, el soporte trasero y las demás dimensiones de la tarjeta entren en el gabinete.",
-        "rationale": "La compatibilidad con la ranura no asegura que el cuerpo de la tarjeta y su soporte quepan."
+        "text": "Que la tarjeta y su soporte trasero quepan en la caja.",
+        "rationale": "Una ranura compatible puede estar disponible aunque la caja no tenga espacio para el cuerpo de la tarjeta o para su soporte."
       },
       {
         "text": "Que la pantalla tenga el mismo número de serie que la tarjeta.",
@@ -1019,7 +1019,7 @@
     "sources": [
       {
         "label": "Cisco · Compatibilidad física y eléctrica de ranuras PCIe",
-        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c240m8/install/b-cisco-ucs-c240-m8-install/m-servicing.pdf#page=12"
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c240m8/install/b-cisco-ucs-c240-m8-install/m-servicing.html"
       },
       {
         "label": "Cisco · Alimentación auxiliar de tarjetas PCIe",
@@ -1108,7 +1108,7 @@
     "set": 3,
     "domain": "hardware",
     "skill": "2.5",
-    "prompt": "Un instalador está disponible en variantes x64 y ARM64. El proveedor indica que esta aplicación debe instalarse en la variante nativa y la estación Windows usa procesador ARM64. ¿Qué edición cumple ese requisito?",
+    "prompt": "El instalador de una aplicación está disponible en variantes x64 y ARM64. El proveedor exige usar la variante nativa y la estación ejecuta Windows en un equipo ARM64. ¿Qué edición cumple ese requisito?",
     "options": [
       {
         "text": "x64, porque las dos arquitecturas tienen 64 bits.",
@@ -1200,7 +1200,7 @@
       },
       {
         "text": "Colocarla sobre la superficie de trabajo ESD o en su embalaje antiestático hasta que la otra persona la reciba.",
-        "rationale": "Las dos superficies previstas mantienen protegida la tarjeta durante la espera y el traspaso."
+        "rationale": "La superficie de trabajo ESD y el embalaje protector reducen el riesgo de una descarga durante el traspaso."
       }
     ],
     "correct": [
@@ -1214,7 +1214,7 @@
       },
       {
         "label": "Cisco · Precauciones con componentes y baterías",
-        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+        "url": "https://www.cisco.com/c/en/us/td/docs/optical/ncs1014/hardware/guide/b-ncs1014-hig/m-safety-guidelines.html"
       }
     ]
   },
@@ -1261,7 +1261,7 @@
     "set": 4,
     "domain": "hardware",
     "skill": "2.2",
-    "prompt": "En Terminal de macOS se ejecuta ifconfig. En el bloque de una interfaz se muestran ether seguido de seis pares hexadecimales, inet seguido de una dirección con puntos e inet6 seguido de una dirección con dos puntos. ¿Qué línea identifica una dirección IPv6?",
+    "prompt": "En Terminal de macOS se ejecuta ifconfig. En el bloque de una interfaz se muestran ether seguido de seis pares de dígitos hexadecimales, inet seguido de una dirección con puntos e inet6 seguido de una dirección con dos puntos. ¿Qué línea identifica una dirección IPv6?",
     "options": [
       {
         "text": "La línea ether.",
@@ -1277,7 +1277,7 @@
       },
       {
         "text": "La línea inet6.",
-        "rationale": "El prefijo de campo inet6 identifica una dirección IPv6 y la notación habitual separa sus grupos con dos puntos."
+        "rationale": "La etiqueta inet6 identifica una dirección IPv6. En su notación habitual, los grupos hexadecimales se separan con dos puntos."
       }
     ],
     "correct": [
@@ -1352,8 +1352,8 @@
         "rationale": "El peso no indica que el adaptador entregue el voltaje o la potencia requeridos."
       },
       {
-        "text": "Verificar que el fabricante lo admite para ese modelo y que coinciden tensión, polaridad y especificaciones de corriente.",
-        "rationale": "Esas características permiten comprobar que el adaptador puede alimentar de forma segura al portátil."
+        "text": "Verificar que el fabricante admite ese repuesto para el modelo y que la tensión y la polaridad coinciden, con una corriente nominal suficiente.",
+        "rationale": "Con tensión y polaridad adecuadas, la corriente nominal de salida debe alcanzar el valor requerido por el portátil."
       }
     ],
     "correct": [
@@ -1490,7 +1490,7 @@
     "set": 4,
     "domain": "hardware",
     "skill": "2.5",
-    "prompt": "Una herramienta de edición exige 40 GB libres en el volumen donde se instala y 8 GB de RAM. El volumen C: elegido tiene 12 GB libres, el D: tiene 110 GB libres y hay 16 GB de RAM. Los demás requisitos se cumplen. ¿Qué dato explica el rechazo con el destino actual?",
+    "prompt": "Una herramienta de edición exige 40 GB libres en el volumen donde se instala y 8 GB de RAM. El volumen C: elegido tiene 12 GB libres, el volumen D: tiene 110 GB libres y hay 16 GB de RAM. Los demás requisitos se cumplen. ¿Qué dato explica el rechazo con el destino actual?",
     "options": [
       {
         "text": "El disco D: no tiene capacidad suficiente.",
@@ -1581,7 +1581,7 @@
         "rationale": "El problema está en el recorrido y en el punto de presión, no en la orientación del enchufe."
       },
       {
-        "text": "Reencaminar el cable fuera de la zona de paso y liberarlo de la presión de la pata, usando la canalización adecuada si se necesita.",
+        "text": "Cambiar el recorrido del cable para apartarlo de la zona de paso y evitar que quede aplastado, con una canalización adecuada si se necesita.",
         "rationale": "La nueva ruta evita pisadas, aplastamiento y tropiezos, y protege el cable durante el trabajo normal."
       }
     ],
@@ -1611,8 +1611,8 @@
         "rationale": "La cifra indica memoria en uso en ese momento y puede cambiar durante el trabajo."
       },
       {
-        "text": "Consultar la capacidad total en el resumen del Mac y registrar ese valor como memoria instalada.",
-        "rationale": "La capacidad física y la memoria en uso indican cosas distintas. El resumen proporciona la cifra total que pide el formulario."
+        "text": "Abrir «Acerca de este Mac» y registrar la memoria total indicada.",
+        "rationale": "«Acerca de este Mac» muestra la memoria total del equipo. «Memoria usada» indica cuánta se ocupa en ese momento."
       },
       {
         "text": "Registrar el tamaño del disco porque macOS puede usar espacio para intercambio.",
@@ -1760,7 +1760,7 @@
     "set": 5,
     "domain": "hardware",
     "skill": "2.4",
-    "prompt": "El manual indica que para instalar exactamente dos módulos en esta placa deben usarse A2 y B2. El equipo está preparado para la intervención y ambos módulos son compatibles. ¿Dónde van?",
+    "prompt": "La placa tiene las ranuras A1, A2, B1 y B2. El manual indica que, si se instalan dos módulos, se debe ocupar la ranura de mayor número de cada canal. El equipo está preparado y ambos módulos son compatibles. ¿Dónde van?",
     "options": [
       {
         "text": "A1 y A2, por estar numerados consecutivamente dentro de A.",
@@ -1771,8 +1771,8 @@
         "rationale": "La letra identifica el canal. El manual especifica una ranura de cada uno de los dos canales."
       },
       {
-        "text": "A2 y B2, siguiendo el orden de ocupación indicado para dos módulos.",
-        "rationale": "La placa determina la distribución adecuada y el par documentado ocupa los canales previstos."
+        "text": "A2 y B2.",
+        "rationale": "A2 es la ranura de mayor número del canal A y B2 es la de mayor número del canal B."
       },
       {
         "text": "En las dos ranuras más cercanas a la CPU, sin mirar sus etiquetas.",
@@ -1827,7 +1827,7 @@
       },
       {
         "label": "Cisco · Precauciones con componentes y baterías",
-        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+        "url": "https://www.cisco.com/c/en/us/td/docs/optical/ncs1014/hardware/guide/b-ncs1014-hig/m-safety-guidelines.html"
       }
     ]
   },
@@ -1861,7 +1861,7 @@
     "sources": [
       {
         "label": "Cisco · Precauciones para actualizar el firmware",
-        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/cpld/isr4400_hwfp.pdf#page=2"
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/cpld/isr4400_hwfp.html"
       },
       {
         "label": "Cisco · Efectos de una actualización del firmware",
@@ -1903,7 +1903,7 @@
       },
       {
         "label": "Cisco · Compatibilidad física y eléctrica de ranuras PCIe",
-        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c240m8/install/b-cisco-ucs-c240-m8-install/m-servicing.pdf#page=12"
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c240m8/install/b-cisco-ucs-c240-m8-install/m-servicing.html"
       }
     ]
   },
@@ -1941,7 +1941,7 @@
       },
       {
         "label": "Cisco · Precauciones con componentes y baterías",
-        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+        "url": "https://www.cisco.com/c/en/us/td/docs/optical/ncs1014/hardware/guide/b-ncs1014-hig/m-safety-guidelines.html"
       }
     ]
   },
@@ -1988,15 +1988,15 @@
     "set": null,
     "domain": "hardware",
     "skill": "2.2",
-    "prompt": "En un Mac, el instalador requiere 12 GB libres para actualizar una aplicación. La usuaria envía la tasa de lectura del disco que aparece en Monitor de Actividad. ¿Qué dato debe anotar soporte para comprobar el requisito?",
+    "prompt": "En un Mac con macOS Ventura, el instalador requiere 12 GB libres en el volumen de arranque para actualizar una aplicación. La usuaria envía la tasa de lectura del disco que aparece en Monitor de Actividad. ¿Dónde se debe consultar el dato que pide el instalador?",
     "options": [
       {
         "text": "Consola, contando los avisos relacionados con el disco.",
         "rationale": "Los avisos pueden ayudar a investigar errores, pero no calculan el espacio disponible actual."
       },
       {
-        "text": "El espacio disponible de la unidad donde se instalará la aplicación.",
-        "rationale": "El requisito se compara con el espacio que queda libre en la unidad de destino. Las tasas de lectura o escritura miden actividad."
+        "text": "En General > Almacenamiento, dentro de Ajustes del Sistema, para consultar el espacio disponible.",
+        "rationale": "La vista de Almacenamiento indica el espacio disponible en el volumen de arranque. La tasa de lectura mide cuántos datos se leen por unidad de tiempo."
       },
       {
         "text": "Monitor de Actividad, usando como espacio libre la cifra de datos leídos por segundo.",

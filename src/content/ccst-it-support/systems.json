@@ -91,8 +91,8 @@
         "rationale": "El PIN habitual inicia la sesión de Windows después de que el sistema ya tiene acceso al volumen."
       },
       {
-        "text": "La clave de recuperación que corresponda a ese identificador, obtenida por el canal corporativo.",
-        "rationale": "El identificador sirve para localizar la clave de ese volumen en el lugar autorizado de custodia."
+        "text": "La clave de recuperación de 48 dígitos que corresponda a ese identificador, obtenida por el canal corporativo.",
+        "rationale": "El identificador sirve para localizar en el repositorio autorizado la clave de recuperación que desbloquea el volumen."
       },
       {
         "text": "Una clave de recuperación de otro portátil del mismo modelo.",
@@ -372,7 +372,7 @@
     "set": 1,
     "domain": "systems",
     "skill": "4.5",
-    "prompt": "Una persona puede enviar correo desde el webmail, pero el cliente de escritorio muestra un error de autenticación después de cambiar la contraseña. ¿Qué revisaría soporte en primer lugar?",
+    "prompt": "Una persona cambió su contraseña y puede iniciar una sesión nueva de correo desde el navegador. El cliente de escritorio sigue mostrando un error de autenticación. ¿Qué revisaría soporte en primer lugar?",
     "options": [
       {
         "text": "La definición de la impresora predeterminada.",
@@ -383,8 +383,8 @@
         "rationale": "La cuota puede impedir enviar o recibir correo, pero el error observado es de autenticación."
       },
       {
-        "text": "Si el cliente necesita renovar la sesión con la cuenta y las credenciales nuevas.",
-        "rationale": "El acceso web confirma que la cuenta funciona y el cliente de escritorio puede haber conservado credenciales o una sesión antiguas."
+        "text": "Si el cliente de escritorio necesita que la persona vuelva a iniciar sesión con su cuenta de correo.",
+        "rationale": "El inicio de sesión en el navegador confirma que la cuenta funciona. El cliente de escritorio puede haber conservado credenciales o una sesión anteriores al cambio."
       },
       {
         "text": "La resolución de pantalla del equipo.",
@@ -954,7 +954,7 @@
         "rationale": "El equipo todavía pasaría a suspensión al vencerse ese segundo plazo."
       },
       {
-        "text": "Ampliar el tiempo de suspensión con alimentación de red.",
+        "text": "Ampliar el tiempo de inactividad antes de que el equipo se suspenda cuando esté enchufado.",
         "rationale": "El temporizador de suspensión y el apagado de pantalla son ajustes separados."
       }
     ],
@@ -988,7 +988,7 @@
         "rationale": "Los subtítulos convierten el audio en texto. El usuario quiere ampliar texto que ya está visible."
       },
       {
-        "text": "La distribución de teclado en pantalla.",
+        "text": "El teclado en pantalla.",
         "rationale": "El teclado en pantalla ofrece otra forma de introducir texto y no amplía la zona."
       },
       {
@@ -1331,6 +1331,10 @@
     ],
     "sources": [
       {
+        "label": "Cisco Webex · Requisito de WebView2 en Windows",
+        "url": "https://help.webex.com/en-us/article/nzpgci2"
+      },
+      {
         "label": "Cisco Webex · Requisitos, instalación y actualizaciones",
         "url": "https://help.webex.com/en-us/article/nw5p67g"
       }
@@ -1341,7 +1345,7 @@
     "set": 4,
     "domain": "systems",
     "skill": "4.1",
-    "prompt": "Al encender un PC, Windows arranca sin problema si se retira una memoria USB. El menú de firmware confirma que la memoria tiene prioridad sobre el disco interno. ¿Qué cambio autorizado evita que el periférico vuelva a interferir?",
+    "prompt": "Un PC con firmware UEFI inicia Windows con normalidad cuando se retira una memoria USB. En el menú UEFI, la memoria tiene prioridad sobre la entrada «Windows Boot Manager» del disco interno. ¿Qué cambio autorizado evita que la memoria vuelva a interferir?",
     "options": [
       {
         "text": "Desactivar las aplicaciones de inicio de sesión.",
@@ -1390,8 +1394,8 @@
         "rationale": "Las contraseñas no son las imágenes almacenadas y la usuaria quiere conservarlas."
       },
       {
-        "text": "Borrar imágenes y archivos en caché, dejando sin marcar las contraseñas guardadas.",
-        "rationale": "El navegador volverá a solicitar los recursos y conservará las credenciales guardadas."
+        "text": "Seleccionar solo «Imágenes y archivos en caché» al borrar datos de exploración.",
+        "rationale": "Edge volverá a solicitar los recursos almacenados en caché. Al seleccionar solo esa categoría, las contraseñas guardadas se conservan."
       },
       {
         "text": "Restaurar todos los valores predeterminados de Windows.",
@@ -1501,7 +1505,7 @@
       },
       {
         "text": "Reiniciar el móvil de forma forzada con la secuencia indicada para ese modelo.",
-        "rationale": "El reinicio forzado recupera la ejecución cuando la interfaz no responde y no equivale a borrar el dispositivo."
+        "rationale": "El reinicio forzado permite intentar recuperar el funcionamiento cuando la interfaz no responde y conserva los datos guardados."
       },
       {
         "text": "Eliminar el perfil de trabajo de forma remota.",
@@ -1607,7 +1611,7 @@
     "set": 4,
     "domain": "systems",
     "skill": "4.4",
-    "prompt": "Un empleado abre su entorno de trabajo desde un terminal ligero. El sistema operativo de escritorio y sus aplicaciones se ejecutan en el centro de datos y el terminal muestra la sesión. ¿Qué arquitectura describe el caso?",
+    "prompt": "Un empleado abre su entorno de trabajo desde un terminal ligero. Su escritorio y las aplicaciones se ejecutan en una máquina virtual alojada en el centro de datos. El terminal solo muestra la sesión y transmite las acciones del usuario. ¿Qué arquitectura describe el caso?",
     "options": [
       {
         "text": "Infraestructura de escritorios virtuales (VDI).",
@@ -2211,8 +2215,8 @@
         "rationale": "La cuenta ya funciona en el navegador y el cliente tiene indicado un modo local sin conexión."
       },
       {
-        "text": "Volver a poner el cliente en línea y comprobar que la bandeja de salida se vacía.",
-        "rationale": "El cliente reanuda la comunicación con el servidor y puede enviar lo que quedó en espera."
+        "text": "Volver a poner el cliente en línea y comprobar que los mensajes pendientes aparecen como enviados.",
+        "rationale": "Al volver a conectarse, el cliente puede comunicarse con el servidor y enviar los mensajes que quedaron en espera."
       },
       {
         "text": "Borrar los mensajes de la bandeja de salida.",

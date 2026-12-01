@@ -9,6 +9,13 @@ const sourceSchema = z.object({
   url: z.url({ protocol: /^https$/ }),
 })
 
+const interactionSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('order') }),
+  z.object({ type: z.literal('match'), rows: z.array(nonempty).min(2) }),
+])
+
+export const unfilledOption = -1
+
 export const questionSchema = z
   .object({
     id: identifier,
@@ -19,13 +26,17 @@ export const questionSchema = z
     options: z.array(z.object({ text: nonempty, rationale: nonempty })).min(2),
     correct: z.array(count).min(1),
     sources: z.array(sourceSchema).min(1),
+    interaction: interactionSchema.optional(),
   })
   .refine(
-    ({ options, correct }) =>
+    ({ options, correct, interaction }) =>
       new Set(correct).size === correct.length &&
-      correct.length < options.length &&
-      correct.every((index) => index < options.length),
-    'La solución debe identificar un subconjunto válido de opciones',
+      correct.every((index) => index < options.length) &&
+      (interaction ? correct.length === options.length : correct.length < options.length) &&
+      (interaction?.type !== 'match' ||
+        (interaction.rows.length === options.length &&
+          new Set(interaction.rows).size === interaction.rows.length)),
+    'La solución debe corresponder al formato y a las opciones de la pregunta',
   )
 
 const domainSchema = z
@@ -58,7 +69,7 @@ const examDefinitionSchema = z.object({
 })
 
 const answerSchema = z.object({
-  selected: z.array(count),
+  selected: z.array(z.number().int().min(unfilledOption)),
   confirmed: z.boolean(),
   pending: z.boolean(),
 })
@@ -87,10 +98,8 @@ const attemptSchema = z
       attempt.answers.every(({ selected, confirmed }, index) => {
         const question = attempt.questions[index]
         return (
-          new Set(selected).size === selected.length &&
-          selected.length <= question.correct.length &&
-          selected.every((option) => option < question.options.length) &&
-          (!confirmed || selected.length === question.correct.length)
+          isValidSelection(question, selected) &&
+          (!confirmed || hasCompleteSelection(question, { selected }))
         )
       }),
     'El intento guardado contiene datos incoherentes',
@@ -111,3 +120,19 @@ export type Progress = z.infer<typeof progressSchema>
 export type QuestionStatus = 'answered' | 'pending' | 'open'
 export type Outcome = 'correct' | 'incorrect' | 'unanswered'
 export type FinishReason = 'submitted' | 'expired'
+
+export function isValidSelection(question: Question, selected: readonly number[]) {
+  const { correct, interaction, options } = question
+  const chosen = interaction ? selected.filter((option) => option !== unfilledOption) : selected
+  return (
+    (interaction
+      ? selected.length === 0 || selected.length === correct.length
+      : selected.length <= correct.length) &&
+    new Set(chosen).size === chosen.length &&
+    chosen.every((option) => Number.isInteger(option) && option >= 0 && option < options.length)
+  )
+}
+
+export function hasCompleteSelection(question: Question, { selected }: Pick<Answer, 'selected'>) {
+  return selected.length === question.correct.length && !selected.includes(unfilledOption)
+}

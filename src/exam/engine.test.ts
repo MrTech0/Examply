@@ -7,7 +7,7 @@ import {
   isExpired,
   questionStatus,
 } from './engine'
-import type { ExamDefinition, Question } from './types'
+import { hasCompleteSelection, progressSchema, type ExamDefinition, type Question } from './types'
 
 const minute = 60_000
 const definition: ExamDefinition = {
@@ -93,6 +93,31 @@ describe('intentos', () => {
       [],
     )
   })
+
+  it.each([{ type: 'order' }, { type: 'match', rows: ['A', 'B', 'C'] }] as const)(
+    'guarda posiciones parciales y corrige por posición en $type',
+    (format) => {
+      const question: Question = {
+        ...makeQuestion(1, 'one', [2, 0, 1]),
+        interaction: format.type === 'match' ? { ...format, rows: [...format.rows] } : format,
+      }
+      const bank = [question, ...questions.filter(({ id }) => id !== question.id)]
+      let current = createAttempt(definition, bank, 1, 1000, 'test', () => 0.99)
+      current = applyAction(current, { type: 'toggle-pending' }, 2000)
+      current = applyAction(current, { type: 'select', options: [-1, 0, -1] }, 2000)
+      expect(hasCompleteSelection(question, current.answers[0])).toBe(false)
+      expect(questionStatus(current, 0)).toBe('pending')
+      expect(gradeAttempt(current, 'submitted').counts.unanswered).toBe(2)
+      const saved = progressSchema.parse({ version: 1, active: current, completed: {} })
+      expect(saved.active?.answers[0].selected).toEqual([-1, 0, -1])
+      expect(applyAction(current, { type: 'select', options: [0, 0, 1] }, 2000)).toBe(current)
+      current = applyAction(current, { type: 'select', options: [0, 1, 2] }, 2000)
+      expect(gradeAttempt(current, 'submitted').counts.incorrect).toBe(1)
+      current = applyAction(current, { type: 'select', options: [2, 0, 1] }, 2000)
+      expect(gradeAttempt(current, 'submitted').counts.correct).toBe(1)
+      expect(current.answers[0].pending).toBe(false)
+    },
+  )
 
   it('rechaza las respuestas exactamente en el vencimiento y registra el simulacro una vez', () => {
     const expiry = 1000 + 45 * minute

@@ -8,7 +8,7 @@
     "options": [
       {
         "text": "Una cuenta de prueba necesita acceso para una demostración prevista la semana próxima.",
-        "rationale": "La fecha permite planificar la solicitud y el entorno de prueba sigue disponible para otras cuentas."
+        "rationale": "La solicitud se puede planificar para la semana próxima y no describe una interrupción de un servicio en uso."
       },
       {
         "text": "Ninguno de los doce puestos de expedición puede generar etiquetas y los envíos salen en una hora.",
@@ -58,7 +58,7 @@
       },
       {
         "text": "Se incumplió la primera respuesta y se cumplió la resolución.",
-        "rationale": "Esta opción intercambia el resultado de ambos plazos."
+        "rationale": "La respuesta llegó a los 22 minutos, antes del límite de 30. El servicio se restableció a las cinco horas, una hora después del límite."
       }
     ],
     "correct": [
@@ -219,7 +219,7 @@
     "sources": [
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       },
       {
         "label": "Cisco · Recopilación de datos de diagnóstico",
@@ -257,7 +257,7 @@
     "sources": [
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       }
     ]
   },
@@ -486,7 +486,7 @@
       },
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       }
     ]
   },
@@ -520,7 +520,7 @@
     "sources": [
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       }
     ]
   },
@@ -639,7 +639,7 @@
     "set": 3,
     "domain": "support",
     "skill": "1.2",
-    "prompt": "Una persona explica que sus auriculares dejan de oírse. Durante la llamada, el sonido cambió de salida al conectar una pantalla nueva. El agente volvió a seleccionar los auriculares y ambos confirmaron el audio con una llamada de prueba. ¿Qué cierre deja constancia suficiente?",
+    "prompt": "Una persona explica que deja de oír el sonido por sus auriculares. Durante la llamada, la salida de audio cambió al conectar una pantalla nueva. El agente volvió a seleccionar los auriculares y ambos confirmaron el audio con una llamada de prueba. ¿Qué nota documenta mejor el cierre?",
     "options": [
       {
         "text": "«Pantalla nueva. Solucionado tras la llamada».",
@@ -677,7 +677,7 @@
     "set": 3,
     "domain": "support",
     "skill": "1.2",
-    "prompt": "Otro agente seguirá una incidencia intermitente. Las notas del turno incluyen cinco minutos de conversación sobre horarios, una repetición del saludo y una lista de pruebas con sus resultados. ¿Qué información se debe conservar en un resumen operativo?",
+    "prompt": "Otro agente seguirá una incidencia intermitente. Las notas del turno incluyen cinco minutos de conversación sobre horarios, una repetición del saludo, una lista de pruebas con sus resultados y la próxima comprobación acordada. ¿Qué información se debe conservar en un resumen operativo?",
     "options": [
       {
         "text": "La transcripción completa, dejando al lector extraer cada prueba.",
@@ -689,7 +689,7 @@
       },
       {
         "text": "Solo la última prueba efectuada y el nombre del agente.",
-        "rationale": "Falta saber qué otras pruebas descartaron causas y cuándo hay que volver a contactar."
+        "rationale": "Faltan las pruebas anteriores, sus resultados y la próxima comprobación acordada."
       },
       {
         "text": "Los síntomas, las pruebas con sus resultados y la próxima comprobación acordada con el usuario.",
@@ -715,7 +715,7 @@
     "set": 3,
     "domain": "support",
     "skill": "1.3",
-    "prompt": "Una aplicación de escaneo funciona con un perfil nuevo en el mismo equipo, con el mismo escáner y con la misma operación. Con el perfil que falla deja colgada la operación. ¿Cuál es la hipótesis más respaldada?",
+    "prompt": "Una aplicación de escaneo completa una operación desde un perfil nuevo. La misma operación se bloquea desde el perfil original, con el mismo equipo y el mismo escáner. ¿Cuál es la hipótesis más respaldada?",
     "options": [
       {
         "text": "Una configuración o un estado específico del perfil original afecta al escaneo.",
@@ -740,7 +740,7 @@
     "sources": [
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       },
       {
         "label": "Cisco · Recopilación de datos de diagnóstico",
@@ -753,7 +753,7 @@
     "set": 3,
     "domain": "support",
     "skill": "1.3",
-    "prompt": "Sospechas que una base USB provoca desconexiones del ratón. Tienes una base idéntica cuyo funcionamiento se comprobó. ¿Qué prueba aísla mejor la variable?",
+    "prompt": "Sospechas que una base USB provoca desconexiones del ratón. Tienes una base idéntica cuyo funcionamiento se comprobó y ambas admiten el mismo cable USB desmontable. ¿Qué prueba aísla mejor la variable?",
     "options": [
       {
         "text": "Sustituir la base y el ratón al mismo tiempo, dejando el equipo intacto.",
@@ -778,7 +778,7 @@
     "sources": [
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       },
       {
         "label": "Cisco · Plan de acción y reversión",
@@ -1006,7 +1006,7 @@
     "sources": [
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       },
       {
         "label": "Cisco · Recopilación de datos de diagnóstico",
@@ -1048,7 +1048,7 @@
       },
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       }
     ]
   },
@@ -1057,22 +1057,22 @@
     "set": 5,
     "domain": "support",
     "skill": "1.1",
-    "prompt": "El panel muestra 48 tickets sin resolver. Doce están esperando datos del usuario y 36 están listos para trabajar. Si la jefa dimensiona la guardia con el volumen de trabajo disponible ahora, ¿qué lectura debe usar?",
+    "prompt": "El panel muestra 48 tickets sin resolver. Doce están a la espera de datos del usuario y en los otros 36 ya se puede avanzar. ¿Qué cifra debe usar la jefa para dimensionar el turno según el trabajo que el equipo puede atender ahora?",
     "options": [
       {
-        "text": "48 tickets listos para trabajarse.",
+        "text": "48 tickets que el equipo ya puede atender.",
         "rationale": "El total de abiertos incluye casos que dependen de la respuesta de otra persona."
       },
       {
-        "text": "12 tickets listos para trabajarse.",
+        "text": "12 tickets que el equipo ya puede atender.",
         "rationale": "Doce son los casos bloqueados a la espera de datos."
       },
       {
-        "text": "36 tickets listos para trabajarse, con otros 12 abiertos en espera.",
+        "text": "36 tickets que el equipo ya puede atender.",
         "rationale": "El desglose permite dimensionar el trabajo inmediato y mantener visibles los casos que podrían reactivarse."
       },
       {
-        "text": "24 tickets listos para trabajarse.",
+        "text": "24 tickets que el equipo ya puede atender.",
         "rationale": "Esta cifra no corresponde a ninguno de los estados indicados en el panel."
       }
     ],
@@ -1134,7 +1134,7 @@
     "set": 5,
     "domain": "support",
     "skill": "1.1",
-    "prompt": "Un caso de licencia y otro de disponibilidad de red llegan por error a la cola de soporte de impresión. ¿Qué propiedad del ticket permite encaminarlos al grupo que tiene conocimientos y permisos para trabajarlos?",
+    "prompt": "Un caso de licencia y otro de conectividad llegan por error a la cola de soporte de impresión. ¿Qué información del ticket permite dirigir cada caso al equipo que tiene los conocimientos y permisos para atenderlo?",
     "options": [
       {
         "text": "Tipo de aviso leído por el usuario.",
@@ -1145,7 +1145,7 @@
         "rationale": "La antigüedad puede ayudar a ordenar una cola, aunque no determina la especialidad responsable."
       },
       {
-        "text": "Categoría o servicio afectado, con la asignación al grupo de soporte correspondiente.",
+        "text": "La categoría o el servicio afectado, para asignar el caso al grupo de soporte correspondiente.",
         "rationale": "La clasificación permite dirigir el caso al equipo competente para ese servicio."
       },
       {
@@ -1273,7 +1273,7 @@
     "sources": [
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       },
       {
         "label": "Cisco · Recopilación de datos de diagnóstico",
@@ -1315,7 +1315,7 @@
       },
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       }
     ]
   },
@@ -1403,7 +1403,7 @@
     "prompt": "La cola aumenta con consultas sobre un cambio de nombre del botón de búsqueda. El procedimiento permite responder con una instrucción ya verificada y enlazar el mismo artículo. ¿Qué uso del tiempo soluciona consultas repetidas y conserva el registro de atención?",
     "options": [
       {
-        "text": "Responder con un aviso general y cerrar tickets sin comunicarles el enlace.",
+        "text": "Publicar un aviso general y cerrar los tickets sin enviar el enlace a quienes pidieron ayuda.",
         "rationale": "El cierre no registra que se informara de cómo encontrar el botón a quienes pidieron ayuda."
       },
       {
@@ -1539,7 +1539,7 @@
     "sources": [
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       },
       {
         "label": "Cisco · Recopilación de datos de diagnóstico",
@@ -1552,7 +1552,7 @@
     "set": null,
     "domain": "support",
     "skill": "1.3",
-    "prompt": "Una aplicación deja de responder si se importa un archivo de más de 10 MB. En tres pruebas, los archivos de 9 MB se importan y los de 11 MB fallan. ¿Qué hipótesis merece la siguiente comprobación?",
+    "prompt": "Durante varias pruebas con la misma cuenta y con archivos del mismo formato, una aplicación importa los archivos de 9 MB y deja de responder al importar los de 11 MB. ¿Qué hipótesis merece la siguiente comprobación?",
     "options": [
       {
         "text": "El usuario tiene permisos de solo lectura para cualquier importación.",
@@ -1563,12 +1563,12 @@
         "rationale": "El resultado cambia al cruzar el intervalo de tamaños. Revisar la configuración o precisar el umbral pondría la hipótesis a prueba."
       },
       {
-        "text": "La aplicación se cierra con todos los archivos del formato probado.",
+        "text": "La aplicación deja de responder con todos los archivos del formato probado.",
         "rationale": "La importación funcionó con los archivos más pequeños."
       },
       {
-        "text": "El equipo carece de conexión mientras dura cualquier importación.",
-        "rationale": "Los éxitos observados impiden sostener una pérdida universal de conexión."
+        "text": "La aplicación se bloquea en cada intento, independientemente del tamaño del archivo.",
+        "rationale": "Los intentos con archivos de 9 MB terminaron correctamente."
       }
     ],
     "correct": [
@@ -1577,7 +1577,7 @@
     "sources": [
       {
         "label": "Cisco · Modelo de resolución de problemas",
-        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
       },
       {
         "label": "Cisco · Recopilación de datos de diagnóstico",
