@@ -1,0 +1,1588 @@
+[
+  {
+    "id": "ccst-support-01",
+    "set": 1,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "La cola recibe a la vez cuatro avisos. ¿Cuál debe atenderse primero si la política da prioridad a las interrupciones de mayor impacto y urgencia?",
+    "options": [
+      {
+        "text": "Una cuenta de prueba necesita acceso para una demostración prevista la semana próxima.",
+        "rationale": "La fecha permite planificar la solicitud y el entorno de prueba sigue disponible para otras cuentas."
+      },
+      {
+        "text": "Ninguno de los doce puestos de expedición puede generar etiquetas y los envíos salen en una hora.",
+        "rationale": "El alcance afecta a todo el proceso de expedición y el plazo inmediato eleva su urgencia."
+      },
+      {
+        "text": "Una trabajadora solicita el cambio de su teclado de reserva, que todavía funciona.",
+        "rationale": "El equipo principal está disponible y el cambio es planificable."
+      },
+      {
+        "text": "Un equipo necesita revisar su impresora secundaria, con una alternativa operativa.",
+        "rationale": "La alternativa permite continuar el trabajo mientras se programa la revisión."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Niveles de gravedad y escalado",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/cisco-severity-and-escalation-guidelines.pdf"
+      },
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-02",
+    "set": 1,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "El acuerdo exige una primera respuesta humana en 30 minutos y una resolución en cuatro horas. El agente responde al usuario a los 22 minutos y restablece el servicio a las cinco horas. ¿Qué ocurrió?",
+    "options": [
+      {
+        "text": "Se incumplieron los dos compromisos.",
+        "rationale": "La primera respuesta llegó antes de los 30 minutos acordados."
+      },
+      {
+        "text": "Se cumplieron los dos compromisos porque el servicio se recuperó ese día.",
+        "rationale": "El plazo de resolución era de cuatro horas y se superó."
+      },
+      {
+        "text": "Se cumplió el plazo de primera respuesta y se incumplió el de resolución.",
+        "rationale": "Los plazos se miden por separado. La respuesta llegó dentro de plazo y el restablecimiento se demoró una hora respecto al objetivo."
+      },
+      {
+        "text": "Se incumplió la primera respuesta y se cumplió la resolución.",
+        "rationale": "Esta opción intercambia el resultado de ambos plazos."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Tiempos de respuesta inicial",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/Cisco-Support.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-03",
+    "set": 1,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Tu turno termina y una incidencia sigue abierta porque el equipo de almacén responderá durante la tarde. ¿Qué paso evita que quede sin seguimiento?",
+    "options": [
+      {
+        "text": "Asignar el caso a la guardia según el procedimiento y dejar visible la respuesta pendiente y su plazo.",
+        "rationale": "La guardia puede identificar el caso del que se hace cargo y saber cuándo actuar."
+      },
+      {
+        "text": "Guardar el número en una nota privada y conservar la asignación del caso.",
+        "rationale": "La siguiente guardia carecería de acceso a esa nota y el ticket seguiría asignado a quien ya salió."
+      },
+      {
+        "text": "Cerrar el caso como resuelto y esperar a que el almacén vuelva a escribir.",
+        "rationale": "La validación sigue pendiente, por lo que el cierre perdería el seguimiento activo."
+      },
+      {
+        "text": "Abrir un caso sin historial con el asunto «Urgente» para la guardia.",
+        "rationale": "El asunto no explica la tarea pendiente y el expediente original ya contiene el contexto."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de casos y escalado",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      },
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-04",
+    "set": 1,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "El usuario escribió «el portátil va mal». En la llamada se observó que el equipo inicia con normalidad, pero la aplicación se cierra al importar un archivo de prueba y muestra el código X17. ¿Qué título describe mejor el caso?",
+    "options": [
+      {
+        "text": "Portátil averiado tras cambios del usuario.",
+        "rationale": "El título atribuye la causa al usuario sin pruebas y no identifica el síntoma."
+      },
+      {
+        "text": "Urgente, revisar todos los equipos.",
+        "rationale": "Solo se observó el fallo en un equipo y faltan la acción que lo provoca y el mensaje."
+      },
+      {
+        "text": "Fallo de hardware confirmado X17.",
+        "rationale": "El código se conoce, pero por sí solo no confirma una avería de hardware."
+      },
+      {
+        "text": "La aplicación se cierra al importar un archivo y muestra X17.",
+        "rationale": "El título identifica el síntoma reproducible y el código, lo que facilita el diagnóstico y la búsqueda."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-05",
+    "set": 1,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "Una analista ve que guardar un informe tarda 52 segundos en dos intentos. El usuario dice que empezó tras la actualización del viernes. ¿Qué nota conserva la distinción entre observación y testimonio?",
+    "options": [
+      {
+        "text": "«Dos pruebas de guardado tardaron 52 segundos. Según el usuario, el retraso empezó tras la actualización del viernes».",
+        "rationale": "Se registran los tiempos medidos y se atribuye al usuario la información sobre cuándo comenzó el fallo."
+      },
+      {
+        "text": "«La actualización del viernes causó un retraso de 52 segundos».",
+        "rationale": "La secuencia temporal que describió el usuario no demuestra causalidad."
+      },
+      {
+        "text": "«El usuario cree que el equipo es lento, sin más detalles».",
+        "rationale": "Se pierden la operación, la medición y el posible punto de partida del problema."
+      },
+      {
+        "text": "«El guardado tarda 52 segundos en todos los equipos».",
+        "rationale": "La medición se hizo en el equipo investigado. No se conoce el alcance en otros equipos."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-06",
+    "set": 1,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Un editor de texto se bloquea al abrir un documento. Aún no se sabe si pasa con un archivo o con todos. ¿Qué prueba ayuda más a delimitar el problema sin cambiar la configuración?",
+    "options": [
+      {
+        "text": "Reinstalar el editor y volver a abrir el documento original.",
+        "rationale": "La reinstalación cambia el sistema antes de conocer el alcance del fallo."
+      },
+      {
+        "text": "Abrir un segundo documento de prueba en el mismo editor y en el mismo equipo.",
+        "rationale": "Mantener el editor y el equipo permite comprobar si el fallo depende del documento elegido."
+      },
+      {
+        "text": "Copiar el documento original a una tableta y abrirlo en otro editor.",
+        "rationale": "Cambiar el equipo y el programa a la vez dificulta atribuir un resultado al archivo."
+      },
+      {
+        "text": "Abrir una hoja de cálculo grande para comparar el tiempo de inicio.",
+        "rationale": "La hoja de cálculo utiliza otro programa y no permite saber qué archivos bloquean el editor."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      },
+      {
+        "label": "Cisco · Recopilación de datos de diagnóstico",
+        "url": "https://www.cisco.com/cisco/web/docs/iam/unified/ipcc601/System_Troubleshooting_Methodology.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-07",
+    "set": 1,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Se cambió el ajuste que podía impedir guardar en una carpeta compartida. ¿Qué observación confirma la recuperación para la persona que notificó el fallo?",
+    "options": [
+      {
+        "text": "El ajuste nuevo aparece seleccionado en el panel de administración.",
+        "rationale": "El panel confirma que se aplicó el cambio. Todavía queda por comprobar su efecto."
+      },
+      {
+        "text": "Otro técnico guarda un archivo desde una cuenta con permisos de administrador.",
+        "rationale": "Una cuenta con permisos distintos puede guardar aunque el fallo persista para el usuario."
+      },
+      {
+        "text": "La persona guarda y vuelve a abrir un archivo de prueba desde su estación en la carpeta afectada.",
+        "rationale": "Se comprueba el flujo original con la cuenta y la ubicación en las que se observó el fallo."
+      },
+      {
+        "text": "La copia local del archivo se abre con normalidad.",
+        "rationale": "La prueba local evita la carpeta donde se produjo el problema."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-08",
+    "set": 2,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Dos equipos de trabajo notifican por separado que el portal de nóminas devuelve el mismo error. El responsable confirma una única incidencia general. ¿Cómo se conserva mejor el seguimiento?",
+    "options": [
+      {
+        "text": "Cerrar ambos casos como resueltos y publicar un aviso general.",
+        "rationale": "La publicación informa del problema, pero el cierre indicaría que el servicio ya se recuperó."
+      },
+      {
+        "text": "Vincular los avisos al incidente general y conservar los datos de las personas afectadas para las actualizaciones.",
+        "rationale": "La investigación se concentra en un expediente común y se mantiene la trazabilidad de cada aviso."
+      },
+      {
+        "text": "Asignar cada caso a un especialista diferente para que ambos prueben cambios.",
+        "rationale": "Los cambios simultáneos pueden duplicar trabajo y dificultar el diagnóstico de una causa común."
+      },
+      {
+        "text": "Eliminar el segundo aviso y actualizar solo a quien notificó primero.",
+        "rationale": "El segundo aviso aporta información sobre el alcance y señala a otro equipo que necesita actualizaciones."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de casos y escalado",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      },
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-09",
+    "set": 2,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "El objetivo operativo es reducir el tiempo que los usuarios esperan antes de que una persona responda. ¿Qué KPI permite observar ese resultado directamente?",
+    "options": [
+      {
+        "text": "Tiempo medio desde la primera respuesta hasta la resolución.",
+        "rationale": "Mide la duración posterior a la respuesta, una parte distinta del servicio."
+      },
+      {
+        "text": "Número semanal de casos cerrados.",
+        "rationale": "Indica el volumen de cierres, pero no cuánto se esperó por la primera atención."
+      },
+      {
+        "text": "Tiempo medio entre la entrada del caso y la primera respuesta humana.",
+        "rationale": "Mide de forma directa el intervalo de espera que el equipo quiere acortar."
+      },
+      {
+        "text": "Porcentaje de casos enviados a segundo nivel.",
+        "rationale": "Mide el patrón de escalado, aunque la primera respuesta fuese rápida en todos los casos."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Métricas de atención al usuario",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/contact-center/webex-contact-center/datasheet-c78-742822.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-10",
+    "set": 2,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "El procedimiento de primer nivel permite 15 minutos de diagnóstico inicial. Han pasado esos 15 minutos, la sala sigue sin poder trabajar y la acción siguiente exige permisos de segundo nivel. ¿Qué debe hacer el agente?",
+    "options": [
+      {
+        "text": "Esperar a que venza el plazo de resolución para escalar.",
+        "rationale": "La espera consume el tiempo disponible a pesar de que el primer nivel ya agotó su actuación."
+      },
+      {
+        "text": "Escalar por el canal previsto e incluir el impacto, las pruebas realizadas y la acción que requiere permisos.",
+        "rationale": "El segundo nivel recibe un caso accionable y puede continuar dentro de los plazos del servicio."
+      },
+      {
+        "text": "Pedir a la persona afectada que consiga la cuenta de otro técnico.",
+        "rationale": "El acceso de otra persona no sustituye la asignación de permisos mediante el procedimiento."
+      },
+      {
+        "text": "Mantener el caso en la cola y repetir las pruebas iniciales antes de decidir.",
+        "rationale": "Las pruebas ya se completaron y la acción necesaria excede los permisos del primer nivel."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Niveles de gravedad y escalado",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/cisco-severity-and-escalation-guidelines.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-11",
+    "set": 2,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "Un servicio intermitente ya vuelve a funcionar cuando contactas con el usuario. ¿Qué dos datos debes anotar para que otro técnico pueda correlacionar el aviso con los registros? Elige dos.",
+    "options": [
+      {
+        "text": "Hora aproximada de cada fallo, incluida la zona horaria.",
+        "rationale": "La hora y su referencia permiten comparar el incidente con eventos registrados en otros sistemas."
+      },
+      {
+        "text": "Nombre de la plantilla del formulario con el que se abrió el caso.",
+        "rationale": "La plantilla explica cómo se registró el aviso, pero no ayuda a encontrar el momento del fallo."
+      },
+      {
+        "text": "Texto exacto o código del error observado.",
+        "rationale": "El mensaje permite localizar eventos que coinciden con el síntoma y separar fallos distintos."
+      },
+      {
+        "text": "Causa seleccionada en el desplegable antes de revisar los registros.",
+        "rationale": "Una clasificación preliminar no sustituye los datos observados y puede orientar mal la búsqueda."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco · Recopilación de datos de diagnóstico",
+        "url": "https://www.cisco.com/cisco/web/docs/iam/unified/ipcc601/System_Troubleshooting_Methodology.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-12",
+    "set": 2,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "El caso se va a transferir al equipo que mantiene la aplicación. La usuaria reprodujo el fallo y ya existe una captura del cuadro de error, sin datos confidenciales. ¿Cuál es la mejor manera de entregar esa evidencia?",
+    "options": [
+      {
+        "text": "Copiar solo el código al asunto y borrar la captura original.",
+        "rationale": "El código ayuda, aunque el cuadro puede aportar contexto útil como el texto y la operación afectada."
+      },
+      {
+        "text": "Guardar la captura en el equipo local del agente y citar el nombre del archivo.",
+        "rationale": "El equipo receptor no dispone de la evidencia en el expediente que consultará."
+      },
+      {
+        "text": "Enviar la captura por un chat separado y dejar el ticket como está.",
+        "rationale": "El canal separado puede perderse durante otro traspaso y no relaciona la imagen con una prueba concreta."
+      },
+      {
+        "text": "Adjuntar la captura al caso e indicar qué acción provocó el cuadro de error y cuándo ocurrió.",
+        "rationale": "La evidencia queda vinculada al caso y otro técnico puede relacionarla con la secuencia del incidente."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Registro de casos y adjuntos",
+        "url": "https://www.cisco.com/c/en/us/support/docs/cx/cx-cloud/cx220971-support-case-management-case-creation-gu.html"
+      },
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-13",
+    "set": 2,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "La hipótesis principal es que una actualización autorizada cambió una preferencia. Antes de probar el valor anterior, ¿qué preparación reduce el impacto de una prueba fallida?",
+    "options": [
+      {
+        "text": "Anotar el valor actual y cómo restaurarlo, y acordar una ventana que permita repetir la operación afectada.",
+        "rationale": "La prueba tiene una forma de volver al punto de partida y un momento en que su impacto se puede gestionar."
+      },
+      {
+        "text": "Borrar el resto de preferencias al mismo tiempo para empezar con una configuración limpia.",
+        "rationale": "Modificar más ajustes aumenta el impacto e impide aislar el cambio que se evalúa."
+      },
+      {
+        "text": "Esperar a que el usuario termine y programar la prueba sin registrar el valor actual.",
+        "rationale": "La espera reduce la interrupción, pero no deja información suficiente para revertir el cambio."
+      },
+      {
+        "text": "Marcar la hipótesis como causa confirmada antes de preparar la prueba.",
+        "rationale": "La hipótesis todavía necesita evidencia del resultado."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Plan de acción y reversión",
+        "url": "https://www.cisco.com/c/en/us/td/docs/wireless/technology/vowlan/troubleshooting/vowlan_troubleshoot.pdf#page=10"
+      },
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-14",
+    "set": 2,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Se deshabilitó temporalmente una extensión para probar si impedía exportar archivos. El fallo continúa y la prueba requería restaurar el ajuste si no mejoraba. ¿Cómo se sigue?",
+    "options": [
+      {
+        "text": "Dejar la extensión deshabilitada y sumar un nuevo cambio de configuración.",
+        "rationale": "Conservar el cambio fallido altera el punto de partida para la siguiente prueba."
+      },
+      {
+        "text": "Registrar el resultado, restaurar la extensión y evaluar la siguiente causa probable.",
+        "rationale": "Se preserva lo aprendido de una prueba negativa y se vuelve a una situación comparable para la siguiente hipótesis."
+      },
+      {
+        "text": "Cerrar el caso porque la causa más probable quedó descartada.",
+        "rationale": "El síntoma sigue presente y se deben evaluar otras causas o escalar según el procedimiento."
+      },
+      {
+        "text": "Repetir la misma prueba sin cambios ni nueva información.",
+        "rationale": "Una repetición idéntica no aporta datos para investigar otra causa si la primera fue concluyente."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-15",
+    "set": 3,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Un ticket entra el viernes a las 16:40. Por contrato, el objetivo de primera respuesta es de una hora laborable y el servicio mide el tiempo de lunes a viernes de 09:00 a 17:00. El lunes es laborable. ¿Cuándo vence el plazo?",
+    "options": [
+      {
+        "text": "El viernes a las 17:40.",
+        "rationale": "Se contarían 40 minutos fuera del horario acordado."
+      },
+      {
+        "text": "El lunes a las 09:00.",
+        "rationale": "Al abrir el servicio todavía quedan 40 minutos por consumir."
+      },
+      {
+        "text": "El lunes a las 10:00.",
+        "rationale": "El reloj no vuelve a empezar. El viernes ya consumió 20 minutos."
+      },
+      {
+        "text": "El lunes a las 09:40.",
+        "rationale": "El viernes transcurren 20 minutos laborables y el lunes deben contarse otros 40."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Tiempos de respuesta inicial",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/Cisco-Support.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-16",
+    "set": 3,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "El equipo declara una resolución en primer contacto si el incidente se resuelve en la atención inicial. En una muestra de 40 tickets, 30 se resolvieron durante esa atención, 6 después de un segundo contacto y 4 tras escalar. ¿Qué tasa corresponde a la muestra?",
+    "options": [
+      {
+        "text": "75 %.",
+        "rationale": "El indicador divide los 30 casos resueltos en la atención inicial entre los 40 tickets de la muestra."
+      },
+      {
+        "text": "90 %.",
+        "rationale": "Incluiría a los seis casos que necesitaron un segundo contacto."
+      },
+      {
+        "text": "100 %.",
+        "rationale": "Todos acabaron resueltos, pero diez requirieron atención adicional."
+      },
+      {
+        "text": "10 %.",
+        "rationale": "Esta cifra representa a los cuatro escalados sobre 40, otro indicador diferente."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-17",
+    "set": 3,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Cuando se abrió el ticket de una impresora compartida, había una segunda impresora disponible. Media hora después falla también la alternativa y el equipo no puede emitir albaranes. ¿Cómo debe reflejarse el cambio en la cola?",
+    "options": [
+      {
+        "text": "Mantener la prioridad original porque el ticket ya tiene asignación.",
+        "rationale": "La asignación no impide revisar el impacto ni aplicar la prioridad correspondiente."
+      },
+      {
+        "text": "Abrir un caso de baja prioridad para la impresora alternativa y omitir el efecto conjunto.",
+        "rationale": "Separar los avisos sin reflejar la dependencia oculta que el proceso se ha bloqueado."
+      },
+      {
+        "text": "Actualizar el impacto y la prioridad del incidente, y avisar al responsable según el procedimiento.",
+        "rationale": "El bloqueo de la operación cambia el impacto real y debe orientar la atención a partir de ese momento."
+      },
+      {
+        "text": "Cambiar el estado a resuelto porque ya se conoce el motivo de la nueva llamada.",
+        "rationale": "Conocer que la alternativa también falla no restablece la operación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Niveles de gravedad y escalado",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/cisco-severity-and-escalation-guidelines.pdf"
+      },
+      {
+        "label": "Cisco · Gestión de casos y escalado",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-18",
+    "set": 3,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "Una persona explica que sus auriculares dejan de oírse. Durante la llamada, el sonido cambió de salida al conectar una pantalla nueva. El agente volvió a seleccionar los auriculares y ambos confirmaron el audio con una llamada de prueba. ¿Qué cierre deja constancia suficiente?",
+    "options": [
+      {
+        "text": "«Pantalla nueva. Solucionado tras la llamada».",
+        "rationale": "Faltan el síntoma observado, la intervención concreta y el resultado de la comprobación."
+      },
+      {
+        "text": "«Al conectar la pantalla, el sonido cambió de salida. Se seleccionaron los auriculares y se confirmó el audio en una llamada de prueba».",
+        "rationale": "La nota relaciona el desencadenante observado con el cambio y su comprobación."
+      },
+      {
+        "text": "«Auriculares defectuosos. Se realizó una llamada de prueba».",
+        "rationale": "La evidencia no indica una avería de los auriculares y la nota omite cómo se recuperó el audio."
+      },
+      {
+        "text": "«Se restauró el sonido. Si vuelve a fallar, reiniciar».",
+        "rationale": "Registra el resultado general, pero no indica la solución que permitió reproducirlo."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-19",
+    "set": 3,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "Otro agente seguirá una incidencia intermitente. Las notas del turno incluyen cinco minutos de conversación sobre horarios, una repetición del saludo y una lista de pruebas con sus resultados. ¿Qué información se debe conservar en un resumen operativo?",
+    "options": [
+      {
+        "text": "La transcripción completa, dejando al lector extraer cada prueba.",
+        "rationale": "La evidencia sigue presente, pero cuesta identificar los pasos relevantes para continuar."
+      },
+      {
+        "text": "Una valoración de la actitud de la persona al teléfono.",
+        "rationale": "La valoración no ayuda a comprender ni a reproducir el incidente."
+      },
+      {
+        "text": "Solo la última prueba efectuada y el nombre del agente.",
+        "rationale": "Falta saber qué otras pruebas descartaron causas y cuándo hay que volver a contactar."
+      },
+      {
+        "text": "Los síntomas, las pruebas con sus resultados y la próxima comprobación acordada con el usuario.",
+        "rationale": "La nota da continuidad al diagnóstico y conserva el compromiso pertinente sin ruido conversacional."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-20",
+    "set": 3,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Una aplicación de escaneo funciona con un perfil nuevo en el mismo equipo, con el mismo escáner y con la misma operación. Con el perfil que falla deja colgada la operación. ¿Cuál es la hipótesis más respaldada?",
+    "options": [
+      {
+        "text": "Una configuración o un estado específico del perfil original afecta al escaneo.",
+        "rationale": "Cambiar solo el perfil altera el resultado. Sus ajustes y estado merecen la siguiente comprobación."
+      },
+      {
+        "text": "El escáner dejó de recibir corriente.",
+        "rationale": "El mismo dispositivo completó la operación con un perfil diferente."
+      },
+      {
+        "text": "La instalación de la aplicación falla para todas las cuentas.",
+        "rationale": "La prueba completada desde otra cuenta contradice el alcance general propuesto."
+      },
+      {
+        "text": "El tipo de operación es incompatible con esa estación de trabajo.",
+        "rationale": "La misma estación ejecutó esa operación desde el perfil nuevo."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      },
+      {
+        "label": "Cisco · Recopilación de datos de diagnóstico",
+        "url": "https://www.cisco.com/cisco/web/docs/iam/unified/ipcc601/System_Troubleshooting_Methodology.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-21",
+    "set": 3,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Sospechas que una base USB provoca desconexiones del ratón. Tienes una base idéntica cuyo funcionamiento se comprobó. ¿Qué prueba aísla mejor la variable?",
+    "options": [
+      {
+        "text": "Sustituir la base y el ratón al mismo tiempo, dejando el equipo intacto.",
+        "rationale": "Si el problema desaparece, no sabrás cuál de los dos dispositivos produjo el cambio."
+      },
+      {
+        "text": "Conectar otro ratón distinto directamente al ordenador y cambiar el puerto.",
+        "rationale": "El ratón, la ruta de conexión y el puerto varían a la vez."
+      },
+      {
+        "text": "Cambiar solo la base y repetir el mismo uso con el ratón, el cable y el puerto originales.",
+        "rationale": "La sustitución de un solo elemento permite relacionar el resultado con la base probada."
+      },
+      {
+        "text": "Actualizar los controladores y probar el ratón en otra mesa.",
+        "rationale": "El software y el lugar de trabajo cambian y la base no queda aislada."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      },
+      {
+        "label": "Cisco · Plan de acción y reversión",
+        "url": "https://www.cisco.com/c/en/us/td/docs/wireless/technology/vowlan/troubleshooting/vowlan_troubleshoot.pdf#page=10"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-22",
+    "set": 4,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "En la cola hay tres casos sin primera respuesta. La política ordena, dentro de la misma prioridad, por el vencimiento del plazo de primera respuesta. Son las 11:10 y todos tienen prioridad media. ¿Qué caso debe tomar el siguiente agente?",
+    "options": [
+      {
+        "text": "El que entró a las 09:00 y vence a las 12:00.",
+        "rationale": "Es el más antiguo, pero el criterio establecido es el vencimiento."
+      },
+      {
+        "text": "El que entró a las 10:50 y vence a las 11:50.",
+        "rationale": "Aún dispone de más tiempo que el caso que vence a las 11:20."
+      },
+      {
+        "text": "El que entró a las 10:20 y vence a las 11:20.",
+        "rationale": "De los casos de igual prioridad, este tiene el vencimiento más próximo."
+      },
+      {
+        "text": "El que tiene la descripción más corta, independientemente de cuándo venza.",
+        "rationale": "La longitud de la descripción no forma parte del orden de atención."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-23",
+    "set": 4,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Una mesa de ayuda quiere detectar cierres prematuros. Su informe registra las reaperturas del mismo ticket dentro de siete días. ¿Qué indicador responde directamente a ese objetivo?",
+    "options": [
+      {
+        "text": "Promedio de agentes conectados durante la semana.",
+        "rationale": "Mide capacidad de atención, aunque los casos cerrados nunca volviesen a abrirse."
+      },
+      {
+        "text": "Porcentaje de tickets cerrados que se reabren dentro de siete días.",
+        "rationale": "El numerador recoge los cierres que requirieron retomar el mismo caso en la ventana definida."
+      },
+      {
+        "text": "Volumen total de tickets nuevos de cada categoría.",
+        "rationale": "Cuenta demanda nueva e incluye consultas sin relación con cierres anteriores."
+      },
+      {
+        "text": "Porcentaje de usuarios que reciben acuse automático.",
+        "rationale": "El acuse solo indica que entró una solicitud."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Métricas de atención al usuario",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/contact-center/webex-contact-center/datasheet-c78-742822.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-24",
+    "set": 4,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Una mesa de ayuda debe instalar un periférico para una persona y atender un corte general ya asignado a otra agente. La instalación requiere un reinicio de 20 minutos y la persona solo está disponible mañana a las 11:00. ¿Qué uso del sistema de tickets evita interrumpir su trabajo y olvidar la tarea?",
+    "options": [
+      {
+        "text": "Ejecutar la instalación ahora para reducir el total de casos abiertos.",
+        "rationale": "El reinicio se realizaría cuando la persona no ha ofrecido tiempo para interrumpir su equipo."
+      },
+      {
+        "text": "Dejar el ticket sin asignación en la cola hasta que la persona vuelva a llamar.",
+        "rationale": "Se pierde la responsabilidad y se depende de otra llamada para recordar la ventana."
+      },
+      {
+        "text": "Poner la fecha de hoy como resolución y dejar la tarea en el calendario personal.",
+        "rationale": "El sistema indicaría que el trabajo está hecho aunque todavía sea una acción pendiente."
+      },
+      {
+        "text": "Acordar la intervención de mañana, registrar la ventana y conservar un responsable en el ticket.",
+        "rationale": "El agente respeta el tiempo de la persona y deja una cita visible que se puede seguir."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Gestión de casos y escalado",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-25",
+    "set": 4,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "Un fallo aparece después de intentar tres acciones y desaparece al cerrar sesión. ¿Qué estructura de nota permite reconstruir la secuencia de forma fiable?",
+    "options": [
+      {
+        "text": "Una lista de todas las acciones ordenadas del nombre más corto al más largo.",
+        "rationale": "Ese orden no conserva cuándo se vio el fallo ni tras qué acción cambió."
+      },
+      {
+        "text": "El resultado más reciente al principio y los pasos anteriores sin indicar su orden.",
+        "rationale": "Aunque el estado final es visible, otro agente no podrá reconstruir el desencadenante."
+      },
+      {
+        "text": "Las acciones en orden, con la aparición del error y el resultado inmediatamente posterior a cerrar sesión.",
+        "rationale": "El orden une la prueba con su efecto y distingue el síntoma de la intervención."
+      },
+      {
+        "text": "La causa sospechada como título y el estado de cierre como único detalle.",
+        "rationale": "Una hipótesis y un estado no revelan cómo se obtuvo la conclusión."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco · Recopilación de datos de diagnóstico",
+        "url": "https://www.cisco.com/cisco/web/docs/iam/unified/ipcc601/System_Troubleshooting_Methodology.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-26",
+    "set": 4,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "Una usuaria puede seguir trabajando desde un equipo de préstamo. Su portátil continúa sin arrancar y queda pendiente una revisión física. ¿Qué texto refleja el estado sin dar la reparación por hecha?",
+    "options": [
+      {
+        "text": "«Se entregó un equipo de préstamo. La usuaria pudo retomar el trabajo. El portátil asignado sigue sin arrancar y queda pendiente su revisión».",
+        "rationale": "Distingue la continuidad temporal del trabajo del incidente de hardware que sigue abierto."
+      },
+      {
+        "text": "«Portátil reparado. La usuaria ya está trabajando».",
+        "rationale": "La actividad se recuperó usando otro equipo. El portátil original sigue averiado."
+      },
+      {
+        "text": "«Sustituido el portátil de forma definitiva».",
+        "rationale": "La entrega de un préstamo no establece una sustitución permanente."
+      },
+      {
+        "text": "«Sin solución ni acciones registradas».",
+        "rationale": "Se entregó un préstamo y se comprobó que la usuaria podía trabajar con él."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-27",
+    "set": 4,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Cinco empleados se quedan sin acceso al mismo portal a las 10:00. Dos prueban con otro navegador y obtienen el mismo error. Otros portales funcionan. ¿Qué alcance conviene usar para iniciar la investigación?",
+    "options": [
+      {
+        "text": "Una avería general de la conexión de todos los edificios.",
+        "rationale": "Otros servicios siguen accesibles y la evidencia solo alcanza a los casos descritos."
+      },
+      {
+        "text": "Un fallo compartido de acceso a ese portal, con varios usuarios y navegadores afectados.",
+        "rationale": "El alcance recoge las coincidencias que sí se observaron y orienta hacia dependencias compartidas."
+      },
+      {
+        "text": "Un problema exclusivo del primer navegador probado.",
+        "rationale": "La reproducción desde otro navegador contradice esa limitación."
+      },
+      {
+        "text": "Cinco fallos independientes de hardware en los puestos.",
+        "rationale": "La coincidencia de servicio, síntoma y hora justifica investigar primero una dependencia común."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      },
+      {
+        "label": "Cisco · Recopilación de datos de diagnóstico",
+        "url": "https://www.cisco.com/cisco/web/docs/iam/unified/ipcc601/System_Troubleshooting_Methodology.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-28",
+    "set": 4,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "El portal de reservas falla solo mientras se ejecuta una tarea automática a las 03:00. Un cambio se aplicó al mediodía. ¿Qué resultado permitiría comprobar la hipótesis sobre el fallo original?",
+    "options": [
+      {
+        "text": "El servidor confirmó que la configuración del mediodía se guardó.",
+        "rationale": "Guardar el ajuste confirma su aplicación, pero no reproduce la condición del fallo."
+      },
+      {
+        "text": "El portal responde con rapidez a las 14:00.",
+        "rationale": "A esa hora ya funcionaba antes del cambio."
+      },
+      {
+        "text": "Una segunda persona confirma que puede iniciar sesión a las 15:00.",
+        "rationale": "El inicio de sesión diurno tampoco comprueba el escenario de la tarea automática."
+      },
+      {
+        "text": "El portal admite una reserva de prueba mientras se vuelve a ejecutar la tarea en condiciones representativas.",
+        "rationale": "La prueba combina la operación afectada con la condición que provocaba el fallo."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Plan de acción y reversión",
+        "url": "https://www.cisco.com/c/en/us/td/docs/wireless/technology/vowlan/troubleshooting/vowlan_troubleshoot.pdf#page=10"
+      },
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-29",
+    "set": 5,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "El panel muestra 48 tickets sin resolver. Doce están esperando datos del usuario y 36 están listos para trabajar. Si la jefa dimensiona la guardia con el volumen de trabajo disponible ahora, ¿qué lectura debe usar?",
+    "options": [
+      {
+        "text": "48 tickets listos para trabajarse.",
+        "rationale": "El total de abiertos incluye casos que dependen de la respuesta de otra persona."
+      },
+      {
+        "text": "12 tickets listos para trabajarse.",
+        "rationale": "Doce son los casos bloqueados a la espera de datos."
+      },
+      {
+        "text": "36 tickets listos para trabajarse, con otros 12 abiertos en espera.",
+        "rationale": "El desglose permite dimensionar el trabajo inmediato y mantener visibles los casos que podrían reactivarse."
+      },
+      {
+        "text": "24 tickets listos para trabajarse.",
+        "rationale": "Esta cifra no corresponde a ninguno de los estados indicados en el panel."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-30",
+    "set": 5,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "¿Qué dos condiciones contarían como incumplimiento del SLA descrito? El contrato exige primera respuesta humana en 30 minutos y una actualización al usuario cada dos horas mientras el caso siga abierto. Elige dos.",
+    "options": [
+      {
+        "text": "La persona recibió una respuesta humana a los 15 minutos.",
+        "rationale": "La respuesta humana llegó antes del límite de 30 minutos."
+      },
+      {
+        "text": "Solo hubo un acuse automático durante los primeros 35 minutos.",
+        "rationale": "El acuse no cumple la condición explícita de respuesta humana."
+      },
+      {
+        "text": "El caso abierto recibió actualizaciones cada 90 minutos.",
+        "rationale": "Cada actualización llegó antes de agotar las dos horas."
+      },
+      {
+        "text": "Después de una actualización, pasaron tres horas sin otra mientras el caso seguía abierto.",
+        "rationale": "El intervalo superó el compromiso de dos horas."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Métricas de atención al usuario",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/contact-center/webex-contact-center/datasheet-c78-742822.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-31",
+    "set": 5,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Un caso de licencia y otro de disponibilidad de red llegan por error a la cola de soporte de impresión. ¿Qué propiedad del ticket permite encaminarlos al grupo que tiene conocimientos y permisos para trabajarlos?",
+    "options": [
+      {
+        "text": "Tipo de aviso leído por el usuario.",
+        "rationale": "El formato de notificación influye en la comunicación, pero no identifica el grupo técnico competente."
+      },
+      {
+        "text": "Orden en que se crearon ambos casos.",
+        "rationale": "La antigüedad puede ayudar a ordenar una cola, aunque no determina la especialidad responsable."
+      },
+      {
+        "text": "Categoría o servicio afectado, con la asignación al grupo de soporte correspondiente.",
+        "rationale": "La clasificación permite dirigir el caso al equipo competente para ese servicio."
+      },
+      {
+        "text": "Cantidad de comentarios añadidos al caso.",
+        "rationale": "El volumen de comentarios no distingue entre una incidencia de red y una petición de licencia."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de casos y escalado",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      },
+      {
+        "label": "Cisco · Niveles de gravedad y escalado",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/cisco-severity-and-escalation-guidelines.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-32",
+    "set": 5,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "Llegan dos equipos del mismo modelo a reparación. Uno tiene el puerto de carga averiado y el otro tiene la pantalla rota. ¿Qué dato debes anotar para evitar repetir las pruebas sobre el dispositivo equivocado?",
+    "options": [
+      {
+        "text": "El identificador único de inventario o número de serie de cada equipo asociado a su síntoma.",
+        "rationale": "Es el identificador de cada unidad física y permite asociar sus pruebas al ticket correcto."
+      },
+      {
+        "text": "El modelo comercial que comparten los dos equipos.",
+        "rationale": "El modelo ayuda a buscar documentación, pero no distingue estas dos unidades."
+      },
+      {
+        "text": "El nombre del edificio de trabajo.",
+        "rationale": "La ubicación puede coincidir para ambos dispositivos y después puede cambiar."
+      },
+      {
+        "text": "El nombre del primer agente que recibió los equipos.",
+        "rationale": "El nombre identifica al agente, no cada unidad que va a repararse."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-33",
+    "set": 5,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "La bitácora de un caso contiene cuatro intentos fallidos y una prueba positiva. El agente está preparando su resolución. ¿Qué acción preserva la capacidad de aprender de los fallos anteriores?",
+    "options": [
+      {
+        "text": "Reemplazar el historial por el comando aplicado en la prueba final.",
+        "rationale": "El último cambio queda visible, pero se pierde qué intentos previos no produjeron efecto."
+      },
+      {
+        "text": "Conservar los intentos fallidos con sus resultados y añadir la solución verificada al historial.",
+        "rationale": "Las pruebas descartadas evitan que se repita trabajo y dan contexto al resultado final."
+      },
+      {
+        "text": "Poner los intentos fallidos en una nota privada fuera del sistema de tickets.",
+        "rationale": "La evidencia deja de estar disponible para quienes consulten el caso más adelante."
+      },
+      {
+        "text": "Mover cada intento a un ticket nuevo sin vincularlo al original.",
+        "rationale": "El historial se fragmenta y deja de aportar una visión común del diagnóstico."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco · Recopilación de datos de diagnóstico",
+        "url": "https://www.cisco.com/cisco/web/docs/iam/unified/ipcc601/System_Troubleshooting_Methodology.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-34",
+    "set": 5,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Una cámara falla de forma aleatoria después de una hora de reunión. Con la información disponible no se distingue entre la cámara, la base USB y la aplicación. ¿Qué conviene hacer antes de formular una causa probable?",
+    "options": [
+      {
+        "text": "Comprar una cámara de repuesto porque es el componente que deja de responder.",
+        "rationale": "El síntoma no identifica todavía cuál de los componentes causó la desconexión."
+      },
+      {
+        "text": "Cambiar la cámara, la base y la versión de la aplicación a la vez.",
+        "rationale": "Los cambios simultáneos impiden atribuir el resultado a una causa concreta."
+      },
+      {
+        "text": "Documentar la base USB como causa y probar primero otro modelo.",
+        "rationale": "La causa propuesta se adelanta a los datos disponibles."
+      },
+      {
+        "text": "Recoger la hora de los cortes, el estado del dispositivo y qué ocurre en las demás aplicaciones cuando aparece el fallo.",
+        "rationale": "Esos datos describen el fallo y ayudan a acotar qué componentes pueden estar implicados."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      },
+      {
+        "label": "Cisco · Recopilación de datos de diagnóstico",
+        "url": "https://www.cisco.com/cisco/web/docs/iam/unified/ipcc601/System_Troubleshooting_Methodology.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-35",
+    "set": 5,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Dos hipótesis explican por igual un fallo en el inicio de una aplicación de laboratorio. Una se puede comprobar en un equipo de prueba y la otra exige reiniciar el servidor compartido. Si las dos pruebas son igual de informativas, ¿cuál encaja mejor como primer paso?",
+    "options": [
+      {
+        "text": "Reiniciar el servidor compartido para comprobar primero el componente de mayor tamaño.",
+        "rationale": "La prueba interrumpe a más personas y no aporta más información en este caso."
+      },
+      {
+        "text": "Empezar por la prueba en el equipo de laboratorio porque tiene menor impacto.",
+        "rationale": "Con ambas pruebas equivalentes para el diagnóstico, es preferible aplicar primero la que afecta a menos trabajo."
+      },
+      {
+        "text": "Combinar ambas pruebas para terminar antes.",
+        "rationale": "Cambiar dos condiciones reduce la capacidad de identificar cuál explicó el resultado."
+      },
+      {
+        "text": "Esperar a que surja otro incidente para tomar una decisión.",
+        "rationale": "La evidencia permite ya avanzar con una prueba de bajo impacto."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Plan de acción y reversión",
+        "url": "https://www.cisco.com/c/en/us/td/docs/wireless/technology/vowlan/troubleshooting/vowlan_troubleshoot.pdf#page=10"
+      },
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-36",
+    "set": null,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Una persona escribe que el acceso vuelve a fallar con el mismo error dos horas después de que su ticket se cerrara. La política especifica reabrir el caso original si el mismo síntoma reaparece en menos de 24 horas. ¿Qué debe hacer el agente?",
+    "options": [
+      {
+        "text": "Reabrir el ticket original y anotar la hora, el error y las condiciones de la recurrencia.",
+        "rationale": "La regla se cumple y la investigación conserva las pruebas y cambios que ya documentaba el expediente."
+      },
+      {
+        "text": "Crear un ticket nuevo de instalación sin mencionar el anterior.",
+        "rationale": "El nuevo expediente ocultaría la recurrencia y la investigación previa."
+      },
+      {
+        "text": "Editar la nota de resolución original para eliminar toda referencia a la reparación.",
+        "rationale": "La reparación y su efecto temporal son datos útiles que se perderían al sobrescribir el historial."
+      },
+      {
+        "text": "Esperar a que pase el plazo de 24 horas y abrir un ticket entonces.",
+        "rationale": "La política pide reabrir el caso cuando el síntoma reaparece dentro de la ventana."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Gestión de casos y escalado",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-37",
+    "set": null,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Cuatro casos resueltos consumieron 8, 12, 14 y 26 minutos de trabajo activo. El equipo quiere informar el tiempo medio de trabajo activo por caso. ¿Cuál es el valor?",
+    "options": [
+      {
+        "text": "12 minutos.",
+        "rationale": "Es la duración del segundo caso. El promedio utiliza las cuatro observaciones."
+      },
+      {
+        "text": "14 minutos.",
+        "rationale": "Es la duración del tercer caso, no el promedio del grupo."
+      },
+      {
+        "text": "15 minutos.",
+        "rationale": "Los cuatro tiempos suman 60 minutos. Dividir entre cuatro casos da 15 minutos."
+      },
+      {
+        "text": "60 minutos.",
+        "rationale": "Es el total de trabajo activo de la muestra."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Métricas de atención al usuario",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/contact-center/webex-contact-center/datasheet-c78-742822.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-38",
+    "set": null,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "La cola aumenta con consultas sobre un cambio de nombre del botón de búsqueda. El procedimiento permite responder con una instrucción ya verificada y enlazar el mismo artículo. ¿Qué uso del tiempo soluciona consultas repetidas y conserva el registro de atención?",
+    "options": [
+      {
+        "text": "Responder con un aviso general y cerrar tickets sin comunicarles el enlace.",
+        "rationale": "El cierre no registra que se informara de cómo encontrar el botón a quienes pidieron ayuda."
+      },
+      {
+        "text": "Usar la instrucción verificada en cada caso, registrar lo enviado y seguir el procedimiento de cierre.",
+        "rationale": "Reutilizar la orientación reduce trabajo repetido y cada ticket conserva la respuesta que recibió."
+      },
+      {
+        "text": "Redactar una explicación completamente distinta para cada ticket.",
+        "rationale": "Se repite trabajo sin aportar información diferente sobre la misma consulta."
+      },
+      {
+        "text": "Escalar todos los tickets al equipo de desarrollo para que redacte cada respuesta.",
+        "rationale": "Ya existe una instrucción validada que primer nivel puede comunicar."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Gestión de casos y escalado",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-39",
+    "set": null,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "Durante el traspaso de turno se utilizaron notas como «eso ya lo hice» y «la otra ventana sigue igual». ¿Qué ajuste de redacción permite actuar sin haber oído la llamada?",
+    "options": [
+      {
+        "text": "Conservar las frases literalmente y añadir el nombre de quien habló.",
+        "rationale": "El autor de la frase seguiría siendo conocido, pero las referencias continúan siendo ambiguas."
+      },
+      {
+        "text": "Usar las mismas frases y escribirlas en negrita.",
+        "rationale": "El formato las destaca sin indicar a qué acciones o ventanas se refieren."
+      },
+      {
+        "text": "Poner solo el nombre de la aplicación en el encabezado.",
+        "rationale": "El nombre ayuda a situar la nota, pero no aclara qué se hizo ni qué siguió fallando."
+      },
+      {
+        "text": "Nombrar la acción y la ventana concretas, y asociar cada una a su resultado observado.",
+        "rationale": "Los referentes explícitos permiten que otro agente repita un paso o compruebe su efecto."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-40",
+    "set": null,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "En una llamada la usuaria comenta que estará disponible por teléfono de 09:00 a 11:00 y pide evitar el correo durante la reparación porque se queda sin acceso. ¿Qué información debe quedar para el siguiente contacto?",
+    "options": [
+      {
+        "text": "El asunto de la reunión que tenía esa mañana.",
+        "rationale": "El motivo de su agenda no es necesario para contactar con ella."
+      },
+      {
+        "text": "La franja disponible y el canal de contacto acordado.",
+        "rationale": "El siguiente agente puede continuar sin intentar usar el canal que estará inaccesible."
+      },
+      {
+        "text": "Solo la fecha en que entró el ticket.",
+        "rationale": "La fecha de apertura no indica cuándo ni por dónde puede recibir una respuesta."
+      },
+      {
+        "text": "El correo principal como canal fijo, porque así se abrió el caso.",
+        "rationale": "El canal inicial no es adecuado durante el periodo que comunicó la usuaria."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco · Registro de casos y adjuntos",
+        "url": "https://www.cisco.com/c/en/us/support/docs/cx/cx-cloud/cx220971-support-case-management-case-creation-gu.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-41",
+    "set": null,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Una persona dice «se ha caído el sistema». Antes de investigar una causa, ¿qué pregunta ayuda más a definir el problema desde su experiencia?",
+    "options": [
+      {
+        "text": "¿Crees que el servidor perdió su configuración?",
+        "rationale": "La pregunta introduce una causa antes de identificar los síntomas."
+      },
+      {
+        "text": "¿Puedo reinstalar la aplicación ahora?",
+        "rationale": "Propone una intervención sin saber aún qué acción falla."
+      },
+      {
+        "text": "¿Confirmas que es culpa de la actualización?",
+        "rationale": "La pregunta presupone una causa que todavía no se ha investigado."
+      },
+      {
+        "text": "¿Qué estabas intentando hacer y qué viste en la pantalla en lugar del resultado esperado?",
+        "rationale": "La pregunta obtiene la operación, el resultado observado y una base para delimitar el incidente."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      },
+      {
+        "label": "Cisco · Recopilación de datos de diagnóstico",
+        "url": "https://www.cisco.com/cisco/web/docs/iam/unified/ipcc601/System_Troubleshooting_Methodology.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-support-42",
+    "set": null,
+    "domain": "support",
+    "skill": "1.3",
+    "prompt": "Una aplicación deja de responder si se importa un archivo de más de 10 MB. En tres pruebas, los archivos de 9 MB se importan y los de 11 MB fallan. ¿Qué hipótesis merece la siguiente comprobación?",
+    "options": [
+      {
+        "text": "El usuario tiene permisos de solo lectura para cualquier importación.",
+        "rationale": "Los archivos de 9 MB se importaron desde la misma cuenta."
+      },
+      {
+        "text": "Existe un límite de tamaño o una condición asociada al tamaño del archivo.",
+        "rationale": "El resultado cambia al cruzar el intervalo de tamaños. Revisar la configuración o precisar el umbral pondría la hipótesis a prueba."
+      },
+      {
+        "text": "La aplicación se cierra con todos los archivos del formato probado.",
+        "rationale": "La importación funcionó con los archivos más pequeños."
+      },
+      {
+        "text": "El equipo carece de conexión mientras dura cualquier importación.",
+        "rationale": "Los éxitos observados impiden sostener una pérdida universal de conexión."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/pgw/7/maintenance/guide/OMTS_Ch4.html"
+      },
+      {
+        "label": "Cisco · Recopilación de datos de diagnóstico",
+        "url": "https://www.cisco.com/cisco/web/docs/iam/unified/ipcc601/System_Troubleshooting_Methodology.html"
+      }
+    ]
+  }
+]

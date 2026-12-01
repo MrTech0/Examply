@@ -1,6 +1,9 @@
 # Examply
 
-Aplicación web para preparar el AZ-900 con práctica de 50 preguntas y cinco simulacros de 45 minutos. Los dos modos usan un banco compartido de 250 preguntas originales con explicaciones respaldadas por Microsoft Learn. El intento activo y los simulacros completados se guardan en el navegador.
+Aplicación web para preparar exámenes de certificación tecnológica mediante prácticas y simulacros. El catálogo se organiza por área de estudio, proveedor y examen. El intento activo y los simulacros completados se guardan en el navegador.
+
+- **Cloud → Microsoft → AZ-900** ofrece prácticas de 50 preguntas y cinco simulacros de 45 minutos. Los dos modos usan un banco compartido de 250 preguntas originales con explicaciones respaldadas por Microsoft Learn.
+- **Redes → Cisco → CCST IT Support (100-140)** ofrece cinco simulacros de 50 preguntas y 50 minutos, con otras 50 preguntas para práctica sin límite de tiempo. El reparto por dominio lo define Examply sobre el [temario de Cisco](https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics).
 
 ## Ejecutar en local
 
@@ -24,14 +27,16 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-Oxlint comprueba reglas de corrección y de hooks de React. `pnpm test` comprueba el motor y el catálogo del AZ-900. `pnpm build` valida los tipos y el catálogo y genera `dist/`. Las pruebas Playwright recorren la interfaz en Chromium. Para usar Chrome ya instalado, configura `EXAMPLY_BROWSER_CHANNEL=chrome` en tu entorno.
+Oxlint comprueba reglas de corrección y de hooks de React. `pnpm test` comprueba el motor y los bancos de preguntas. `pnpm build` valida los tipos y el catálogo y genera `dist/`. Las pruebas Playwright recorren la interfaz en Chromium. Para usar Chrome ya instalado, configura `EXAMPLY_BROWSER_CHANNEL=chrome` en tu entorno.
 
 `pnpm fmt` aplica el formato de Oxfmt a TypeScript, TSX y CSS en `src/`, incluido el orden de las clases de Tailwind en `className`. `pnpm fmt:check` comprueba el formato igual que GitHub Actions.
 
 ## Mantener el proyecto
 
 - `src/exam` contiene las reglas del intento y el adaptador de almacenamiento local.
+- `src/content/study-catalog.ts` define las áreas, los proveedores y los exámenes que aparecen en la navegación.
 - `src/content/az-900` contiene la configuración y el banco, organizado por dominio. Cada simulacro contiene 14 preguntas de nube, 19 de arquitectura y servicios y 17 de administración y gobernanza.
+- `src/content/ccst-it-support` contiene los bancos del CCST IT Support. Los conjuntos numerados identifican los simulacros y las preguntas con `set: null` pertenecen a práctica. Cada uno de los seis conjuntos cubre los 21 objetivos del temario.
 - `src/components` contiene la interfaz de Examply. Sus controles compartidos se incorporaron con shadcn/ui 4.23.1. El tema de Tailwind CSS está en `src/index.css`.
 - Las versiones directas están fijadas en `package.json` y `pnpm install --frozen-lockfile` reproduce las versiones de `pnpm-lock.yaml`.
 

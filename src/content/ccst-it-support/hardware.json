@@ -1,0 +1,2290 @@
+[
+  {
+    "id": "ccst-hardware-01",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "Vas a abrir una torre de escritorio apagada para sustituir su memoria. Sigue conectada a la regleta y el modelo no permite sustituir memoria con alimentación. ¿Qué debes hacer antes de abrirla?",
+    "options": [
+      {
+        "text": "Ponerte la pulsera ESD y abrir la torre con la regleta encendida.",
+        "rationale": "La pulsera protege los componentes contra la estática. La alimentación del equipo sigue conectada."
+      },
+      {
+        "text": "Usar la opción Suspender y esperar a que el ventilador se detenga.",
+        "rationale": "La suspensión mantiene circuitos alimentados y no permite abrir el equipo con seguridad."
+      },
+      {
+        "text": "Desconectar el cable de alimentación y usar la protección ESD indicada para el puesto.",
+        "rationale": "La desconexión aísla la alimentación antes de tocar componentes internos. La protección ESD evita dañar la memoria al manipularla."
+      },
+      {
+        "text": "Apagar el monitor y retirar el cable de vídeo.",
+        "rationale": "Eso aísla el monitor, pero la torre continúa conectada a la regleta."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad eléctrica y protección ESD",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/2900/hardware/installation/guide/Hardware_Installation_Guide/Preinstall.html"
+      },
+      {
+        "label": "Cisco · Prevención de descargas electrostáticas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/hardware/installation/guide/b-ncs540-hig/b-ncs540-hig_chapter_0110.pdf#page=8"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-02",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "Una tarjeta de repuesto llega en bolsa antiestática. La instalación se hará esta tarde. ¿Cómo la dejas preparada?",
+    "options": [
+      {
+        "text": "Conservarla en su bolsa protectora y sacarla en el puesto con protección ESD justo antes de instalarla.",
+        "rationale": "La bolsa protege la tarjeta durante la espera y el puesto apropiado reduce el riesgo al manipularla."
+      },
+      {
+        "text": "Apoyarla sobre la parte exterior de la bolsa abierta durante varias horas.",
+        "rationale": "La protección prevista para el almacenamiento se obtiene con la tarjeta dentro de la bolsa."
+      },
+      {
+        "text": "Envolverla en plástico de burbujas común para que no se mueva.",
+        "rationale": "Ese embalaje puede generar carga electrostática si no está diseñado para componentes electrónicos."
+      },
+      {
+        "text": "Dejarla sobre el cartón de la caja para evitar que toque la mesa metálica.",
+        "rationale": "El cartón común no sustituye al embalaje diseñado para protegerla de descargas."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Precauciones con componentes y baterías",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+      },
+      {
+        "label": "Cisco · Prevención de descargas electrostáticas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/hardware/installation/guide/b-ncs540-hig/b-ncs540-hig_chapter_0110.pdf#page=8"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-03",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "Una estación Windows se reinició durante la noche. Ahora funciona y tienes la hora aproximada del reinicio. ¿Qué herramienta integrada permite buscar eventos de sistema alrededor de esa hora?",
+    "options": [
+      {
+        "text": "Administrador de dispositivos.",
+        "rationale": "Enumera hardware y su estado actual, aunque no sustituye al registro cronológico de Windows."
+      },
+      {
+        "text": "Información del sistema.",
+        "rationale": "Resume el equipo y su configuración. La investigación requiere eventos históricos."
+      },
+      {
+        "text": "Visor de eventos, en el registro Sistema.",
+        "rationale": "Permite filtrar por hora y consultar eventos registrados por componentes del sistema alrededor del reinicio."
+      },
+      {
+        "text": "Administrador de tareas, en Rendimiento.",
+        "rationale": "Muestra actividad de recursos y no conserva en esa vista el historial del registro Sistema."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Obtención de registros con el Visor de eventos",
+        "url": "https://www.cisco.com/c/en/us/support/docs/customer-collaboration/unified-contact-center-enterprise/212469-tech-note-on-collection-of-windows-serve.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-04",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "Soporte necesita el modelo del Mac, el tipo de chip o procesador y la versión de macOS. ¿Qué vista debe abrir el usuario para reunir esos datos rápidamente?",
+    "options": [
+      {
+        "text": "Monitor de Actividad, en CPU.",
+        "rationale": "Muestra la actividad de procesos y CPU, pero no reúne los tres identificadores del Mac."
+      },
+      {
+        "text": "Menú Apple, Acerca de este Mac.",
+        "rationale": "La vista muestra el modelo, el chip o procesador y la versión de macOS del equipo."
+      },
+      {
+        "text": "Consola, en informes de diagnóstico.",
+        "rationale": "Los informes sirven para investigar eventos. La vista principal no está pensada como resumen del equipo."
+      },
+      {
+        "text": "Terminal, con ifconfig.",
+        "rationale": "El comando enumera interfaces de red y sus datos, no el modelo, el chip y la versión del sistema."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Consulta del procesador en Acerca de este Mac",
+        "url": "https://help.webex.com/en-us/article/krgc3ab"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-05",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "Un portátil carga por USB-C, pero su ficha indica que el puerto no admite salida de vídeo. Quieres conectarlo a un monitor que recibe DisplayPort en modo alternativo por USB-C. ¿Qué limita la conexión directa?",
+    "options": [
+      {
+        "text": "La pantalla necesita que el cable también admita carga rápida.",
+        "rationale": "La capacidad de carga no añade salida de vídeo al portátil."
+      },
+      {
+        "text": "Hay que elegir un cable USB-C con conectores de orientación fija.",
+        "rationale": "El conector USB-C es reversible y su orientación no añade un protocolo de vídeo."
+      },
+      {
+        "text": "Cambiar el puerto USB-C del monitor a modo de transferencia de archivos resuelve el problema.",
+        "rationale": "La transferencia de archivos no sustituye la salida de vídeo que necesita la pantalla."
+      },
+      {
+        "text": "Al portátil le falta el modo de salida de vídeo que espera el monitor.",
+        "rationale": "Los conectores pueden encajar, pero la fuente debe poder enviar vídeo con la modalidad compatible."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Tipos y capacidades de cables USB-C",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/collaboration-peripherals/usb-c-cables-ds.html"
+      },
+      {
+        "label": "Cisco · Especificaciones de vídeo y USB del Cisco Desk",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/webex-desk-series/webex-desk-ds.pdf#page=8"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-06",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "En un equipo de laboratorio hay dos tomas con forma RJ-45. Una dice LAN y la otra CONSOLE. El manual define CONSOLE como interfaz serie. ¿A cuál va el cable Ethernet del puesto para obtener conectividad de red?",
+    "options": [
+      {
+        "text": "CONSOLE, porque tiene la misma forma que LAN.",
+        "rationale": "El conector físico puede coincidir, pero el puerto serie no negocia un enlace Ethernet."
+      },
+      {
+        "text": "LAN, porque su función es Ethernet.",
+        "rationale": "La etiqueta y la documentación identifican el puerto adecuado para la conexión de red."
+      },
+      {
+        "text": "Cualquiera. El adaptador de red del PC cambiará al modo serie si hace falta.",
+        "rationale": "El adaptador no convierte una conexión serie en Ethernet por detectar el conector."
+      },
+      {
+        "text": "CONSOLE, si el cable Ethernet tiene blindaje.",
+        "rationale": "El blindaje ayuda contra interferencias, pero no cambia la señal ni la función del puerto."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cables y puertos de consola serie",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/1100/hardware/installation/guide/b-cisco-1100-series-hig/preparing_for_router_installation.html"
+      },
+      {
+        "label": "Cisco · Cableado Ethernet y de consola RJ-45",
+        "url": "https://www.cisco.com/c/en/us/support/docs/routers/7000-series-routers/12223-14.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-07",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "Un sobremesa admite únicamente DDR4 DIMM. El almacén ofrece un módulo DDR5 DIMM de la misma capacidad. ¿Qué debe hacer el técnico?",
+    "options": [
+      {
+        "text": "Instalar el DDR5 y bajar su frecuencia en la configuración de arranque.",
+        "rationale": "La frecuencia no modifica la interfaz física y eléctrica de la memoria."
+      },
+      {
+        "text": "Solicitar un DDR4 DIMM compatible con las especificaciones de la placa.",
+        "rationale": "La generación compatible debe coincidir y también deben comprobarse los requisitos del modelo."
+      },
+      {
+        "text": "Instalar el DDR5 si el equipo tiene una ranura DIMM sin ocupar.",
+        "rationale": "Una ranura libre no convierte el módulo de otra generación en un componente compatible."
+      },
+      {
+        "text": "Usar ambos tipos porque cada ranura controla su generación automáticamente.",
+        "rationale": "Las ranuras de esta placa están especificadas para DDR4. La capacidad del módulo no altera ese requisito."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Reglas de instalación y compatibilidad de DIMM",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c220m8/install/b-cisco-ucs-c220-m8-install/m-servicing.html"
+      },
+      {
+        "label": "Cisco · Instalación de módulos DIMM y ranuras",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/c8300-ucpe/c8300-ucpe-hig/m-installing-and-upgrading.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-08",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "Un ordenador compacto tiene una ranura M.2 que el manual declara exclusivamente SATA. ¿Qué unidad interna cumple ese requisito?",
+    "options": [
+      {
+        "text": "Una unidad NVMe M.2 del mismo largo.",
+        "rationale": "La longitud coincide, pero la ranura no ofrece la interfaz que requiere una unidad NVMe."
+      },
+      {
+        "text": "Un SSD M.2 SATA de una longitud admitida por esa ranura.",
+        "rationale": "Coinciden el formato, la longitud y la interfaz que especifica el equipo."
+      },
+      {
+        "text": "Un SSD SATA de 2,5 pulgadas conectado directamente a la ranura M.2.",
+        "rationale": "Comparte la interfaz SATA, pero el conector y el formato de 2,5 pulgadas son distintos."
+      },
+      {
+        "text": "Cualquier SSD que tenga M.2 impreso en la etiqueta.",
+        "rationale": "M.2 describe el formato físico. La unidad puede usar SATA o PCIe con NVMe y hay que verificar cuál admite la ranura."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Sustitución de SSD M.2 SATA y NVMe",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/x/hw/x410c-m8/install/b-cisco-ucs-x410c-m8-install.pdf#page=53"
+      },
+      {
+        "label": "Cisco · Componentes internos y ranuras de expansión",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/C480M5/install/C480M5/C480M5_chapter_01.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-09",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "En una mesa recién montada, una torre no enciende y no se ilumina ningún indicador. No hay daños ni olor a quemado. ¿Qué revisión inicial resulta más adecuada?",
+    "options": [
+      {
+        "text": "Reinstalar Windows con una memoria USB.",
+        "rationale": "La reinstalación exige que el equipo reciba alimentación y pueda arrancar."
+      },
+      {
+        "text": "Sustituir la placa base inmediatamente.",
+        "rationale": "El síntoma también puede deberse a un elemento externo que se comprueba sin abrir el equipo."
+      },
+      {
+        "text": "Actualizar el firmware con el dispositivo apagado.",
+        "rationale": "El síntoma todavía apunta a la cadena de alimentación. Así no se ha establecido que el firmware sea la causa."
+      },
+      {
+        "text": "Comprobar la toma, la regleta, el cable de alimentación conectado en ambos extremos y el interruptor de la fuente si existe.",
+        "rationale": "La cadena de alimentación externa puede verificarse antes de sospechar una avería interna."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Diagnóstico de alimentación y arranque",
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1903.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-10",
+    "set": 1,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Windows lista una webcam recién conectada, pero una aplicación no puede usarla. En el Administrador de dispositivos aparece una advertencia junto a la webcam. ¿Qué dato debes recoger primero para distinguir un problema de controlador de otros fallos del dispositivo?",
+    "options": [
+      {
+        "text": "El porcentaje de CPU que utiliza la aplicación.",
+        "rationale": "La actividad de CPU no explica el motivo de la advertencia del dispositivo."
+      },
+      {
+        "text": "El texto y el código del campo Estado del dispositivo en sus propiedades.",
+        "rationale": "El estado aporta el motivo que Windows registró y orienta la siguiente comprobación."
+      },
+      {
+        "text": "El espacio libre del volumen donde se instaló Windows.",
+        "rationale": "Puede ser pertinente para una instalación, pero no identifica el aviso asociado a la cámara."
+      },
+      {
+        "text": "El tiempo que tarda el equipo en entrar en suspensión.",
+        "rationale": "Este dato no permite interpretar el diagnóstico que muestra Windows para el dispositivo."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Controladores de hardware en Windows",
+        "url": "https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/ucs-manager/116349-technote-product-00.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-11",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "El cable de corriente de un puesto sin uso tiene el aislamiento cortado cerca del enchufe y se ve metal. ¿Qué acción corresponde?",
+    "options": [
+      {
+        "text": "Enchufarlo un momento para saber si todavía suministra corriente.",
+        "rationale": "La prueba energiza un cable cuyo conductor está expuesto."
+      },
+      {
+        "text": "Conectarlo a una regleta con protección contra sobretensiones durante la jornada.",
+        "rationale": "La regleta no repara el aislamiento ni protege a quien toque el metal expuesto."
+      },
+      {
+        "text": "Cubrir el corte y dejar el cable como repuesto de emergencia.",
+        "rationale": "El daño sigue presente y el repuesto podría volver a energizarse en condiciones inseguras."
+      },
+      {
+        "text": "Apartarlo de servicio, identificarlo como dañado y sustituirlo por un cable adecuado para el equipo.",
+        "rationale": "Así se impide que alguien energice el cable dañado por error y se mantiene la compatibilidad eléctrica."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Riesgos eléctricos y preparación del puesto",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/install/encs-hig/CSX-HIG_chapter_010.pdf#page=2"
+      },
+      {
+        "label": "Cisco · Cables de alimentación, adaptadores y baterías",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/routers/access/4400/hardware/Safety_Warnings/RCSI-0370-book.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-12",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "De la fuente interna del PC sale humo mientras sigue conectada. La alarma y el procedimiento del centro están disponibles. ¿Qué actuación da prioridad a la seguridad de las personas?",
+    "options": [
+      {
+        "text": "Desmontar el lateral del equipo para identificar qué componente humea.",
+        "rationale": "Abrir un equipo energizado y con humo aumenta la exposición al peligro."
+      },
+      {
+        "text": "Alejarse, activar el protocolo de emergencia y cortar la alimentación solo si puede hacerse desde un punto seguro.",
+        "rationale": "Evita acercarse al equipo humeante y permite aislar su alimentación de forma segura."
+      },
+      {
+        "text": "Cerrar la aplicación en pantalla antes de pedir ayuda.",
+        "rationale": "Continuar utilizando el equipo retrasa la respuesta a un posible incendio."
+      },
+      {
+        "text": "Mover la torre sujetándola por el chasis y dejarla junto a una puerta.",
+        "rationale": "El traslado obliga a manipular un equipo en estado peligroso y puede exponer a otras personas."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Riesgos eléctricos y preparación del puesto",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/install/encs-hig/CSX-HIG_chapter_010.pdf#page=2"
+      },
+      {
+        "label": "Cisco · Seguridad eléctrica y protección ESD",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/2900/hardware/installation/guide/Hardware_Installation_Guide/Preinstall.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-13",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "Un portátil Windows se ralentiza al abrir una máquina virtual. Quieres ver de inmediato si la memoria, la CPU o el disco quedan cerca del máximo durante la apertura. ¿Qué vista debes usar?",
+    "options": [
+      {
+        "text": "Administrador de tareas, en Rendimiento.",
+        "rationale": "Los gráficos de uso actual permiten comparar los recursos mientras se reproduce la lentitud."
+      },
+      {
+        "text": "Información del sistema, en Resumen del sistema.",
+        "rationale": "Sirve para conocer el hardware y la configuración, pero no ofrece esos gráficos de utilización en directo."
+      },
+      {
+        "text": "Visor de eventos, en el registro Seguridad.",
+        "rationale": "Ese registro recoge eventos de seguridad, no la carga en tiempo real de los recursos indicados."
+      },
+      {
+        "text": "Administrador de dispositivos, en la categoría Procesadores.",
+        "rationale": "Identifica el hardware y su controlador. No indica el uso relativo del disco, la RAM y la CPU."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Pestañas del Administrador de tareas de Windows",
+        "url": "https://www.cisco.com/en/US/docs/interoperability_systems/c_ipics/101/pmc/user/guide/ippmctrb.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-14",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "Soporte necesita adjuntar el contenido textual de un registro que ya está abierto en Consola de macOS. El registro solicitado recoge eventos del sistema y la política autoriza compartirlo. ¿Qué paso conserva su contenido para analizarlo?",
+    "options": [
+      {
+        "text": "Copiar a la nota solo el nombre del archivo que muestra Consola.",
+        "rationale": "El nombre identifica el registro, pero el siguiente técnico sigue sin tener sus eventos."
+      },
+      {
+        "text": "Adjuntar el resumen de hardware generado desde Acerca de este Mac.",
+        "rationale": "El resumen describe el equipo, pero no contiene las entradas del registro solicitado."
+      },
+      {
+        "text": "Copiar el contenido del registro desde Consola a un archivo de texto, guardarlo y adjuntarlo al ticket.",
+        "rationale": "El archivo conserva los mensajes y las marcas de tiempo para que soporte pueda buscar y comparar eventos."
+      },
+      {
+        "text": "Enviar una captura de la primera línea y omitir el resto de los mensajes.",
+        "rationale": "Una sola línea no conserva la secuencia completa que se solicitó para diagnosticar el problema."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Registros de macOS en Consola",
+        "url": "https://www.cisco.com/c/en/us/support/docs/security/umbrella/225348-export-system-and-application-logs-for.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-15",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "Una estación y una pantalla de la sala tienen HDMI, USB-A y Ethernet. La pantalla debe reproducir imagen y audio de una presentación mediante un solo cable, sin adaptadores. ¿Qué puerto debes conectar entre ambos?",
+    "options": [
+      {
+        "text": "HDMI.",
+        "rationale": "HDMI admite transportar señal digital de vídeo y audio por el mismo cable cuando ambos equipos lo admiten."
+      },
+      {
+        "text": "Ethernet.",
+        "rationale": "La toma RJ-45 que se describe es de red. Una conexión directa no presenta la imagen y el audio como una entrada HDMI."
+      },
+      {
+        "text": "USB-A de los dos equipos.",
+        "rationale": "La coincidencia del conector de periféricos no establece una ruta de vídeo y audio entre estos equipos."
+      },
+      {
+        "text": "Cualquiera de los puertos, siempre que ambos extremos coincidan.",
+        "rationale": "Además del conector, deben coincidir la función de la salida y los formatos aceptados por la entrada."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Puertos de vídeo y USB de la serie Desk",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-1015/desk-room-board-administration-guide-roomos-1015.pdf#page=312"
+      },
+      {
+        "label": "Cisco · Conexiones de vídeo HDMI y DVI",
+        "url": "https://www.cisco.com/c/en/us/td/docs/Sports_Entertainment/cisco-vision/dynamic-signage-director/design-guides/cv-deploy-guide-dmps/6-0/cv-dsd-deploy-guide-dmp-6-0/module-dmp-series2-3-get-start.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-16",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "Un equipo de diagnóstico tiene un puerto de datos micro USB tipo B y el portátil solo ofrece USB-A. La documentación exige además que el cable transmita datos. ¿Qué cable corresponde?",
+    "options": [
+      {
+        "text": "USB-C a USB-C con capacidad de vídeo.",
+        "rationale": "Ninguno de los dos conectores coincide con los puertos descritos."
+      },
+      {
+        "text": "Un cable USB-A a micro USB tipo B diseñado solo para carga.",
+        "rationale": "Los conectores encajan, pero ese cable carece de la conexión de datos requerida."
+      },
+      {
+        "text": "Un cable de datos USB-A a micro USB tipo B.",
+        "rationale": "El cable coincide con los dos conectores y transporta los datos necesarios."
+      },
+      {
+        "text": "USB-A a USB-B de tamaño completo.",
+        "rationale": "El extremo USB-B de tamaño completo no entra en una toma micro USB tipo B."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cables y puertos de consola serie",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/1100/hardware/installation/guide/b-cisco-1100-series-hig/preparing_for_router_installation.html"
+      },
+      {
+        "label": "Cisco · Puertos de vídeo y USB de la serie Desk",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-1015/desk-room-board-administration-guide-roomos-1015.pdf#page=312"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-17",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "En una reparación se sospecha de la CPU, situada bajo el disipador. Antes de pedir un modelo de CPU de reemplazo, ¿qué información determina si esa placa podrá usarlo?",
+    "options": [
+      {
+        "text": "La lista de procesadores admitidos para el modelo y revisión de placa, con zócalo y requisitos de firmware.",
+        "rationale": "La compatibilidad depende de la interfaz física y del soporte que especifica el fabricante, incluida la versión de firmware cuando corresponda."
+      },
+      {
+        "text": "La cantidad de RAM instalada y la resolución máxima del monitor.",
+        "rationale": "Esos datos describen el sistema, pero no identifican los procesadores que admite la placa."
+      },
+      {
+        "text": "La frecuencia anunciada y el nombre comercial de la familia.",
+        "rationale": "Procesadores de frecuencia o familia similares pueden tener un zócalo o requisitos distintos."
+      },
+      {
+        "text": "El tamaño de la caja y el tipo de cable de vídeo.",
+        "rationale": "Esos datos pueden importar para otros componentes, pero no identifican el soporte de CPU."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Compatibilidad y sustitución del procesador",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/hw/blade-servers/B200M4/m_servicing_a_blade_server.html"
+      },
+      {
+        "label": "Cisco · Componentes internos y ranuras de expansión",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/C480M5/install/C480M5/C480M5_chapter_01.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-18",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "Un equipo va a retirarse y su unidad todavía contiene documentos internos. El gestor autorizado acepta equipos y existe un procedimiento corporativo de saneamiento. ¿Qué paso corresponde?",
+    "options": [
+      {
+        "text": "Borrar los accesos directos del escritorio antes de entregar el equipo.",
+        "rationale": "Los accesos directos no son los documentos y sus datos seguirían en la unidad."
+      },
+      {
+        "text": "Entregar el equipo al reciclaje general en cuanto se quite su etiqueta de inventario.",
+        "rationale": "La etiqueta no sanea el almacenamiento y el reciclaje general no garantiza el tratamiento acordado."
+      },
+      {
+        "text": "Mantener el SSD en el equipo y crear otro perfil local vacío.",
+        "rationale": "Un perfil vacío no elimina los bloques de datos de perfiles previos de la unidad."
+      },
+      {
+        "text": "Aplicar o coordinar el saneamiento o la destrucción autorizada del medio y tramitar la retirada mediante el gestor aprobado.",
+        "rationale": "Se protegen los datos de la unidad y se mantiene el control sobre la retirada de los materiales."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Reutilización y retirada segura de equipos",
+        "url": "https://www.cisco.com/c/en/us/about/takeback-and-reuse/takeback-reuse-faq.html"
+      },
+      {
+        "label": "Cisco · Separación de baterías y reciclaje de equipos",
+        "url": "https://www.cisco.com/c/en/us/about/takeback-and-reuse/product-recycling/steps.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-19",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "El paquete de firmware adecuado para el modelo ya se verificó y la actualización está aprobada. ¿Qué dos precauciones debes tomar durante la intervención? Elige dos.",
+    "options": [
+      {
+        "text": "Reservar una ventana que contemple el posible reinicio y pedir a la persona que guarde su trabajo.",
+        "rationale": "La activación del firmware puede reiniciar el equipo y cortar el trabajo en curso."
+      },
+      {
+        "text": "Mantener en ejecución las aplicaciones durante el reinicio previsto para validar su estado.",
+        "rationale": "El reinicio interrumpe los procesos abiertos y puede hacer que se pierdan cambios sin guardar."
+      },
+      {
+        "text": "Asegurar alimentación estable y esperar a que el proceso termine antes de apagar o desconectar.",
+        "rationale": "Una interrupción durante la escritura puede dejar al dispositivo sin un firmware válido para arrancar."
+      },
+      {
+        "text": "Apagar si el progreso queda varios minutos en el mismo porcentaje.",
+        "rationale": "El proceso puede seguir escribiendo aunque el indicador tarde en avanzar. Interrumpirlo añade riesgo."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Precauciones para actualizar el firmware",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/cpld/isr4400_hwfp.pdf#page=2"
+      },
+      {
+        "label": "Cisco · Efectos de una actualización del firmware",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/sw/firmware-mgmt/gui/2-5/b_GUI_Firmware_Management_25/b_GUI_Firmware_Management_25_chapter_01000.pdf#page=5"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-20",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Una aplicación requiere 16 GB de RAM y 25 GB de espacio libre. El equipo tiene 8 GB de RAM y 90 GB libres. Cumple con procesador, GPU y sistema operativo. ¿Qué requisito impide autorizar la instalación?",
+    "options": [
+      {
+        "text": "Disco insuficiente para el instalador.",
+        "rationale": "Los 90 GB libres superan los 25 GB requeridos."
+      },
+      {
+        "text": "Procesador con arquitectura incorrecta.",
+        "rationale": "La arquitectura del procesador cumple según el inventario facilitado."
+      },
+      {
+        "text": "Versión no válida de Windows.",
+        "rationale": "La versión del sistema operativo cumple según los datos facilitados."
+      },
+      {
+        "text": "Memoria RAM instalada por debajo del mínimo.",
+        "rationale": "El equipo tiene 8 GB frente a los 16 GB requeridos. El espacio libre de disco mide un recurso diferente."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Requisitos del sistema para una aplicación",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/unified-communications/webex-broadworks/datasheet-c78-743959.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-21",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "Una técnica lleva un anillo metálico y va a mover una torre a una mesa despejada antes de desmontarla. ¿Qué preparación reduce el riesgo tanto para ella como para el equipo?",
+    "options": [
+      {
+        "text": "Apoyar la torre en un taburete cercano, manteniendo el anillo porque el equipo está apagado.",
+        "rationale": "El taburete puede resultar inestable y el anillo es un objeto conductor que puede engancharse."
+      },
+      {
+        "text": "Quitar solo el anillo y mover la torre dejando conectados los cables traseros.",
+        "rationale": "Los cables conectados pueden tirar del equipo, caer o sufrir daños durante el traslado."
+      },
+      {
+        "text": "Apagar y desconectar los cables, retirar la joyería conductora y preparar una superficie estable con espacio suficiente.",
+        "rationale": "La preparación elimina cables que pueden tirar del equipo y reduce el riesgo de contacto y de caída."
+      },
+      {
+        "text": "Llevar la torre entre dos personas sin despejar el trayecto ni la superficie.",
+        "rationale": "La ayuda al levantarla no elimina los obstáculos ni prepara una superficie estable."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad eléctrica y protección ESD",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/2900/hardware/installation/guide/Hardware_Installation_Guide/Preinstall.html"
+      },
+      {
+        "label": "Cisco · Prevención de descargas electrostáticas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/hardware/installation/guide/b-ncs540-hig/b-ncs540-hig_chapter_0110.pdf#page=8"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-22",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "Un aprendiz asegura que no dañó una placa porque no sintió ninguna chispa al tocarla. ¿Por qué debe seguir usando protección ESD en el banco?",
+    "options": [
+      {
+        "text": "Una descarga demasiado pequeña para percibirla puede dañar la electrónica o provocar fallos intermitentes.",
+        "rationale": "Los componentes sensibles pueden degradarse incluso si la persona no percibe la descarga."
+      },
+      {
+        "text": "La protección ESD sirve para aumentar el voltaje de prueba de la placa.",
+        "rationale": "El objetivo es disipar carga acumulada de forma segura, no aumentar el voltaje aplicado."
+      },
+      {
+        "text": "El apagado del equipo impide que se acumule estática en ropa y manos.",
+        "rationale": "La carga electrostática puede acumularse aunque el equipo esté apagado."
+      },
+      {
+        "text": "La descarga estática solo afecta a placas que emiten un sonido al encenderse.",
+        "rationale": "El sonido de arranque no establece si una placa es sensible a la electricidad estática."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Prevención de descargas electrostáticas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/hardware/installation/guide/b-ncs540-hig/b-ncs540-hig_chapter_0110.pdf#page=8"
+      },
+      {
+        "label": "Cisco · Precauciones con componentes y baterías",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-23",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "Un portátil Windows muestra adaptadores Ethernet, Wi‑Fi y VPN en ipconfig /all. El equipo de inventario pide la MAC del Wi‑Fi. ¿Qué entrada debe copiar el usuario?",
+    "options": [
+      {
+        "text": "Dirección IPv4 del adaptador Wi‑Fi.",
+        "rationale": "Es una dirección de capa de red y puede asignarse dinámicamente. El inventario pidió la dirección física."
+      },
+      {
+        "text": "Dirección física del adaptador Ethernet.",
+        "rationale": "Es una MAC, pero identifica la interfaz cableada."
+      },
+      {
+        "text": "Servidor DHCP del adaptador Wi‑Fi.",
+        "rationale": "Identifica el servidor que proporciona la configuración, no la MAC del adaptador."
+      },
+      {
+        "text": "Dirección física del bloque de la interfaz Wi‑Fi.",
+        "rationale": "La salida presenta los datos por adaptador y «Dirección física» es el campo que contiene la MAC mostrada para esa interfaz."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Interpretación de la salida de ipconfig en Windows",
+        "url": "https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/22920-dhcp-ser.html"
+      },
+      {
+        "label": "Cisco · Comandos de diagnóstico de equipos Windows y macOS",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/endpoint-diagnostic-tool-intro/t_client_endpoint_diagnostic_tool.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-24",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "En macOS varios procesos parecen ralentizar una exportación. Quieres ordenar los procesos por el porcentaje de CPU que están usando en ese momento. ¿Dónde lo compruebas?",
+    "options": [
+      {
+        "text": "Consola, filtrando por el nombre del archivo.",
+        "rationale": "El filtro busca mensajes de registro, pero no ordena procesos por uso actual de CPU."
+      },
+      {
+        "text": "Monitor de Actividad, en la pestaña CPU.",
+        "rationale": "La pestaña muestra el uso de CPU por proceso y permite ordenar por porcentaje."
+      },
+      {
+        "text": "Acerca de este Mac, mirando la línea Chip.",
+        "rationale": "La línea identifica el chip y no informa cuánto consume cada proceso."
+      },
+      {
+        "text": "Ajustes del Sistema, en Almacenamiento.",
+        "rationale": "Esta vista muestra el espacio ocupado y disponible del disco."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Monitor de Actividad en macOS",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/jabber/14_1/cjab_b_release-notes-for-jabber-141/cjab_m_whats-new-in-release-141.pdf#page=5"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-25",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "Un portátil antiguo solo emite VGA y el proyector únicamente recibe HDMI. La presentación solo necesita imagen. ¿Qué dispositivo permite aprovechar los dos equipos?",
+    "options": [
+      {
+        "text": "Un adaptador pasivo que solo cambie la forma de VGA a HDMI.",
+        "rationale": "Cambiar la forma del conector no convierte la señal analógica VGA en digital HDMI."
+      },
+      {
+        "text": "Un convertidor activo HDMI a VGA con su entrada HDMI en el proyector.",
+        "rationale": "Ese modelo convierte en el sentido opuesto al recorrido desde el portátil al proyector."
+      },
+      {
+        "text": "Un convertidor activo con entrada VGA y salida HDMI.",
+        "rationale": "El convertidor recibe el vídeo analógico del portátil y lo transforma en la señal digital que necesita el proyector."
+      },
+      {
+        "text": "Un adaptador pasivo de HDMI a DVI-D seguido de un cable VGA.",
+        "rationale": "DVI-D también es digital. Esa cadena no transforma la señal analógica VGA."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Conversión de vídeo VGA a HDMI",
+        "url": "https://www.cisco.com/c/en/us/td/docs/telepresence/ix_sw/8_x/admin/guide/ix_8_admin_guide/ix_sw_network.html"
+      },
+      {
+        "label": "Cisco · Conexiones de vídeo HDMI y DVI",
+        "url": "https://www.cisco.com/c/en/us/td/docs/Sports_Entertainment/cisco-vision/dynamic-signage-director/design-guides/cv-deploy-guide-dmps/6-0/cv-dsd-deploy-guide-dmp-6-0/module-dmp-series2-3-get-start.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-26",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "El plano de una instalación exige par trenzado apantallado por interferencias electromagnéticas y especifica conectores y terminaciones compatibles con el apantallamiento. ¿Qué tipo de cable corresponde a ese tramo?",
+    "options": [
+      {
+        "text": "STP de la categoría que indique el plano.",
+        "rationale": "STP incorpora blindaje. La categoría y la forma de terminarlo deben coincidir con las especificaciones del enlace."
+      },
+      {
+        "text": "UTP de la misma categoría.",
+        "rationale": "UTP es par trenzado sin blindaje adicional y no cumple el requisito de apantallamiento."
+      },
+      {
+        "text": "Cable de consola RJ-45 de orden invertido.",
+        "rationale": "La forma del conector no convierte un cable de consola en el enlace Ethernet exigido."
+      },
+      {
+        "text": "Cable HDMI con conductores apantallados.",
+        "rationale": "Su blindaje no lo convierte en cable de par trenzado para la interfaz Ethernet descrita."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cableado Ethernet de par trenzado",
+        "url": "https://www.cisco.com/c/en/us/support/docs/routers/10000-series-routers/46792-ethbase.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-27",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "Un gabinete de perfil bajo debe recibir una tarjeta gráfica que el fabricante indica como de altura completa y con alimentación auxiliar. La ranura PCIe adecuada está libre. ¿Qué comprobaciones siguen siendo indispensables? Elige dos.",
+    "options": [
+      {
+        "text": "Que la altura, el soporte trasero y las demás dimensiones de la tarjeta entren en el gabinete.",
+        "rationale": "La compatibilidad con la ranura no asegura que el cuerpo de la tarjeta y su soporte quepan."
+      },
+      {
+        "text": "Que la pantalla tenga el mismo número de serie que la tarjeta.",
+        "rationale": "Los números de serie identifican unidades distintas y no determinan su compatibilidad."
+      },
+      {
+        "text": "Que la placa tenga una ranura DIMM sin ocupar.",
+        "rationale": "Una ranura libre para RAM no afecta al montaje de este modelo de tarjeta."
+      },
+      {
+        "text": "Que la fuente tenga capacidad y el conector auxiliar requeridos por la tarjeta.",
+        "rationale": "La tarjeta debe recibir la alimentación indicada, además de tener una ranura compatible."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Compatibilidad física y eléctrica de ranuras PCIe",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c240m8/install/b-cisco-ucs-c240-m8-install/m-servicing.pdf#page=12"
+      },
+      {
+        "label": "Cisco · Alimentación auxiliar de tarjetas PCIe",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/Intersight/IMM_Alarms_Guide/b_cisco_intersight_alarms_reference_guide/m_intersight_server_alarms.pdf#page=13"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-28",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "La red dejó de funcionar justo después de instalar una versión nueva del controlador del adaptador. El equipo conserva la versión anterior, funcionaba con ella y el responsable autoriza volver a probarla. ¿Qué acción corresponde en el Administrador de dispositivos?",
+    "options": [
+      {
+        "text": "Buscar cambios de hardware sin modificar el controlador.",
+        "rationale": "Volver a detectar el adaptador no selecciona necesariamente la versión que antes funcionaba."
+      },
+      {
+        "text": "Abrir las propiedades del adaptador y usar «Revertir al controlador anterior» cuando esté disponible.",
+        "rationale": "Restaura la versión previa para comprobar si el fallo está asociado con la actualización."
+      },
+      {
+        "text": "Deshabilitar el adaptador para impedir que use el controlador nuevo.",
+        "rationale": "Al deshabilitarlo se elimina también la conexión y no se prueba la versión anterior."
+      },
+      {
+        "text": "Actualizar otra vez al mismo paquete y no comprobar qué versión queda instalada.",
+        "rationale": "El paquete nuevo se mantiene como variable y no se confirma qué versión se está probando."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Controladores de hardware en Windows",
+        "url": "https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/ucs-manager/116349-technote-product-00.html"
+      },
+      {
+        "label": "Cisco · Reversión de controladores en Windows",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/sw/vic_drivers/install/Windows/b_Cisco_VIC_Drivers_for_Windows_Installation_Guide/b_Cisco_VIC_Drivers_for_Windows_Installation_Guide_chapter_011.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-29",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Un portátil parpadea en ámbar tres veces al intentar arrancar. Otro modelo de la misma marca usa una luz ámbar fija para indicar carga. ¿Qué revisión permite interpretar el síntoma?",
+    "options": [
+      {
+        "text": "Aplicar el significado de la luz ámbar del otro modelo.",
+        "rationale": "El significado puede variar según el equipo y distingue luz fija de secuencias de destellos."
+      },
+      {
+        "text": "Identificar el modelo exacto y cotejar el indicador y la secuencia de tres destellos con su guía de servicio.",
+        "rationale": "El patrón de diagnóstico se interpreta con la tabla correspondiente al modelo y al indicador observado."
+      },
+      {
+        "text": "Dar por hecho que la batería está vacía porque la luz era ámbar.",
+        "rationale": "El color aislado no distingue un aviso de batería de otros códigos del equipo."
+      },
+      {
+        "text": "Contar todos los LED del portátil y comparar esa cifra con la capacidad de la batería.",
+        "rationale": "El número de indicadores no descifra el patrón de arranque."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Interpretación de indicadores por modelo",
+        "url": "https://www.cisco.com/c/en/us/support/docs/switches/nexus-9000-series-switches/220196-troubleshoot-power-supplies-on-catalyst.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-30",
+    "set": 3,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Un instalador está disponible en variantes x64 y ARM64. El proveedor indica que esta aplicación debe instalarse en la variante nativa y la estación Windows usa procesador ARM64. ¿Qué edición cumple ese requisito?",
+    "options": [
+      {
+        "text": "x64, porque las dos arquitecturas tienen 64 bits.",
+        "rationale": "El ancho de 64 bits no significa que ambas ejecuten el mismo conjunto de instrucciones de forma nativa."
+      },
+      {
+        "text": "Una edición de 32 bits elegida por compatibilidad general.",
+        "rationale": "No es la variante nativa indicada para ese equipo y el proveedor solo ofrece x64 y ARM64."
+      },
+      {
+        "text": "La variante que ocupe menos espacio en disco.",
+        "rationale": "El tamaño de descarga no determina para qué arquitectura se compiló."
+      },
+      {
+        "text": "ARM64, porque corresponde a la arquitectura del procesador y del sistema de esa estación.",
+        "rationale": "La edición ARM64 se ha compilado para el entorno nativo indicado por el proveedor."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Variantes x64 y ARM64 para Windows",
+        "url": "https://www.cisco.com/c/es_mx/support/docs/security/secure-endpoint/224295-deploy-cisco-secure-endpoint-secure.pdf#page=2"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-31",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "En el banco de reparación se derrama agua junto a una regleta energizada. Los enchufes siguen conectados y el suelo cercano está mojado. ¿Qué actuación es apropiada?",
+    "options": [
+      {
+        "text": "Secar la regleta con un paño antes de apagarla.",
+        "rationale": "La tarea obliga a acercarse y tocar la zona con tensión y humedad."
+      },
+      {
+        "text": "Usar una pulsera ESD para desenchufar cada equipo.",
+        "rationale": "La pulsera ESD no protege a la persona frente a una descarga de la red eléctrica."
+      },
+      {
+        "text": "Impedir el acceso a la zona y pedir que personal autorizado aísle la alimentación desde un punto seguro.",
+        "rationale": "Evita tocar la regleta y el líquido mientras persista el riesgo eléctrico."
+      },
+      {
+        "text": "Mover los equipos tirando de sus cables para separar los enchufes del agua.",
+        "rationale": "Tirar de los cables obliga a manipular conexiones energizadas y puede dañar otras partes de la instalación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad eléctrica y protección ESD",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/2900/hardware/installation/guide/Hardware_Installation_Guide/Preinstall.html"
+      },
+      {
+        "label": "Cisco · Riesgos eléctricos y preparación del puesto",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/install/encs-hig/CSX-HIG_chapter_010.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-32",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "Estás en un puesto ESD preparado y vas a pasar a otra persona una tarjeta que acabas de retirar. ¿Qué dos prácticas protegen la tarjeta? Elige dos.",
+    "options": [
+      {
+        "text": "Sostenerla por los bordes, sin tocar los contactos ni los componentes.",
+        "rationale": "Reduce la probabilidad de descargar estática directamente sobre circuitos o contactos sensibles."
+      },
+      {
+        "text": "Sujetarla por el conector metálico de borde para asegurar el agarre.",
+        "rationale": "El conector de borde es una zona que debe evitarse al manipular tarjetas sensibles."
+      },
+      {
+        "text": "Apoyarla momentáneamente sobre una lámina de plástico ordinario.",
+        "rationale": "Un plástico ordinario puede acumular y transferir carga electrostática."
+      },
+      {
+        "text": "Colocarla sobre la superficie de trabajo ESD o en su embalaje antiestático hasta que la otra persona la reciba.",
+        "rationale": "Las dos superficies previstas mantienen protegida la tarjeta durante la espera y el traspaso."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Prevención de descargas electrostáticas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/hardware/installation/guide/b-ncs540-hig/b-ncs540-hig_chapter_0110.pdf#page=8"
+      },
+      {
+        "label": "Cisco · Precauciones con componentes y baterías",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-33",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "Un equipo Windows debe incorporarse al inventario. Necesitas una vista que reúna el nombre del sistema, el modelo, la versión de Windows y la memoria física instalada. ¿Qué herramienta abres?",
+    "options": [
+      {
+        "text": "Visor de eventos, en el registro Aplicación.",
+        "rationale": "El registro enumera eventos y no reúne esos campos de inventario."
+      },
+      {
+        "text": "Administrador de dispositivos, en Adaptadores de red.",
+        "rationale": "Esa categoría muestra interfaces y su estado, no un resumen del sistema."
+      },
+      {
+        "text": "Información del sistema mediante msinfo32, en Resumen del sistema.",
+        "rationale": "El resumen reúne la identidad del equipo con datos de hardware y de la versión del sistema operativo."
+      },
+      {
+        "text": "Símbolo del sistema con ipconfig /all.",
+        "rationale": "Puede mostrar el nombre del host y datos de red, pero carece del conjunto de modelo, versión de Windows y RAM instalada."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Información del sistema Windows con msinfo32",
+        "url": "https://www.cisco.com/c/en/us/support/docs/security/secure-endpoint/218041-configure-secure-client-ui-language.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-34",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "En Terminal de macOS se ejecuta ifconfig. En el bloque de una interfaz se muestran ether seguido de seis pares hexadecimales, inet seguido de una dirección con puntos e inet6 seguido de una dirección con dos puntos. ¿Qué línea identifica una dirección IPv6?",
+    "options": [
+      {
+        "text": "La línea ether.",
+        "rationale": "Muestra la dirección de enlace Ethernet de la interfaz, no IPv6."
+      },
+      {
+        "text": "La línea inet.",
+        "rationale": "En la salida de ifconfig, inet corresponde a IPv4."
+      },
+      {
+        "text": "La que indica mtu.",
+        "rationale": "El campo indica el tamaño máximo de una unidad de transmisión, no una dirección."
+      },
+      {
+        "text": "La línea inet6.",
+        "rationale": "El prefijo de campo inet6 identifica una dirección IPv6 y la notación habitual separa sus grupos con dos puntos."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Comandos de diagnóstico de equipos Windows y macOS",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/endpoint-diagnostic-tool-intro/t_client_endpoint_diagnostic_tool.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-35",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "Un monitor antiguo tiene entrada DVI-D y altavoces con entrada de audio independiente. El ordenador solo tiene salida HDMI para vídeo y dispone de salida de audio aparte. ¿Qué puedes esperar de un adaptador HDMI a DVI-D estándar compatible?",
+    "options": [
+      {
+        "text": "Vídeo digital al monitor. Para sus altavoces, usar la entrada de audio independiente.",
+        "rationale": "El adaptador conecta las señales compatibles de vídeo. El monitor necesita su conexión de audio separada."
+      },
+      {
+        "text": "Imagen analógica VGA y audio digital mediante el mismo adaptador.",
+        "rationale": "La entrada DVI-D recibe vídeo digital y no es una entrada VGA analógica."
+      },
+      {
+        "text": "Audio solamente, porque DVI-D no admite una señal de imagen.",
+        "rationale": "DVI-D es precisamente una interfaz de vídeo digital."
+      },
+      {
+        "text": "Imagen y audio en el monitor aunque quede vacía su entrada de sonido.",
+        "rationale": "La conexión descrita termina en una entrada DVI-D y los altavoces requieren su entrada independiente."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Presentación mediante HDMI y DVI",
+        "url": "https://www.cisco.com/c/en/us/td/docs/video/digital_media_systems/dmp/user/guide/5_x/5_3_x/dmpdm/presoconnect.html"
+      },
+      {
+        "label": "Cisco · Conexiones de vídeo HDMI y DVI",
+        "url": "https://www.cisco.com/c/en/us/td/docs/Sports_Entertainment/cisco-vision/dynamic-signage-director/design-guides/cv-deploy-guide-dmps/6-0/cv-dsd-deploy-guide-dmp-6-0/module-dmp-series2-3-get-start.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-36",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "El adaptador original de un portátil tiene salida de corriente continua mediante un conector cilíndrico. Hay un repuesto que encaja físicamente. ¿Qué revisión permite aprobarlo?",
+    "options": [
+      {
+        "text": "Confirmar solo el tamaño del conector, porque el encaje determina el voltaje.",
+        "rationale": "El mismo conector puede utilizarse con salidas y polaridades diferentes."
+      },
+      {
+        "text": "Comprobar que ambos se conectan a la misma toma de pared.",
+        "rationale": "Una entrada de red común no implica que la salida de corriente continua coincida."
+      },
+      {
+        "text": "Elegir el adaptador más ligero si la potencia no figura en su etiqueta.",
+        "rationale": "El peso no indica que el adaptador entregue el voltaje o la potencia requeridos."
+      },
+      {
+        "text": "Verificar que el fabricante lo admite para ese modelo y que coinciden tensión, polaridad y especificaciones de corriente.",
+        "rationale": "Esas características permiten comprobar que el adaptador puede alimentar de forma segura al portátil."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cables de alimentación, adaptadores y baterías",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/routers/access/4400/hardware/Safety_Warnings/RCSI-0370-book.pdf#page=7"
+      },
+      {
+        "label": "Cisco · Tipos y capacidades de cables USB-C",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/collaboration-peripherals/usb-c-cables-ds.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-37",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "Vas a instalar un SSD SATA de 2,5 pulgadas en una torre con bahía de montaje, puertos SATA libres y fuente convencional. La bahía solo sujeta físicamente el disco. ¿Qué conexiones requiere el SSD? Elige dos.",
+    "options": [
+      {
+        "text": "Un cable SATA de datos entre el SSD y un puerto SATA de la placa.",
+        "rationale": "El cable lleva los datos entre el controlador y el SSD."
+      },
+      {
+        "text": "Un conector de ventilador de la placa para la alimentación.",
+        "rationale": "El conector de ventilador está diseñado para otro dispositivo y no sustituye la alimentación SATA."
+      },
+      {
+        "text": "Un cable DisplayPort entre la unidad y la tarjeta gráfica.",
+        "rationale": "DisplayPort sirve para vídeo, no para datos o alimentación del SSD."
+      },
+      {
+        "text": "Un conector SATA de alimentación procedente de la fuente.",
+        "rationale": "Esta conexión entrega la corriente que necesita la unidad, separada del cable de datos."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Conexiones de datos y alimentación de unidades internas",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c245m8/install/b-cisco-ucs-c245-m8/m-maintain-the-server.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-38",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "Una tarjeta Wi‑Fi PCIe de sobremesa ya está colocada y el sistema la reconoce. El manual exige instalar las dos antenas externas incluidas, que siguen en la caja. ¿Qué falta para completar la instalación física?",
+    "options": [
+      {
+        "text": "Conectar el cable Ethernet del puesto a uno de los dos conectores de antena.",
+        "rationale": "Los conectores de antena enlazan la tarjeta con sus elementos de radio. No admiten un cable de red RJ-45."
+      },
+      {
+        "text": "Instalar un adaptador Bluetooth independiente para que sustituya a las antenas.",
+        "rationale": "El adaptador Bluetooth es otro dispositivo y no proporciona las antenas que requiere esta tarjeta Wi‑Fi."
+      },
+      {
+        "text": "Montar las antenas suministradas en sus conectores y colocarlas como indica el manual.",
+        "rationale": "Las antenas son parte del recorrido de radio para enviar y recibir la señal del enlace Wi‑Fi."
+      },
+      {
+        "text": "Conectar la tarjeta a una segunda ranura PCIe para habilitar la recepción inalámbrica.",
+        "rationale": "La tarjeta ya utiliza una ranura de expansión. Lo pendiente es completar su conexión de radio."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Montaje de antenas externas en módulos Wi‑Fi",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/connectedgrid/antennas/install-guide/b-cisco-industrial-routers-and-industrial-wireless-access-points-antenna-guide/m-w-antm2050d-rpsma.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-39",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Un sobremesa tiene ventiladores y luz de encendido. El monitor está encendido y muestra «Sin señal». Antes de intervenir dentro de la torre, ¿qué comprobación aporta más información?",
+    "options": [
+      {
+        "text": "Reemplazar la fuente porque el monitor no presenta imagen.",
+        "rationale": "La torre muestra signos de alimentación. El aviso del monitor justifica revisar primero la ruta de vídeo."
+      },
+      {
+        "text": "Verificar que el monitor ha seleccionado la entrada usada y que el cable une esa entrada con la salida de vídeo del equipo.",
+        "rationale": "La selección de entrada y el enlace físico pueden provocar «Sin señal» aunque ambos dispositivos estén encendidos."
+      },
+      {
+        "text": "Reinstalar el controlador gráfico sin comprobar si se ve la pantalla de arranque.",
+        "rationale": "Todavía no se sabe si la señal falla incluso antes de que cargue el controlador del sistema operativo."
+      },
+      {
+        "text": "Restablecer primero el firmware a valores de fábrica.",
+        "rationale": "Este cambio tiene más impacto que comprobar los puertos externos y no hay evidencia que lo justifique."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Diagnóstico de alimentación y arranque",
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1903.html"
+      },
+      {
+        "label": "Cisco · Especificaciones de vídeo y USB del Cisco Desk",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/webex-desk-series/webex-desk-ds.pdf#page=8"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-40",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Una herramienta de edición exige 40 GB libres en el volumen donde se instala y 8 GB de RAM. El volumen C: elegido tiene 12 GB libres, el D: tiene 110 GB libres y hay 16 GB de RAM. Los demás requisitos se cumplen. ¿Qué dato explica el rechazo con el destino actual?",
+    "options": [
+      {
+        "text": "El disco D: no tiene capacidad suficiente.",
+        "rationale": "D: tiene más de los 40 GB requeridos, pero el instalador está dirigido a C:."
+      },
+      {
+        "text": "La memoria del sistema está por debajo del mínimo.",
+        "rationale": "Dieciséis GB superan el mínimo de ocho GB."
+      },
+      {
+        "text": "En C: faltan 28 GB para satisfacer el requisito de espacio libre del volumen de destino.",
+        "rationale": "Con 12 GB disponibles en C: y 40 GB exigidos, faltan 28 GB en el volumen al que apunta la instalación."
+      },
+      {
+        "text": "La capacidad total entre las dos unidades no alcanza.",
+        "rationale": "La suma supera el requisito, pero el instalador evalúa el volumen que se ha elegido."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Requisitos del sistema para una aplicación",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/unified-communications/webex-broadworks/datasheet-c78-743959.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-41",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "Tras comprobar la toma y el cable, un técnico aísla una fuente interna sospechosa. La fuente es un módulo cerrado cuya documentación solo autoriza sustituir la unidad completa. ¿Cómo procede?",
+    "options": [
+      {
+        "text": "Esperar a que el ventilador se pare y retirar la tapa del módulo.",
+        "rationale": "El ventilador detenido no demuestra que los componentes internos sean seguros de tocar."
+      },
+      {
+        "text": "Mantener cerrada la fuente y sustituir el módulo completo conforme al procedimiento autorizado.",
+        "rationale": "El módulo no está diseñado como pieza reparable por el personal de soporte y puede retener energía peligrosa."
+      },
+      {
+        "text": "Comprobar el interior con la fuente desenchufada si lleva una pulsera ESD.",
+        "rationale": "La pulsera protege los componentes contra descargas electrostáticas y no hace seguro el acceso a la fuente."
+      },
+      {
+        "text": "Retirar la rejilla para manipular el ventilador sin usar las herramientas del procedimiento.",
+        "rationale": "La rejilla protege el acceso al interior y retirarla equivale a intervenir en un módulo sellado."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad eléctrica y protección ESD",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/2900/hardware/installation/guide/Hardware_Installation_Guide/Preinstall.html"
+      },
+      {
+        "label": "Cisco · Riesgos eléctricos y preparación del puesto",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/install/encs-hig/CSX-HIG_chapter_010.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-42",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "El cable de corriente nuevo cruza el paso de carros y queda comprimido bajo una pata de la mesa. ¿Qué cambio reduce tanto el riesgo de tropiezo como el de dañar el aislamiento?",
+    "options": [
+      {
+        "text": "Cubrir el cable con una hoja de papel para que se vea la ruta.",
+        "rationale": "La hoja no protege de la carga de los carros ni libera el cable de la pata."
+      },
+      {
+        "text": "Usar cinta para fijarlo a la pata sin mover el punto comprimido.",
+        "rationale": "El cable puede seguir dañándose aunque quede sujeto."
+      },
+      {
+        "text": "Cambiar la orientación del enchufe y dejar el tendido en el paso de carros.",
+        "rationale": "El problema está en el recorrido y en el punto de presión, no en la orientación del enchufe."
+      },
+      {
+        "text": "Reencaminar el cable fuera de la zona de paso y liberarlo de la presión de la pata, usando la canalización adecuada si se necesita.",
+        "rationale": "La nueva ruta evita pisadas, aplastamiento y tropiezos, y protege el cable durante el trabajo normal."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Instalación segura de cables de alimentación",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/OVP/RFGW_1/4024958_B.pdf#page=11"
+      },
+      {
+        "label": "Cisco · Riesgos eléctricos y preparación del puesto",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/install/encs-hig/CSX-HIG_chapter_010.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-43",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "Monitor de Actividad muestra «Memoria usada: 7 GB». Un formulario de inventario pide la memoria física total del Mac. ¿Qué debe registrar el técnico?",
+    "options": [
+      {
+        "text": "Registrar 7 GB como capacidad total.",
+        "rationale": "La cifra indica memoria en uso en ese momento y puede cambiar durante el trabajo."
+      },
+      {
+        "text": "Consultar la capacidad total en el resumen del Mac y registrar ese valor como memoria instalada.",
+        "rationale": "La capacidad física y la memoria en uso indican cosas distintas. El resumen proporciona la cifra total que pide el formulario."
+      },
+      {
+        "text": "Registrar el tamaño del disco porque macOS puede usar espacio para intercambio.",
+        "rationale": "El almacenamiento puede ayudar al sistema a gestionar la memoria, pero no aumenta la RAM física instalada."
+      },
+      {
+        "text": "Cerrar las aplicaciones y usar como capacidad el nuevo valor de «Memoria usada».",
+        "rationale": "Cerrar procesos altera la utilización, no la capacidad instalada."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Monitor de Actividad en macOS",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/jabber/14_1/cjab_b_release-notes-for-jabber-141/cjab_m_whats-new-in-release-141.pdf#page=5"
+      },
+      {
+        "label": "Cisco Webex · Consulta del procesador en Acerca de este Mac",
+        "url": "https://help.webex.com/en-us/article/krgc3ab"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-44",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "La salida de ipconfig muestra para el adaptador cableado «Dirección IPv4: 192.0.2.34», «Máscara de subred: 255.255.255.0» y «Puerta de enlace predeterminada: 192.0.2.1». ¿Qué dato identifica al propio equipo en IPv4 por esa interfaz?",
+    "options": [
+      {
+        "text": "192.0.2.34.",
+        "rationale": "Es la dirección IPv4 asignada a la interfaz cableada según el campo indicado."
+      },
+      {
+        "text": "192.0.2.1.",
+        "rationale": "Es la puerta de enlace que utilizaría el equipo, no la dirección propia de esa interfaz."
+      },
+      {
+        "text": "255.255.255.0.",
+        "rationale": "Es la máscara de subred y describe el prefijo, no identifica un equipo."
+      },
+      {
+        "text": "192.0.2.0.",
+        "rationale": "La salida no asigna esa dirección al equipo. Con la máscara indicada representa la red del ejemplo."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Interpretación de la salida de ipconfig en Windows",
+        "url": "https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/22920-dhcp-ser.html"
+      },
+      {
+        "label": "Cisco · Comandos de diagnóstico de equipos Windows y macOS",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/endpoint-diagnostic-tool-intro/t_client_endpoint_diagnostic_tool.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-45",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "Una base exige Thunderbolt 4 para el conjunto de funciones que se va a usar. El portátil tiene un puerto Thunderbolt 4 y otro USB-C que solo admite USB 2.0. ¿Qué combinación debes seleccionar?",
+    "options": [
+      {
+        "text": "El puerto USB 2.0 con cualquier cable que termine en USB-C.",
+        "rationale": "El conector común no añade Thunderbolt al puerto USB 2.0."
+      },
+      {
+        "text": "El puerto Thunderbolt con el cable USB-C de carga de un teléfono.",
+        "rationale": "El cable de carga puede no transportar datos o no admitir Thunderbolt 4."
+      },
+      {
+        "text": "El puerto Thunderbolt 4 del portátil con un cable compatible con Thunderbolt 4.",
+        "rationale": "La conexión combina un puerto con el protocolo exigido y un cable que admite ese enlace."
+      },
+      {
+        "text": "El puerto USB 2.0 con un cable Thunderbolt 4, porque el cable aporta el protocolo.",
+        "rationale": "El cable no puede habilitar en el puerto del equipo funciones de las que carece."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      },
+      {
+        "label": "Cisco · Tipos y capacidades de cables USB-C",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/collaboration-peripherals/usb-c-cables-ds.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-46",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "Un periférico de mesa trae una toma cuadrada con esquinas superiores biseladas marcada «USB-B». El sobremesa tiene puertos USB-A. Necesitas transferir datos sin adaptadores. ¿Qué cable eliges?",
+    "options": [
+      {
+        "text": "USB-A a micro USB-B.",
+        "rationale": "Micro USB-B es un conector distinto del USB-B de tamaño completo descrito."
+      },
+      {
+        "text": "USB-A a USB-B de tamaño completo para datos.",
+        "rationale": "El extremo USB-A corresponde al equipo y el USB-B cuadrado corresponde al periférico."
+      },
+      {
+        "text": "USB-A a USB-C.",
+        "rationale": "El conector reversible USB-C no encaja en el puerto cuadrado del periférico."
+      },
+      {
+        "text": "USB-B a USB-B de tamaño completo.",
+        "rationale": "El extremo USB-B adicional no encaja en la toma USB-A del sobremesa."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      },
+      {
+        "label": "Cisco · Cables y puertos de consola serie",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/1100/hardware/installation/guide/b-cisco-1100-series-hig/preparing_for_router_installation.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-47",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "El manual indica que para instalar exactamente dos módulos en esta placa deben usarse A2 y B2. El equipo está preparado para la intervención y ambos módulos son compatibles. ¿Dónde van?",
+    "options": [
+      {
+        "text": "A1 y A2, por estar numerados consecutivamente dentro de A.",
+        "rationale": "Esas ranuras pertenecen al mismo grupo y no son el par recomendado para la configuración indicada."
+      },
+      {
+        "text": "B1 y B2, porque la letra B indica que se usan dos módulos.",
+        "rationale": "La letra identifica el canal. El manual especifica una ranura de cada uno de los dos canales."
+      },
+      {
+        "text": "A2 y B2, siguiendo el orden de ocupación indicado para dos módulos.",
+        "rationale": "La placa determina la distribución adecuada y el par documentado ocupa los canales previstos."
+      },
+      {
+        "text": "En las dos ranuras más cercanas a la CPU, sin mirar sus etiquetas.",
+        "rationale": "La posición física por sí sola no indica el orden de ocupación de ese modelo."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Reglas de instalación y compatibilidad de DIMM",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c220m8/install/b-cisco-ucs-c220-m8-install/m-servicing.html"
+      },
+      {
+        "label": "Cisco · Colocación de memoria por canales",
+        "url": "https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/c220-c240-x210c-x410c-m7-memory-guide.pdf#page=11"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-48",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "Un portátil sin daños se va a reciclar. La batería es extraíble por el usuario y el gestor pide entregarla por separado. ¿Qué vía es apropiada?",
+    "options": [
+      {
+        "text": "Retirarla siguiendo el procedimiento del modelo y enviarla al canal autorizado de baterías.",
+        "rationale": "Esto permite gestionar la batería separadamente de los demás componentes conforme al procedimiento."
+      },
+      {
+        "text": "Depositarla con cables y carcasas en el contenedor general de plásticos.",
+        "rationale": "Una batería contiene materiales que requieren una gestión distinta y no corresponde a ese flujo."
+      },
+      {
+        "text": "Desmontar el paquete en celdas para aprovechar mejor el volumen del contenedor.",
+        "rationale": "Abrir el paquete agrega riesgo físico y no forma parte del procedimiento de retirada de una batería extraíble."
+      },
+      {
+        "text": "Dejarla dentro y registrar que el portátil se entregó sin batería.",
+        "rationale": "La batería seguiría instalada y el registro contradice el estado de lo que recibe el gestor."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Separación de baterías y reciclaje de equipos",
+        "url": "https://www.cisco.com/c/en/us/about/takeback-and-reuse/product-recycling/steps.html"
+      },
+      {
+        "label": "Cisco · Precauciones con componentes y baterías",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-49",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Un fabricante publica firmware para resolver un fallo de reanudación que se reproduce en el modelo exacto del equipo. ¿Dónde se debe confirmar que la corrección está incluida y que el equipo puede actualizarse desde su versión actual?",
+    "options": [
+      {
+        "text": "En el registro de aplicaciones de Windows, buscando el evento de suspensión.",
+        "rationale": "El evento puede documentar el fallo que ha ocurrido, pero no los requisitos del paquete nuevo."
+      },
+      {
+        "text": "En la fecha de creación del archivo descargado.",
+        "rationale": "La fecha no identifica las correcciones ni las versiones de origen admitidas."
+      },
+      {
+        "text": "En el menú de brillo del sistema operativo.",
+        "rationale": "El menú controla el brillo y no informa sobre compatibilidad del firmware."
+      },
+      {
+        "text": "En las notas de versión y las instrucciones de actualización del fabricante para ese modelo.",
+        "rationale": "Esos documentos identifican correcciones, modelos admitidos y pasos o requisitos previos de actualización."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Precauciones para actualizar el firmware",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/cpld/isr4400_hwfp.pdf#page=2"
+      },
+      {
+        "label": "Cisco · Efectos de una actualización del firmware",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/sw/firmware-mgmt/gui/2-5/b_GUI_Firmware_Management_25/b_GUI_Firmware_Management_25_chapter_01000.pdf#page=5"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-50",
+    "set": 5,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Al encender una torre con una tarjeta gráfica recién instalada, el diagnóstico de arranque dice «No se detecta alimentación PCIe auxiliar». ¿Qué comprobación corresponde al aviso?",
+    "options": [
+      {
+        "text": "Reinstalar Windows para actualizar el subsistema gráfico.",
+        "rationale": "El aviso aparece durante el arranque y se refiere a una conexión eléctrica de la tarjeta."
+      },
+      {
+        "text": "Apagar, aislar la alimentación y comprobar que el conector PCIe auxiliar requerido está conectado correctamente.",
+        "rationale": "El mensaje apunta al suministro adicional de corriente que necesita la tarjeta y que debe inspeccionarse sin tensión."
+      },
+      {
+        "text": "Medir el espacio libre del SSD antes de reiniciar.",
+        "rationale": "El espacio disponible no interviene en la detección del conector de alimentación auxiliar."
+      },
+      {
+        "text": "Cambiar la resolución del monitor una vez iniciada la sesión.",
+        "rationale": "La resolución no controla la detección eléctrica que realiza el equipo al arrancar."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Alimentación auxiliar de tarjetas PCIe",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/Intersight/IMM_Alarms_Guide/b_cisco_intersight_alarms_reference_guide/m_intersight_server_alarms.pdf#page=13"
+      },
+      {
+        "label": "Cisco · Compatibilidad física y eléctrica de ranuras PCIe",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c240m8/install/b-cisco-ucs-c240-m8-install/m-servicing.pdf#page=12"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-51",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "Durante la preparación de una batería de repuesto intacta, alguien propone dejarla junto a tornillos sueltos en una bandeja metálica. ¿Qué preparación evita un cortocircuito accidental?",
+    "options": [
+      {
+        "text": "Mantener los contactos protegidos según el procedimiento y separar la batería de los objetos conductores.",
+        "rationale": "Un tornillo o la bandeja podrían unir los terminales y provocar una descarga rápida con calor."
+      },
+      {
+        "text": "Apoyarla sobre los tornillos porque el equipo está desconectado.",
+        "rationale": "La batería conserva energía aunque el equipo no esté conectado."
+      },
+      {
+        "text": "Agrupar las baterías por sus terminales con una abrazadera metálica.",
+        "rationale": "Una abrazadera conductora puede unir los terminales y crear el cortocircuito que se intenta evitar."
+      },
+      {
+        "text": "Poner la batería en la bandeja usando solo guantes antiestáticos.",
+        "rationale": "Los guantes de la persona no aíslan los contactos frente a otros objetos metálicos."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cables de alimentación, adaptadores y baterías",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/routers/access/4400/hardware/Safety_Warnings/RCSI-0370-book.pdf#page=7"
+      },
+      {
+        "label": "Cisco · Precauciones con componentes y baterías",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/78-4028521-01_B.pdf#page=10"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-52",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.1",
+    "prompt": "Se está preparando un puesto donde la salida de aire de la torre quedaría pegada a la pared y varias carpetas cubrirían las entradas laterales. ¿Qué debe cambiarse antes de ponerla en servicio?",
+    "options": [
+      {
+        "text": "Colocar un ventilador de mesa frente al monitor.",
+        "rationale": "El ventilador no despeja las entradas cubiertas ni la salida pegada a la pared."
+      },
+      {
+        "text": "Reducir el brillo de la pantalla para dar por compensada la falta de ventilación.",
+        "rationale": "El brillo del monitor no cambia la circulación de aire dentro de la torre."
+      },
+      {
+        "text": "Separar la torre de la pared y retirar las carpetas para respetar las holguras de ventilación del fabricante.",
+        "rationale": "La circulación de aire a través de las rejillas reduce el riesgo de sobrecalentamiento."
+      },
+      {
+        "text": "Poner la torre horizontal en el mismo hueco aunque queden obstruidas sus rejillas.",
+        "rationale": "Cambiar la orientación sin liberar las aberturas mantiene la obstrucción."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Seguridad y ventilación de equipos",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/security/iea/hw/safety/SafetyAndComplianceGuide.pdf#page=4"
+      },
+      {
+        "label": "Cisco · Instalación segura de cables de alimentación",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/video/OVP/RFGW_1/4024958_B.pdf#page=11"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-53",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "En un Mac, el instalador requiere 12 GB libres para actualizar una aplicación. La usuaria envía la tasa de lectura del disco que aparece en Monitor de Actividad. ¿Qué dato debe anotar soporte para comprobar el requisito?",
+    "options": [
+      {
+        "text": "Consola, contando los avisos relacionados con el disco.",
+        "rationale": "Los avisos pueden ayudar a investigar errores, pero no calculan el espacio disponible actual."
+      },
+      {
+        "text": "El espacio disponible de la unidad donde se instalará la aplicación.",
+        "rationale": "El requisito se compara con el espacio que queda libre en la unidad de destino. Las tasas de lectura o escritura miden actividad."
+      },
+      {
+        "text": "Monitor de Actividad, usando como espacio libre la cifra de datos leídos por segundo.",
+        "rationale": "Los datos leídos por segundo indican actividad, no una cantidad de almacenamiento libre."
+      },
+      {
+        "text": "Monitor de Actividad, en la pestaña Memoria, usando el valor de memoria física.",
+        "rationale": "La memoria física es RAM. No mide la capacidad disponible en el almacenamiento."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      },
+      {
+        "label": "Cisco Networking Academy · Fundamentos del soporte de TI",
+        "url": "https://www.netacad.com/es/courses/it-support-essentials"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-54",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "El inventario de un equipo Windows contiene una medición de CPU del 13 %. Soporte pide en su lugar el modelo exacto del procesador para compararlo con la ficha de una aplicación. ¿Qué dato debe tomar el usuario?",
+    "options": [
+      {
+        "text": "El máximo de frecuencia que ha visto en el gráfico.",
+        "rationale": "La frecuencia cambia con la carga y no identifica el modelo comercial con precisión."
+      },
+      {
+        "text": "El primer proceso de la lista ordenada por uso de CPU.",
+        "rationale": "Ese dato identifica una aplicación activa, no el procesador que ejecuta sus instrucciones."
+      },
+      {
+        "text": "Los minutos de actividad del equipo desde el último inicio.",
+        "rationale": "El tiempo de actividad no permite identificar la CPU instalada."
+      },
+      {
+        "text": "La denominación del procesador en Administrador de tareas, en Rendimiento y después CPU.",
+        "rationale": "Esa vista incluye el nombre del procesador además de gráficos de utilización y frecuencia."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Pestañas del Administrador de tareas de Windows",
+        "url": "https://www.cisco.com/en/US/docs/interoperability_systems/c_ipics/101/pmc/user/guide/ippmctrb.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-55",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "Un portátil antiguo tiene una salida Mini DisplayPort y el monitor una entrada DisplayPort de tamaño completo. Ambos manuales confirman que comparten un modo de vídeo compatible. ¿Qué cable permite conectarlos sin un convertidor de señal?",
+    "options": [
+      {
+        "text": "Mini DisplayPort en el portátil y DisplayPort de tamaño completo en el monitor.",
+        "rationale": "Los dos tamaños pueden transportar DisplayPort. El cable adapta la forma de los conectores sin convertir el protocolo."
+      },
+      {
+        "text": "DisplayPort de tamaño completo en ambos extremos.",
+        "rationale": "El extremo de tamaño completo no entra en la salida Mini DisplayPort del portátil."
+      },
+      {
+        "text": "USB-C con modo alternativo DisplayPort en ambos extremos.",
+        "rationale": "Aunque USB-C puede transportar vídeo DisplayPort, sus conectores no encajan en las tomas descritas."
+      },
+      {
+        "text": "Mini DisplayPort a HDMI con el extremo HDMI en el monitor.",
+        "rationale": "El monitor espera una conexión en su entrada DisplayPort. El extremo HDMI no corresponde a esa toma."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Conexión de fuentes mediante DisplayPort",
+        "url": "https://www.cisco.com/c/en/us/td/docs/telepresence/ix_sw/8_x/admin/guide/ix_8_admin_guide/ix_sw_network.pdf#page=14"
+      },
+      {
+        "label": "Cisco · Especificaciones de vídeo y USB del Cisco Desk",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/webex-desk-series/webex-desk-ds.pdf#page=8"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-56",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.3",
+    "prompt": "Una pantalla de sobremesa tiene una entrada marcada «12 V CC» y una entrada HDMI. Está conectada al ordenador mediante HDMI, pero no tiene enchufado su adaptador original. ¿Qué conexión falta para que la pantalla pueda encenderse?",
+    "options": [
+      {
+        "text": "Un segundo cable HDMI para transportar corriente desde otra salida.",
+        "rationale": "HDMI lleva la señal audiovisual y no sustituye la alimentación de esta pantalla."
+      },
+      {
+        "text": "Un cable Ethernet capaz de transportar PoE en la entrada HDMI.",
+        "rationale": "La entrada HDMI no admite una conexión Ethernet ni recibe PoE."
+      },
+      {
+        "text": "El adaptador de corriente especificado, desde la toma de red hasta la entrada de 12 V CC.",
+        "rationale": "Esa ruta proporciona la alimentación requerida mientras el cable HDMI se usa para la señal audiovisual."
+      },
+      {
+        "text": "El cable de corriente de la torre conectado en lugar del adaptador de la pantalla.",
+        "rationale": "El adaptador de la pantalla proporciona la salida de corriente continua específica que su entrada requiere."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Especificaciones de vídeo y USB del Cisco Desk",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/webex-desk-series/webex-desk-ds.pdf#page=8"
+      },
+      {
+        "label": "Cisco · Cables de alimentación, adaptadores y baterías",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/routers/access/4400/hardware/Safety_Warnings/RCSI-0370-book.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-57",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "En una torre ya apagada y desconectada se ve una placa grande con el zócalo de la CPU, las ranuras de memoria y los conectores de expansión. ¿Qué componente es?",
+    "options": [
+      {
+        "text": "La fuente de alimentación.",
+        "rationale": "La fuente distribuye energía. Los zócalos y las ranuras descritos se encuentran en otra placa."
+      },
+      {
+        "text": "La placa base.",
+        "rationale": "Es la tarjeta principal del equipo y conecta físicamente la CPU, la RAM y las tarjetas de expansión."
+      },
+      {
+        "text": "El controlador SATA.",
+        "rationale": "El controlador gestiona unidades de almacenamiento, pero no es el conjunto de la placa y las ranuras descritas."
+      },
+      {
+        "text": "La tarjeta gráfica dedicada.",
+        "rationale": "La GPU dedicada ocupa una ranura de expansión. No reúne el zócalo y las ranuras de memoria del sistema."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Componentes internos y ranuras de expansión",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/C480M5/install/C480M5/C480M5_chapter_01.html"
+      },
+      {
+        "label": "Cisco · Compatibilidad y sustitución del procesador",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/hw/blade-servers/B200M4/m_servicing_a_blade_server.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-58",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "Con la torre apagada, desconectada y preparada para el trabajo, vas a asentar un DIMM compatible. Su muesca queda desplazada respecto a la guía de la ranura. ¿Qué debes hacer?",
+    "options": [
+      {
+        "text": "Aumentar poco a poco la presión hasta que cierren los retenes.",
+        "rationale": "La presión con la muesca desalineada puede dañar el módulo o la ranura."
+      },
+      {
+        "text": "Cerrar primero los retenes y luego intentar introducir el módulo por un lateral.",
+        "rationale": "Los retenes no corrigen la orientación y pueden impedir un asiento uniforme."
+      },
+      {
+        "text": "Ajustar la muesca con una lima para que coincida con la guía.",
+        "rationale": "Modificar físicamente el módulo puede destruir el conector y no forma parte de su instalación."
+      },
+      {
+        "text": "Retirar el DIMM, orientar la muesca con la guía y colocarlo según el manual antes de aplicar presión de asiento.",
+        "rationale": "La muesca permite verificar la orientación. Una vez alineada, se puede instalar sin forzarla en sentido incorrecto."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Instalación de módulos DIMM y ranuras",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/c8300-ucpe/c8300-ucpe-hig/m-installing-and-upgrading.pdf#page=2"
+      },
+      {
+        "label": "Cisco · Compatibilidad y sustitución del procesador",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/hw/blade-servers/B200M4/m_servicing_a_blade_server.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-59",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Una aplicación de diseño exige una GPU compatible con una función gráfica específica. El fabricante de la GPU indica expresamente que ese modelo no la admite. La CPU, la RAM, el disco y el sistema cumplen. ¿Qué conclusión permite el inventario?",
+    "options": [
+      {
+        "text": "El equipo cumple porque la GPU tiene salida HDMI.",
+        "rationale": "La salida sirve para conectar una pantalla. No indica que el procesador gráfico admita la función requerida."
+      },
+      {
+        "text": "Ampliar el disco solucionará la falta de la función gráfica.",
+        "rationale": "Añadir espacio de almacenamiento no cambia las capacidades de la GPU."
+      },
+      {
+        "text": "La configuración actual incumple el requisito de GPU y hay que evaluar un equipo o una GPU compatibles.",
+        "rationale": "La función mínima se exige por separado. El cumplimiento del resto de requisitos no la sustituye."
+      },
+      {
+        "text": "Instalar más RAM convertirá la GPU en un modelo compatible.",
+        "rationale": "La RAM del sistema no añade por sí sola la función que falta en el hardware gráfico."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Requisitos del sistema para una aplicación",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/unified-communications/webex-broadworks/datasheet-c78-743959.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-hardware-60",
+    "set": null,
+    "domain": "hardware",
+    "skill": "2.5",
+    "prompt": "Un sobremesa inicia con 8 GB. Tras añadir un segundo DIMM compatible de 8 GB, el firmware sigue mostrando 8 GB. El manual confirma que se han elegido las ranuras correctas. ¿Qué revisión física es razonable antes de declarar defectuosa la placa?",
+    "options": [
+      {
+        "text": "Cambiar el archivo de paginación de Windows.",
+        "rationale": "El archivo de paginación no modifica la memoria física que detecta el firmware durante el arranque."
+      },
+      {
+        "text": "Apagar, desconectar la alimentación y comprobar que el segundo DIMM está completamente asentado y sujeto por sus retenes.",
+        "rationale": "Un DIMM parcialmente insertado puede pasar inadvertido durante la detección. La comprobación de su asiento debe hacerse sin alimentación."
+      },
+      {
+        "text": "Sustituir el SSD porque comparte capacidad con la memoria instalada.",
+        "rationale": "El almacenamiento no determina la detección física de los módulos DIMM."
+      },
+      {
+        "text": "Reordenar ambos módulos a cualquier par de ranuras sin consultar el manual.",
+        "rationale": "El par ya coincide con el manual y cambiarlo al azar añade una variable antes de revisar el asiento."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Reglas de instalación y compatibilidad de DIMM",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c220m8/install/b-cisco-ucs-c220-m8-install/m-servicing.html"
+      },
+      {
+        "label": "Cisco · Instalación de módulos DIMM y ranuras",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/c8300-ucpe/c8300-ucpe-hig/m-installing-and-upgrading.pdf#page=2"
+      }
+    ]
+  }
+]

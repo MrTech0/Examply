@@ -1,0 +1,2689 @@
+[
+  {
+    "id": "ccst-systems-01",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "En un monitor de alta resolución, una usuaria de Windows quiere que el texto, los iconos y los controles sean siempre más grandes sin bajar la resolución nativa del panel. ¿Qué debe ajustar?",
+    "options": [
+      {
+        "text": "Aumentar el porcentaje de escala de esa pantalla en Configuración.",
+        "rationale": "El escalado amplía de forma persistente los elementos de la interfaz mientras se conserva la resolución del panel."
+      },
+      {
+        "text": "Elegir una resolución más baja para toda la pantalla.",
+        "rationale": "Al cambiar la resolución se incumple la condición de mantener el panel en su resolución nativa."
+      },
+      {
+        "text": "Cambiar el nivel de brillo del panel.",
+        "rationale": "El brillo modifica la luminosidad, no el tamaño con el que Windows dibuja la interfaz."
+      },
+      {
+        "text": "Cambiar la frecuencia de actualización de la pantalla.",
+        "rationale": "La frecuencia determina cuántas veces por segundo se renueva la imagen y no modifica la escala de la interfaz."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Funciones de accesibilidad y Lupa de Windows",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/feature/guide/cisco-secure-client-features-licenses-and-oss-release-5.pdf#page=19"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-02",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Una aplicación de Windows ha quedado en «No responde» y el resto del equipo funciona. La usuaria confirma que puede perder los cambios sin guardar de esa aplicación. ¿Cuál es la acción más selectiva?",
+    "options": [
+      {
+        "text": "Cerrar la sesión de Windows.",
+        "rationale": "Cerrar la sesión termina también las otras aplicaciones abiertas de esa usuaria."
+      },
+      {
+        "text": "Finalizar la tarea correspondiente desde el Administrador de tareas.",
+        "rationale": "Finalizar el proceso afectado permite recuperar el control con un alcance limitado a esa aplicación."
+      },
+      {
+        "text": "Deshabilitar la aplicación en Inicio.",
+        "rationale": "El ajuste determina si se inicia al iniciar sesión y deja intacto el proceso bloqueado actual."
+      },
+      {
+        "text": "Forzar el apagado del equipo.",
+        "rationale": "El apagado interrumpe todas las aplicaciones y puede provocar pérdidas de datos adicionales."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      },
+      {
+        "label": "Cisco · Diagnóstico de actualizaciones y procesos de Windows",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/anyconnect40/administration/guide/b_AnyConnect_Administrator_Guide_4-0/troubleshoot-anyconnect.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-03",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Tras una reparación, el portátil corporativo arranca en la pantalla de recuperación de BitLocker y muestra un identificador de clave. ¿Qué datos debe usar soporte para recuperar el acceso de forma autorizada?",
+    "options": [
+      {
+        "text": "La contraseña anterior del correo de la persona.",
+        "rationale": "El correo y la recuperación del volumen cifrado usan credenciales distintas."
+      },
+      {
+        "text": "El PIN de desbloqueo habitual de la sesión.",
+        "rationale": "El PIN habitual inicia la sesión de Windows después de que el sistema ya tiene acceso al volumen."
+      },
+      {
+        "text": "La clave de recuperación que corresponda a ese identificador, obtenida por el canal corporativo.",
+        "rationale": "El identificador sirve para localizar la clave de ese volumen en el lugar autorizado de custodia."
+      },
+      {
+        "text": "Una clave de recuperación de otro portátil del mismo modelo.",
+        "rationale": "La recuperación se vincula al volumen protegido y a su clave particular."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Custodia y recuperación de claves BitLocker",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/UCS_CVDs/ucs_mas_hci_m7.html#:~:text=Configure%20Bitlocker%20for%20System%20Volume"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-04",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "En un Mac, el micrófono graba correctamente con otra aplicación. Webex muestra que el sistema bloquea el acceso al micrófono. ¿Qué debe revisar soporte?",
+    "options": [
+      {
+        "text": "El permiso de captura de pantalla de Webex.",
+        "rationale": "La captura de pantalla y el micrófono se autorizan por separado."
+      },
+      {
+        "text": "El volumen de salida en Sonido.",
+        "rationale": "La salida controla lo que el usuario oye, no lo que una aplicación puede grabar."
+      },
+      {
+        "text": "El volumen de entrada del micrófono.",
+        "rationale": "El volumen de entrada modifica el nivel de una señal accesible. La aplicación sigue sujeta al permiso de macOS."
+      },
+      {
+        "text": "El permiso de micrófono de Webex en Privacidad y seguridad.",
+        "rationale": "macOS decide por aplicación si puede acceder al micrófono."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Permisos de cámara, micrófono y pantalla",
+        "url": "https://help.webex.com/article/uivl6j"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-05",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Una persona sobrescribió un archivo local del Mac esta mañana. Time Machine tiene una copia de ayer e iCloud Drive nunca sincronizó esa carpeta. ¿Qué acción recupera la versión anterior con menor impacto?",
+    "options": [
+      {
+        "text": "Restaurar ese archivo desde la copia de ayer en Time Machine.",
+        "rationale": "La copia conserva el estado anterior del archivo y permite una restauración selectiva."
+      },
+      {
+        "text": "Restaurar todo el Mac a la copia de ayer.",
+        "rationale": "La restauración completa afectaría también a archivos y cambios que están bien."
+      },
+      {
+        "text": "Buscar el archivo en la papelera de iCloud Drive.",
+        "rationale": "La carpeta estaba fuera de la sincronización de iCloud, por lo que allí no hay una versión aplicable."
+      },
+      {
+        "text": "Volver a crear ahora una copia de Time Machine.",
+        "rationale": "La siguiente copia capturaría el archivo actual y no recuperaría el contenido previo."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-06",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "Una usuaria dejó activado el modo avión y después encendió el Wi‑Fi manualmente. Puede navegar por Wi‑Fi, pero su teléfono no se registra en la red celular. ¿Qué debe probar primero?",
+    "options": [
+      {
+        "text": "Volver a unir el móvil a la red Wi‑Fi.",
+        "rationale": "El Wi‑Fi ya funciona y su asociación es independiente del registro celular."
+      },
+      {
+        "text": "Desactivar el modo avión y comprobar el registro celular.",
+        "rationale": "El modo avión desactiva la radio celular aunque se pueda activar el Wi‑Fi por separado."
+      },
+      {
+        "text": "Reinstalar la aplicación de llamadas del proveedor.",
+        "rationale": "Una aplicación no vuelve a habilitar por sí sola la radio celular desactivada."
+      },
+      {
+        "text": "Borrar los ajustes de red del dispositivo.",
+        "rationale": "Es un restablecimiento más amplio que puede eliminar ajustes útiles. Primero hay que desactivar el modo avión."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-07",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "En Android, una aplicación distribuida por TI está instalada dentro del perfil de trabajo. El usuario está buscando en su perfil personal. ¿Dónde debería abrirla?",
+    "options": [
+      {
+        "text": "En la ficha de aplicaciones personales, después de borrar su caché.",
+        "rationale": "Borrar la caché personal no hace visibles las aplicaciones del otro perfil."
+      },
+      {
+        "text": "En el sitio web de Google Play, con su cuenta personal.",
+        "rationale": "La copia de trabajo se administra de forma separada mediante la configuración corporativa."
+      },
+      {
+        "text": "En la sección de aplicaciones del perfil de trabajo.",
+        "rationale": "Android Enterprise aísla las aplicaciones administradas dentro del espacio de trabajo."
+      },
+      {
+        "text": "En la lista de certificados personales.",
+        "rationale": "Esa lista sirve para credenciales y certificados, no para iniciar aplicaciones administradas."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Meraki · Separación de perfiles personales y de trabajo",
+        "url": "https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Install_and_Get_Started/Device_Enrollment/Containerization_with_Systems_Manager"
+      },
+      {
+        "label": "Cisco · Distribución de aplicaciones en perfiles de trabajo Android",
+        "url": "https://www.cisco.com/c/en/us/support/docs/security/umbrella/225302-deploy-secure-client-with-umbrella.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-08",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Al reiniciar el sistema operativo de una máquina virtual, el equipo físico sigue encendido y otra máquina virtual continúa atendiendo peticiones. ¿Qué se reinició?",
+    "options": [
+      {
+        "text": "El hipervisor.",
+        "rationale": "Un reinicio del hipervisor normalmente interrumpiría la ejecución de los huéspedes que dependen de él."
+      },
+      {
+        "text": "El sistema operativo de la otra máquina virtual.",
+        "rationale": "La otra máquina virtual permaneció operativa."
+      },
+      {
+        "text": "El equipo anfitrión.",
+        "rationale": "Si se reinicia el anfitrión, sus máquinas virtuales dejan temporalmente de ejecutarse."
+      },
+      {
+        "text": "El sistema operativo invitado de la primera máquina virtual.",
+        "rationale": "Cada máquina virtual ejecuta su propio sistema operativo y se puede reiniciar por separado."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Máquinas virtuales e hipervisores",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-a-virtual-machine.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-09",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Una empresa usa una suite de correo y calendario desde el navegador. El proveedor opera y actualiza la aplicación completa. ¿Cómo clasifica soporte ese servicio?",
+    "options": [
+      {
+        "text": "Software como servicio (SaaS).",
+        "rationale": "El cliente utiliza la aplicación ya operativa mientras el proveedor mantiene la plataforma y el software."
+      },
+      {
+        "text": "Plataforma como servicio (PaaS).",
+        "rationale": "Una plataforma gestionada ofrece un entorno para desplegar aplicaciones propias. Aquí se consume una aplicación terminada."
+      },
+      {
+        "text": "Infraestructura como servicio (IaaS).",
+        "rationale": "En IaaS se contratan recursos de cómputo, almacenamiento o red sobre los que el cliente instala o mantiene su carga."
+      },
+      {
+        "text": "Virtualización local de escritorio.",
+        "rationale": "El acceso por navegador a una suite mantenida por un proveedor no implica un escritorio virtual local."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cloud computing y modelos de servicio",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-cloud-computing.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-10",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "En un PC compartido, el cliente aprobado de Webex quedó instalado solo para la cuenta que preparó el equipo. Los demás usuarios necesitan abrirlo desde sus propias cuentas. ¿Qué debe solicitar soporte?",
+    "options": [
+      {
+        "text": "Copiar únicamente el acceso directo a la carpeta de cada usuario.",
+        "rationale": "Copiar un acceso directo no convierte una instalación por usuario en una instalación para el equipo."
+      },
+      {
+        "text": "Desplegar el paquete aprobado con alcance por equipo y con los permisos requeridos.",
+        "rationale": "La instalación por equipo pone la aplicación a disposición de distintas cuentas y requiere privilegios administrativos."
+      },
+      {
+        "text": "Compartir la cuenta de Windows que ya tiene instalada la aplicación.",
+        "rationale": "Usar una cuenta compartida evita el acceso individual que el caso requiere."
+      },
+      {
+        "text": "Abrir el catálogo con permisos estándar y repetir la misma instalación por usuario desde la cuenta de preparación.",
+        "rationale": "Repetir la instalación con el mismo alcance seguiría dejando la aplicación fuera de los demás perfiles."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Requisitos, instalación y actualizaciones",
+        "url": "https://help.webex.com/en-us/article/nw5p67g"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-11",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "Una persona puede enviar correo desde el webmail, pero el cliente de escritorio muestra un error de autenticación después de cambiar la contraseña. ¿Qué revisaría soporte en primer lugar?",
+    "options": [
+      {
+        "text": "La definición de la impresora predeterminada.",
+        "rationale": "La impresión no interviene en la autenticación del cliente de correo."
+      },
+      {
+        "text": "Si la cuota del buzón se ha agotado.",
+        "rationale": "La cuota puede impedir enviar o recibir correo, pero el error observado es de autenticación."
+      },
+      {
+        "text": "Si el cliente necesita renovar la sesión con la cuenta y las credenciales nuevas.",
+        "rationale": "El acceso web confirma que la cuenta funciona y el cliente de escritorio puede haber conservado credenciales o una sesión antiguas."
+      },
+      {
+        "text": "La resolución de pantalla del equipo.",
+        "rationale": "El ajuste de visualización no altera la sesión de acceso al correo."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Resolución de problemas de inicio de sesión y envío de correo",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/connection/14/troubleshooting/guide/b_14cuctsg/b_14cuctsg_chapter_0111.pdf#page=3"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-12",
+    "set": 1,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "Una hoja de cálculo usa un complemento declarado incompatible con la última versión de la aplicación. La misma hoja abre correctamente con una instalación que aún cumple la matriz de compatibilidad. ¿Cuál es el mejor paso para recuperar la función sin comprometer el equipo?",
+    "options": [
+      {
+        "text": "Restaurar el archivo de la papelera.",
+        "rationale": "La hoja abre en una combinación compatible, por lo que no hay evidencia de borrado."
+      },
+      {
+        "text": "Reparar el sistema operativo antes de revisar el complemento.",
+        "rationale": "El fallo sigue a una combinación concreta de versiones. La reparación del sistema añade cambios innecesarios."
+      },
+      {
+        "text": "Distribuir a todo el equipo una versión anterior sin verificar su disponibilidad.",
+        "rationale": "Una reversión general requiere una versión autorizada, pruebas y revisión de su impacto."
+      },
+      {
+        "text": "Buscar una versión aprobada del complemento que admita la versión instalada de la aplicación.",
+        "rationale": "La matriz de compatibilidad permite conservar la aplicación instalada y buscar la versión adecuada del complemento."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Requisitos, instalación y actualizaciones",
+        "url": "https://help.webex.com/en-us/article/nw5p67g"
+      },
+      {
+        "label": "Cisco · Recursos de asistencia técnica",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-13",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Después de instalar una utilidad de inicio, Windows se bloquea poco después de iniciar sesión. Soporte quiere comprobar si el sistema arranca con un conjunto mínimo de controladores y servicios. ¿Qué debe probar?",
+    "options": [
+      {
+        "text": "Restablecer el equipo conservando los archivos.",
+        "rationale": "El restablecimiento reinstala componentes y puede retirar aplicaciones antes de aislar la causa."
+      },
+      {
+        "text": "Arrancar en modo seguro.",
+        "rationale": "El modo seguro inicia Windows con un conjunto limitado de componentes y permite comparar su comportamiento."
+      },
+      {
+        "text": "Cambiar la prioridad de arranque a una memoria USB cualquiera.",
+        "rationale": "El orden de arranque selecciona un dispositivo, pero una memoria sin medio de arranque no inicia Windows en modo diagnóstico."
+      },
+      {
+        "text": "Suspender el equipo y reanudarlo.",
+        "rationale": "Reanudar conserva la sesión y no vuelve a probar la secuencia de inicio."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Diagnóstico en modo seguro de Windows",
+        "url": "https://www.cisco.com/c/en/us/support/docs/unified-communications/jabber/220328-troubleshoot-when-jabber-crashes.html"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-14",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Una actualización aprobada de Windows se descargó e instaló. Windows Update muestra «Reinicio pendiente» y la usuaria está guardando su trabajo. ¿Qué procede?",
+    "options": [
+      {
+        "text": "Buscar otra vez actualizaciones y repetir la descarga.",
+        "rationale": "El estado indica que la instalación ya ha llegado a la fase de reinicio."
+      },
+      {
+        "text": "Desinstalar la actualización pendiente antes del reinicio.",
+        "rationale": "Desinstalarla impediría completar el cambio aprobado."
+      },
+      {
+        "text": "Coordinar un reinicio de Windows cuando pueda cerrar su trabajo.",
+        "rationale": "El reinicio aplica los cambios pendientes cuando la usuaria puede interrumpir su sesión."
+      },
+      {
+        "text": "Cerrar únicamente la Configuración de Windows.",
+        "rationale": "Cerrar la ventana mantiene Windows en ejecución y no completa el reinicio."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco · Diagnóstico de actualizaciones y procesos de Windows",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/anyconnect40/administration/guide/b_AnyConnect_Administrator_Guide_4-0/troubleshoot-anyconnect.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-15",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Un disco externo autorizado aparece en Utilidad de Discos de macOS. El volumen figura como desmontado y es compatible con el sistema. ¿Qué acción intenta volver a hacerlo accesible conservando su contenido?",
+    "options": [
+      {
+        "text": "Crear una partición adicional en el disco.",
+        "rationale": "Cambiar la estructura del disco es innecesario para montar un volumen existente."
+      },
+      {
+        "text": "Vaciar la papelera del Finder.",
+        "rationale": "La papelera no cambia el estado de montaje del volumen externo."
+      },
+      {
+        "text": "Seleccionar Borrar en Utilidad de Discos.",
+        "rationale": "Borrar eliminaría los datos que la persona quiere conservar."
+      },
+      {
+        "text": "Seleccionar el volumen y pulsar Montar en Utilidad de Discos.",
+        "rationale": "Montar hace que macOS intente adjuntar el volumen existente al sistema de archivos."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-16",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Dos Mac cercanos necesitan intercambiar un archivo autorizado con AirDrop. Los ajustes del destinatario ya permiten recibirlo. ¿Qué dos radios deben estar activas para descubrir el otro Mac y transferir el archivo? Elige dos.",
+    "options": [
+      {
+        "text": "Bluetooth.",
+        "rationale": "AirDrop utiliza Bluetooth para descubrir dispositivos cercanos."
+      },
+      {
+        "text": "NFC.",
+        "rationale": "Los equipos no necesitan comunicación de campo cercano para descubrirse ni enviar el archivo."
+      },
+      {
+        "text": "Wi‑Fi.",
+        "rationale": "La transferencia se realiza por una conexión Wi‑Fi entre los dispositivos."
+      },
+      {
+        "text": "Radio de datos móviles.",
+        "rationale": "AirDrop transfiere el archivo por Wi‑Fi entre dispositivos y no requiere una conexión celular."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Descubrimiento Bluetooth y transferencia Wi‑Fi de AirDrop",
+        "url": "https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/222000-design-guide-cx-wireless-for-large-pub.html"
+      },
+      {
+        "label": "Cisco · AirDrop y comunicación entre dispositivos Apple",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/wireless/access-points/enterprise-best-practices-ios-ipados-wp.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-17",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Un MacBook dura mucho menos de lo previsto con batería. Soporte quiere detectar si algún proceso consume mucha energía antes de cambiar ajustes. ¿Dónde debería mirar primero?",
+    "options": [
+      {
+        "text": "En Almacenamiento, para comparar el tamaño instalado de las aplicaciones.",
+        "rationale": "El tamaño ocupado en disco no mide el consumo energético actual."
+      },
+      {
+        "text": "En la pestaña Energía de Monitor de Actividad.",
+        "rationale": "Las métricas de energía ayudan a identificar procesos con un impacto alto en la autonomía."
+      },
+      {
+        "text": "En la lista de redes Wi‑Fi conocidas.",
+        "rationale": "La lista de redes guardadas no desglosa el impacto energético por proceso."
+      },
+      {
+        "text": "En la cola de impresión del sistema.",
+        "rationale": "La cola muestra trabajos de impresión. El caso requiere comparar el consumo de los procesos activos."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-18",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "Un teléfono no indica carga con su cargador habitual. La toma funciona y el puerto no muestra daños visibles. ¿Qué prueba ayuda a aislar un fallo del cable sin desmontar el móvil?",
+    "options": [
+      {
+        "text": "Conectar el cargador y cambiar el brillo de pantalla.",
+        "rationale": "Reducir el consumo no prueba la continuidad del cable."
+      },
+      {
+        "text": "Restablecer el teléfono a los valores de fábrica.",
+        "rationale": "El restablecimiento puede perder datos y no prueba un componente de carga."
+      },
+      {
+        "text": "Sustituir solo el cable por uno compatible que se sepa que funciona.",
+        "rationale": "Cambiar una variable permite ver si la carga se recupera con el mismo adaptador y toma."
+      },
+      {
+        "text": "Probar ese mismo conjunto de cable y adaptador en otra toma.",
+        "rationale": "La toma actual ya se ha comprobado y el cable seguiría siendo el mismo."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Carga por USB de teléfonos móviles",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/800-series/userguide/w800_b_wireless-800-user-guide/w800_m_phone-setup.html"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-19",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "En un iPhone, los mensajes de una aplicación de colaboración aparecen al abrirla. Desde que se modificaron sus permisos, el teléfono no avisa mientras la pantalla está bloqueada. ¿Qué ajuste de la aplicación debería comprobarse?",
+    "options": [
+      {
+        "text": "El permiso de acceso a la cámara.",
+        "rationale": "Ese permiso permite usar la cámara, sin controlar los avisos de mensajes."
+      },
+      {
+        "text": "El permiso de acceso a la red local.",
+        "rationale": "El acceso a dispositivos de la red local no controla la presentación de notificaciones."
+      },
+      {
+        "text": "La disponibilidad del paquete de idioma.",
+        "rationale": "El idioma afecta al texto de la interfaz. La aplicación ya abre y muestra mensajes."
+      },
+      {
+        "text": "La autorización de notificaciones y su presentación en la pantalla bloqueada.",
+        "rationale": "iOS controla por aplicación si pueden aparecer los avisos en la pantalla de bloqueo."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Permisos de aplicaciones móviles",
+        "url": "https://help.webex.com/en-us/article/jywty8/iPhone-and-iPad"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-20",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Un equipo contrata capacidad de cómputo, red y discos virtuales. Su propio administrador instala y actualiza el sistema operativo de las máquinas. ¿Qué servicio está contratando?",
+    "options": [
+      {
+        "text": "Infraestructura como servicio (IaaS).",
+        "rationale": "El proveedor entrega los recursos básicos y el cliente conserva la gestión del sistema invitado."
+      },
+      {
+        "text": "Software como servicio (SaaS).",
+        "rationale": "Un cliente de SaaS utiliza una aplicación mantenida por el proveedor."
+      },
+      {
+        "text": "Plataforma como servicio (PaaS).",
+        "rationale": "PaaS suele abstraer el sistema operativo para que el cliente despliegue una aplicación."
+      },
+      {
+        "text": "Un servicio de correo gestionado.",
+        "rationale": "El escenario describe recursos básicos para distintos sistemas, sin una aplicación de correo concreta."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cloud computing y modelos de servicio",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-cloud-computing.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-21",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Un servidor físico ejecuta tres máquinas virtuales. ¿Qué componente asigna recursos del anfitrión a cada máquina y permite que se ejecuten varios invitados?",
+    "options": [
+      {
+        "text": "El sistema operativo invitado de la primera máquina.",
+        "rationale": "Cada invitado gestiona los recursos virtuales que recibe para sus propios procesos."
+      },
+      {
+        "text": "El hipervisor.",
+        "rationale": "El hipervisor administra la ejecución de las máquinas y presenta recursos virtuales a cada una."
+      },
+      {
+        "text": "El cliente de escritorio remoto.",
+        "rationale": "El cliente permite acceder a una sesión, sin arbitrar los recursos de todas las máquinas."
+      },
+      {
+        "text": "La aplicación principal de la tercera máquina.",
+        "rationale": "Una aplicación se ejecuta dentro de su invitado y no administra los recursos del resto."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Máquinas virtuales e hipervisores",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-a-virtual-machine.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-22",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "La aplicación de escritorio de reuniones deja de abrir una sesión minutos antes de que comience. La misma invitación ya se ha comprobado en otro equipo y el proveedor ofrece un cliente web compatible. ¿Qué alternativa permite recuperar el acceso inmediato con menos cambios?",
+    "options": [
+      {
+        "text": "Solicitar un enlace distinto al organizador.",
+        "rationale": "El vínculo existente ya se ha probado. Cambiarlo no aborda el cliente de escritorio."
+      },
+      {
+        "text": "Reinstalar Windows antes de entrar a la reunión.",
+        "rationale": "La reinstalación supone una interrupción larga y afecta a mucho más que la aplicación."
+      },
+      {
+        "text": "Abrir la invitación con el cliente web compatible.",
+        "rationale": "El acceso por navegador evita depender del cliente de escritorio mientras se investiga ese fallo."
+      },
+      {
+        "text": "Cambiar la contraseña de la cuenta de reuniones.",
+        "rationale": "La invitación funciona en otro equipo y no se ha observado un error de autenticación."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Resolución de problemas al entrar a una reunión",
+        "url": "https://help.webex.com/article/WBX9000018881"
+      },
+      {
+        "label": "Cisco Webex · Diagnóstico de la aplicación web",
+        "url": "https://help.webex.com/en-us/article/fl6xvi"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-23",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "El servidor de correo rechaza un mensaje e indica que sus adjuntos superan el límite. La empresa dispone de un repositorio autorizado para compartir archivos. ¿Qué permite enviar el material aplicando las reglas de acceso?",
+    "options": [
+      {
+        "text": "Cambiar el formato de texto del mensaje a HTML.",
+        "rationale": "El formato del cuerpo no elimina el límite de tamaño del adjunto."
+      },
+      {
+        "text": "Comprimir los adjuntos y reenviarlos sin comprobar cuánto ocupan.",
+        "rationale": "La compresión puede ser útil si reduce el tamaño lo suficiente. El tamaño resultante sigue sin conocerse."
+      },
+      {
+        "text": "Pedir al destinatario que limpie la caché del navegador.",
+        "rationale": "El rechazo lo genera el servidor de correo antes de que el destinatario abra el mensaje."
+      },
+      {
+        "text": "Subir los archivos al repositorio autorizado y enviar un enlace con acceso para los destinatarios.",
+        "rationale": "El correo lleva un enlace y los permisos del repositorio controlan quién descarga los archivos."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Límites de tamaño en mensajes de correo",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/ces/ces_16-0-3/user_guide/b_ESA_Admin_Guide_ces_16-0-3/b_ESA_Admin_Guide_12_1_chapter_01000.html"
+      },
+      {
+        "label": "Cisco Webex · Enlaces compartidos y permisos de archivos",
+        "url": "https://help.webex.com/article/n9p506"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-24",
+    "set": 2,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "Una persona puede abrir un archivo en la aplicación de productividad, pero aparece «Solo lectura». La propietaria confirma que compartió el vínculo con permiso de visualización. ¿Cómo debería resolverse si la persona necesita editar el original?",
+    "options": [
+      {
+        "text": "Pedir a la propietaria que otorgue permiso de edición a esa cuenta, si está autorizada.",
+        "rationale": "El permiso concedido explica el modo de apertura y puede cambiarlo quien administra el acceso."
+      },
+      {
+        "text": "Reinstalar la aplicación de escritorio.",
+        "rationale": "La edición depende del permiso de ese archivo y la aplicación ya puede abrirlo."
+      },
+      {
+        "text": "Guardar una copia local y editarla como si fuera el original.",
+        "rationale": "La copia se puede editar, pero sus cambios quedan fuera del archivo compartido."
+      },
+      {
+        "text": "Cambiar la extensión del archivo para que abra con otra aplicación.",
+        "rationale": "La extensión determina aspectos del formato. El vínculo seguiría concediendo solo visualización."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Edición de archivos y permisos",
+        "url": "https://help.webex.com/en-us/article/pp213c/Webex-View-or-Edit-Files-in-a-Linked-Folder"
+      },
+      {
+        "label": "Cisco Webex · Enlaces compartidos y permisos de archivos",
+        "url": "https://help.webex.com/article/n9p506"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-25",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Una usuaria va a devolver su portátil Windows y quiere recuperar sus documentos en otro. Sus carpetas están configuradas para sincronizar con OneDrive. ¿Qué comprobación debe hacer antes de entregar el equipo?",
+    "options": [
+      {
+        "text": "Seleccionar «Liberar espacio» y cerrar sesión inmediatamente.",
+        "rationale": "Liberar espacio elimina copias locales de contenidos disponibles en línea. El paso por sí solo no confirma que estén todos los archivos."
+      },
+      {
+        "text": "Comprobar el espacio libre de la partición de Windows.",
+        "rationale": "El espacio local no acredita que el contenido se haya transferido a la nube."
+      },
+      {
+        "text": "Verificar en OneDrive con la cuenta correcta que los archivos esperados se han sincronizado y se pueden abrir.",
+        "rationale": "Comprobar el destino confirma que los documentos estarán accesibles desde el equipo nuevo."
+      },
+      {
+        "text": "Contar los iconos que siguen en el Explorador de archivos.",
+        "rationale": "El número de iconos no distingue los archivos pendientes de los que ya están disponibles en línea."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      },
+      {
+        "label": "Cisco Webex · Enlaces compartidos y permisos de archivos",
+        "url": "https://help.webex.com/article/n9p506"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-26",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "El portátil Windows se suspende tras pocos minutos de inactividad. Cuando está enchufado se necesita que siga ejecutando una tarea larga aunque la pantalla se apague. ¿Qué ajuste afecta directamente al problema?",
+    "options": [
+      {
+        "text": "Aumentar el brillo de la pantalla cuando esté enchufado.",
+        "rationale": "El brillo cambia la luz del panel y no la transición del equipo a suspensión."
+      },
+      {
+        "text": "Cambiar la resolución del monitor externo.",
+        "rationale": "La resolución no controla cuándo se suspende el equipo."
+      },
+      {
+        "text": "Aumentar el tiempo para apagar la pantalla y dejar igual el tiempo de suspensión.",
+        "rationale": "El equipo todavía pasaría a suspensión al vencerse ese segundo plazo."
+      },
+      {
+        "text": "Ampliar el tiempo de suspensión con alimentación de red.",
+        "rationale": "El temporizador de suspensión y el apagado de pantalla son ajustes separados."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-27",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Un usuario necesita ampliar temporalmente una parte pequeña de la pantalla de Windows para leer un cuadro de diálogo. Quiere mantener la resolución original. ¿Qué función le conviene?",
+    "options": [
+      {
+        "text": "La Lupa de Windows.",
+        "rationale": "La Lupa amplía el contenido en pantalla de forma temporal sin cambiar la resolución del monitor."
+      },
+      {
+        "text": "Los subtítulos en directo.",
+        "rationale": "Los subtítulos convierten el audio en texto. El usuario quiere ampliar texto que ya está visible."
+      },
+      {
+        "text": "La distribución de teclado en pantalla.",
+        "rationale": "El teclado en pantalla ofrece otra forma de introducir texto y no amplía la zona."
+      },
+      {
+        "text": "El filtro de color.",
+        "rationale": "Los filtros adaptan la percepción de colores y mantienen el tamaño de los elementos."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Funciones de accesibilidad y Lupa de Windows",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/feature/guide/cisco-secure-client-features-licenses-and-oss-release-5.pdf#page=19"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-28",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "En macOS, un navegador muestra su vista previa de la cámara, pero al intentar compartir pantalla solo ofrece una vista vacía. El navegador carece del permiso de grabación de pantalla. ¿Qué acción corresponde?",
+    "options": [
+      {
+        "text": "Aumentar la resolución de pantalla antes de compartir.",
+        "rationale": "Cambiar la resolución no da al navegador permiso para capturar lo que aparece en el escritorio."
+      },
+      {
+        "text": "Autorizar la captura de pantalla para el navegador en Privacidad y seguridad y reiniciarlo si se solicita.",
+        "rationale": "Ese permiso del sistema es distinto del de cámara y habilita la captura en la aplicación autorizada."
+      },
+      {
+        "text": "Retirar y volver a conceder el permiso del micrófono.",
+        "rationale": "El micrófono interviene en la entrada de audio. Su permiso no controla la captura visual."
+      },
+      {
+        "text": "Cambiar de cámara en la aplicación web.",
+        "rationale": "La vista previa de la cámara ya funciona. El escritorio utiliza otra función del sistema."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Permisos de cámara, micrófono y pantalla",
+        "url": "https://help.webex.com/article/uivl6j"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-29",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "En un Mac con escritorio extendido, el monitor externo se encuentra físicamente a la izquierda. Para que el cursor llegue a él, la usuaria tiene que moverlo hacia la derecha. ¿Qué debe cambiar?",
+    "options": [
+      {
+        "text": "La orientación de la pantalla de vertical a horizontal.",
+        "rationale": "La orientación rota la imagen dentro del monitor, pero no cambia su posición respecto a la otra pantalla."
+      },
+      {
+        "text": "El modo de pantalla a duplicación.",
+        "rationale": "Duplicar elimina el escritorio independiente que la usuaria ya utiliza."
+      },
+      {
+        "text": "La disposición de las pantallas, colocando el monitor externo a la izquierda.",
+        "rationale": "La posición representada en la configuración determina por qué borde pasa el cursor de una pantalla a otra."
+      },
+      {
+        "text": "El perfil de color del monitor externo.",
+        "rationale": "El perfil de color afecta la reproducción visual y no el recorrido del puntero."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-30",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Una persona con baja visión quiere que el Mac lea los elementos de la interfaz y permita recorrerlos con el teclado. ¿Qué función de accesibilidad proporciona esas dos capacidades?",
+    "options": [
+      {
+        "text": "Reducir movimiento.",
+        "rationale": "Reducir movimiento limita animaciones y transiciones, pero no lee la interfaz."
+      },
+      {
+        "text": "Zoom.",
+        "rationale": "Zoom agranda la imagen y deja a la usuaria interpretar visualmente lo que aparece."
+      },
+      {
+        "text": "Aumentar contraste.",
+        "rationale": "El contraste mejora la separación visual entre elementos, sin ofrecer lectura hablada."
+      },
+      {
+        "text": "VoiceOver.",
+        "rationale": "El lector de pantalla describe los elementos enfocados y permite navegar con el teclado."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Informe de accesibilidad de Webex para macOS y VoiceOver",
+        "url": "https://www.cisco.com/c/dam/en_us/about/responsibility/accessibility/downloads/vpats/VPAT_Cisco_Webex_App_on_Webex_Suite_Meeting_Plaform_for_Mac_v43-8.pdf#page=1"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-31",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "En un móvil recién configurado, la cuenta de correo abre en la web. El cliente móvil falla al enviar, aunque recibe mensajes, y la organización exige ajustes separados para el servidor saliente. ¿Qué debe comprobar soporte?",
+    "options": [
+      {
+        "text": "La configuración y autenticación del servidor SMTP.",
+        "rationale": "SMTP es el protocolo de envío. Su servidor y credenciales pueden diferir de los ajustes usados para recibir."
+      },
+      {
+        "text": "La frecuencia de sincronización del correo entrante.",
+        "rationale": "La frecuencia determina cuándo se consultan mensajes nuevos, no la conexión de envío."
+      },
+      {
+        "text": "El permiso del teléfono para enviar notificaciones.",
+        "rationale": "Ese permiso modifica los avisos locales, sin autenticar el envío de correo."
+      },
+      {
+        "text": "El servidor IMAP entrante como única comprobación.",
+        "rationale": "IMAP se usa para consultar y sincronizar el buzón. La recepción ya funciona."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Configuración y diagnóstico de autenticación SMTP",
+        "url": "https://www.cisco.com/c/en/us/support/docs/ip/simple-mail-transfer-protocol-smtp/225520-configure-and-troubleshoot-oauth-based.html"
+      },
+      {
+        "label": "Cisco · Resolución de problemas de inicio de sesión y envío de correo",
+        "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/connection/14/troubleshooting/guide/b_14cuctsg/b_14cuctsg_chapter_0111.pdf#page=3"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-32",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "Una aplicación Android se queda con una pantalla antigua después de una actualización. El fabricante indica que se puede borrar su caché. El usuario quiere conservar la cuenta y la configuración local. ¿Qué acción es la más ajustada?",
+    "options": [
+      {
+        "text": "Borrar todo el almacenamiento de la aplicación.",
+        "rationale": "Eliminar los datos locales puede quitar configuración y sesión y exige configurarla de nuevo."
+      },
+      {
+        "text": "Borrar la caché de esa aplicación desde sus ajustes.",
+        "rationale": "La caché contiene archivos temporales. Es la opción específica para descartarlos sin borrar todo el almacenamiento."
+      },
+      {
+        "text": "Desinstalar y reinstalar la aplicación.",
+        "rationale": "La reinstalación implica una intervención mayor y puede descartar datos locales o la sesión."
+      },
+      {
+        "text": "Restablecer todas las preferencias de aplicaciones del teléfono.",
+        "rationale": "El cambio se aplicaría de forma amplia sin limpiar específicamente los archivos temporales de la aplicación."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Diagnóstico de problemas en la aplicación móvil",
+        "url": "https://help.webex.com/en-us/article/WBX9000036488"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-33",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Los desarrolladores suben el código de una aplicación propia a un entorno que ya les proporciona ejecución y gestión de infraestructura. ¿Qué modelo de servicio describe ese entorno?",
+    "options": [
+      {
+        "text": "Software como servicio (SaaS).",
+        "rationale": "SaaS entrega un producto ya operado por el proveedor. En este caso los desarrolladores despliegan su propio código."
+      },
+      {
+        "text": "Infraestructura como servicio (IaaS).",
+        "rationale": "IaaS entrega recursos básicos. Este servicio también administra el entorno que ejecuta la aplicación."
+      },
+      {
+        "text": "Plataforma como servicio (PaaS).",
+        "rationale": "PaaS ofrece un entorno gestionado de ejecución para que el cliente publique sus aplicaciones."
+      },
+      {
+        "text": "Nube privada.",
+        "rationale": "La expresión describe quién usa la nube. El caso describe el reparto de responsabilidades de un servicio."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cloud computing y modelos de servicio",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-cloud-computing.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-34",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "La empresa ejecuta ciertas aplicaciones en una nube privada y otras en una pública. Ambas se integran para intercambiar datos y ejecutar partes del mismo proceso. ¿Qué modelo de despliegue encaja?",
+    "options": [
+      {
+        "text": "Nube privada aislada.",
+        "rationale": "La arquitectura utiliza también una nube pública integrada."
+      },
+      {
+        "text": "Nube pública exclusivamente.",
+        "rationale": "Parte de la carga vive en una infraestructura privada."
+      },
+      {
+        "text": "Servidor local sin servicios en la nube.",
+        "rationale": "La empresa utiliza dos entornos de nube y los integra."
+      },
+      {
+        "text": "Nube híbrida.",
+        "rationale": "El modelo combina entornos públicos y privados que cooperan."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cloud computing y modelos de servicio",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-cloud-computing.html"
+      },
+      {
+        "label": "Cisco · Temas de tecnología en la nube",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/index.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-35",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "En una reunión, los participantes oyen mal a una persona. La prueba previa muestra que la aplicación usa el micrófono integrado del portátil en vez del auricular que tiene puesto. ¿Qué prueba es más directa?",
+    "options": [
+      {
+        "text": "Seleccionar el micrófono del auricular en la aplicación y repetir la prueba de entrada.",
+        "rationale": "Eso dirige la captura al dispositivo previsto y permite verificar el efecto antes de volver a la reunión."
+      },
+      {
+        "text": "Seleccionar el auricular únicamente como altavoz.",
+        "rationale": "Elegir la salida cambia lo que oye la persona, no el micrófono que transmite su voz."
+      },
+      {
+        "text": "Ajustar el volumen de los altavoces de los demás participantes.",
+        "rationale": "El problema observado está en la fuente de audio de quien habla."
+      },
+      {
+        "text": "Desactivar el vídeo de la persona afectada.",
+        "rationale": "Desactivar el vídeo puede liberar ancho de banda, pero dejaría seleccionado el micrófono incorrecto."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Selección de altavoz, micrófono y vídeo",
+        "url": "https://help.webex.com/en-us/article/nt2ig0y"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-36",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "Al instalar el cliente oficial de Webex en Windows, el registro indica que falta Microsoft Edge WebView2, un componente requerido. El equipo usa otro navegador como predeterminado. ¿Qué debe hacer el técnico?",
+    "options": [
+      {
+        "text": "Cambiar el navegador predeterminado a Microsoft Edge.",
+        "rationale": "El navegador que abre los enlaces y el componente de ejecución integrado en la aplicación son elementos distintos."
+      },
+      {
+        "text": "Desplegar el componente WebView2 por el canal autorizado y verificar de nuevo la aplicación.",
+        "rationale": "Webex utiliza WebView2 como dependencia integrada. Proveer ese componente atiende el requisito señalado."
+      },
+      {
+        "text": "Borrar la caché del navegador actual.",
+        "rationale": "La caché no instala el componente identificado en el registro."
+      },
+      {
+        "text": "Pedir una nueva licencia de organizador para la cuenta.",
+        "rationale": "La licencia controla funciones del servicio y no añade los componentes que necesita el programa en Windows."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Requisitos, instalación y actualizaciones",
+        "url": "https://help.webex.com/en-us/article/nw5p67g"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-37",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Al encender un PC, Windows arranca sin problema si se retira una memoria USB. El menú de firmware confirma que la memoria tiene prioridad sobre el disco interno. ¿Qué cambio autorizado evita que el periférico vuelva a interferir?",
+    "options": [
+      {
+        "text": "Desactivar las aplicaciones de inicio de sesión.",
+        "rationale": "Esas aplicaciones se ejecutan después de cargar Windows y el bloqueo ocurre antes."
+      },
+      {
+        "text": "Dar prioridad al gestor de arranque de Windows del disco interno.",
+        "rationale": "El firmware intentará iniciar el disco del sistema primero aunque la memoria siga conectada."
+      },
+      {
+        "text": "Cambiar el tiempo de suspensión de Windows.",
+        "rationale": "Los valores de suspensión no intervienen al elegir el dispositivo de arranque."
+      },
+      {
+        "text": "Reparar el perfil de usuario que inicia sesión.",
+        "rationale": "El sistema ni siquiera ha llegado a la fase de iniciar la sesión."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Prioridad de Windows Boot Manager en UEFI",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/e/3-0/sw/gui/config/guide/b_3_x_GUI_Config_Guide.pdf#page=107"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-38",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Una página actualizada se ve correctamente en una ventana privada de Edge, mientras la ventana normal sigue sirviendo imágenes antiguas. La usuaria quiere conservar sus contraseñas guardadas. ¿Qué puede probar?",
+    "options": [
+      {
+        "text": "Eliminar únicamente el historial de descargas.",
+        "rationale": "Esa lista no guarda los recursos gráficos de las páginas visitadas."
+      },
+      {
+        "text": "Borrar las contraseñas guardadas para el sitio.",
+        "rationale": "Las contraseñas no son las imágenes almacenadas y la usuaria quiere conservarlas."
+      },
+      {
+        "text": "Borrar imágenes y archivos en caché, dejando sin marcar las contraseñas guardadas.",
+        "rationale": "El navegador volverá a solicitar los recursos y conservará las credenciales guardadas."
+      },
+      {
+        "text": "Restaurar todos los valores predeterminados de Windows.",
+        "rationale": "El síntoma está limitado a un contexto del navegador y no requiere restablecer el sistema."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Resolución de problemas al entrar a una reunión",
+        "url": "https://help.webex.com/article/WBX9000018881"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-39",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "En un Mac con esta función, el brillo del panel integrado baja al cambiar la iluminación de la sala. El usuario quiere mantener un nivel fijo. ¿Qué configuración debe revisar?",
+    "options": [
+      {
+        "text": "La frecuencia de actualización de la pantalla.",
+        "rationale": "La frecuencia cambia cuántas veces se actualiza la imagen por segundo. El ajuste no fija su brillo."
+      },
+      {
+        "text": "El horario de Night Shift.",
+        "rationale": "Night Shift cambia la temperatura de color y es independiente del ajuste automático de brillo."
+      },
+      {
+        "text": "La pantalla que está configurada como principal.",
+        "rationale": "Elegir la pantalla principal no desactiva la respuesta del panel a la luz ambiental."
+      },
+      {
+        "text": "El ajuste de brillo automático de la pantalla integrada.",
+        "rationale": "Desactivarlo permite mantener un nivel manual frente a los cambios de luz ambiental."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-40",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Una usuaria abre iCloud Drive en un Mac de sustitución y no encuentra sus documentos sincronizados. Comprueba que inició sesión con otra cuenta de Apple. ¿Qué debe verificar antes de crear copias nuevas?",
+    "options": [
+      {
+        "text": "Que accede al iCloud Drive de la cuenta original y encuentra allí los documentos esperados.",
+        "rationale": "Los datos sincronizados se guardan en la cuenta con la que se configuró el servicio."
+      },
+      {
+        "text": "Que AirDrop permite recibir archivos de cualquier persona.",
+        "rationale": "AirDrop transfiere archivos entre equipos cercanos. No recupera archivos de otra cuenta de iCloud."
+      },
+      {
+        "text": "Que Time Machine tiene seleccionado un disco vacío.",
+        "rationale": "Elegir un disco vacío no da acceso a archivos que ya están sincronizados en una cuenta."
+      },
+      {
+        "text": "Que las ventanas del Finder muestran archivos ocultos.",
+        "rationale": "Mostrar archivos ocultos no hace visibles los datos de otra cuenta en iCloud."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-41",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "Tras actualizar el sistema del móvil, la interfaz se queda bloqueada y no responde al gesto de apagado normal. ¿Qué acción de bajo impacto debe probarse con las instrucciones del fabricante?",
+    "options": [
+      {
+        "text": "Restablecer el equipo a fábrica desde el menú de recuperación.",
+        "rationale": "El restablecimiento borra datos y es una medida de mayor impacto para este síntoma inicial."
+      },
+      {
+        "text": "Reiniciar el móvil de forma forzada con la secuencia indicada para ese modelo.",
+        "rationale": "El reinicio forzado recupera la ejecución cuando la interfaz no responde y no equivale a borrar el dispositivo."
+      },
+      {
+        "text": "Eliminar el perfil de trabajo de forma remota.",
+        "rationale": "La eliminación afecta a datos de trabajo y no hay evidencia de que el perfil cause el bloqueo."
+      },
+      {
+        "text": "Extraer la tarjeta SIM y esperar a que el sistema reinicie.",
+        "rationale": "Retirar la SIM modifica la conectividad celular y no fuerza un reinicio de la interfaz."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Webex · Diagnóstico de problemas en la aplicación móvil",
+        "url": "https://help.webex.com/en-us/article/WBX9000036488"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-42",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "Tras una baja, TI debe retirar las aplicaciones y los datos del perfil de trabajo de un Android personal. El procedimiento aprobado permite una retirada selectiva. ¿Qué acción cumple el objetivo indicado?",
+    "options": [
+      {
+        "text": "Restablecer por completo el teléfono mediante el MDM.",
+        "rationale": "El borrado completo afectaría también a los datos del propietario."
+      },
+      {
+        "text": "Desactivar el Wi‑Fi del equipo desde el panel de administración.",
+        "rationale": "La conectividad no elimina el perfil ni sus datos."
+      },
+      {
+        "text": "Retirar de forma administrada solo el perfil de trabajo.",
+        "rationale": "El perfil de trabajo separa las aplicaciones y los datos corporativos de los personales."
+      },
+      {
+        "text": "Bloquear el teléfono con un PIN nuevo para la empresa.",
+        "rationale": "Un bloqueo no retira los datos corporativos e impediría a la persona el acceso normal a su teléfono."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Meraki · Separación de perfiles personales y de trabajo",
+        "url": "https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Install_and_Get_Started/Device_Enrollment/Containerization_with_Systems_Manager"
+      },
+      {
+        "label": "Cisco Meraki · Borrado selectivo en equipos gestionados",
+        "url": "https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Operate_and_Maintain/Monitoring_and_Reporting/Selective_Wipe_and_Device_Quarantine_in_Systems_Manager"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-43",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "En un iPhone, una aplicación de colaboración funciona por Wi‑Fi. Al desactivarlo, el navegador sigue funcionando mediante datos móviles, pero esa aplicación indica que no tiene conexión. ¿Qué ajuste de iOS comprueba el alcance observado?",
+    "options": [
+      {
+        "text": "La itinerancia de datos para todo el equipo.",
+        "rationale": "La conexión celular ya funciona en el navegador. La itinerancia no explica por sí sola el fallo de una aplicación."
+      },
+      {
+        "text": "El idioma individual de la aplicación.",
+        "rationale": "El idioma modifica los textos de la interfaz y no autoriza el tráfico celular."
+      },
+      {
+        "text": "La lista de redes Wi‑Fi recordadas.",
+        "rationale": "Con Wi‑Fi desactivado, las redes recordadas no determinan el acceso por datos móviles."
+      },
+      {
+        "text": "La autorización de datos móviles para esa aplicación.",
+        "rationale": "iOS permite decidir por aplicación si puede usar la conexión de datos móviles."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Permisos de aplicaciones móviles",
+        "url": "https://help.webex.com/en-us/article/jywty8/iPhone-and-iPad"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-44",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Un empleado abre su entorno de trabajo desde un terminal ligero. El sistema operativo de escritorio y sus aplicaciones se ejecutan en el centro de datos y el terminal muestra la sesión. ¿Qué arquitectura describe el caso?",
+    "options": [
+      {
+        "text": "Infraestructura de escritorios virtuales (VDI).",
+        "rationale": "El escritorio se ejecuta en infraestructura central y el terminal sirve para interactuar con él a distancia."
+      },
+      {
+        "text": "Instalación local en el terminal.",
+        "rationale": "En una instalación local, el sistema de escritorio y sus aplicaciones se ejecutarían en el terminal."
+      },
+      {
+        "text": "Software como servicio de correo únicamente.",
+        "rationale": "El usuario accede a un escritorio completo que puede incluir varias aplicaciones."
+      },
+      {
+        "text": "Sincronización de carpetas personales.",
+        "rationale": "La sincronización comparte archivos, pero no ejecuta un escritorio remoto."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Infraestructura de escritorios virtuales",
+        "url": "https://www.cisco.com/c/en/us/solutions/data-center-virtualization/desktop-virtualization/index.html"
+      },
+      {
+        "label": "Cisco · Máquinas virtuales e hipervisores",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-a-virtual-machine.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-45",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "El equipo de virtualización necesita probar un cambio en una VM de laboratorio. Ya hay una copia de seguridad independiente y la plataforma admite guardar el estado de la VM para una reversión rápida. ¿Qué función corresponde?",
+    "options": [
+      {
+        "text": "Aumentar la memoria virtual de la máquina.",
+        "rationale": "Añadir memoria puede cambiar el rendimiento, pero no guarda el estado previo."
+      },
+      {
+        "text": "Tomar una instantánea de la máquina virtual antes del cambio.",
+        "rationale": "Una instantánea permite regresar al estado capturado según la plataforma y el tipo de instantánea."
+      },
+      {
+        "text": "Crear un acceso directo al escritorio de la máquina.",
+        "rationale": "El acceso directo conserva la ubicación de una sesión y no el estado de la máquina."
+      },
+      {
+        "text": "Copiar los registros de instalación a una carpeta compartida.",
+        "rationale": "Los registros aportan evidencia del cambio, sin restaurar por sí solos el estado anterior."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Instantánea de máquina virtual y copia de seguridad",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/telepresence/infrastructure/vcs/config_guide/Cisco_VCS_Virtual_Machine_Deployment_Guide_X7-2.pdf#page=13"
+      },
+      {
+        "label": "Cisco · Máquinas virtuales e hipervisores",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-a-virtual-machine.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-46",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Una VM alojada en Google Cloud no responde después de que su propietario cambiara la configuración del sistema operativo invitado. El panel del proveedor muestra que la infraestructura está en servicio. ¿A quién se dirige primero el ticket?",
+    "options": [
+      {
+        "text": "A soporte de facturación de Google Cloud.",
+        "rationale": "La evidencia apunta a una modificación del sistema invitado, no a facturación."
+      },
+      {
+        "text": "Al equipo que mantiene la aplicación SaaS de correo.",
+        "rationale": "La aplicación de correo no gestiona ese sistema operativo."
+      },
+      {
+        "text": "Al equipo que administra el sistema operativo de la VM.",
+        "rationale": "En IaaS, el cliente suele mantener el sistema invitado y su cambio coincide con el fallo."
+      },
+      {
+        "text": "Al equipo del hipervisor local de la oficina.",
+        "rationale": "La VM se aloja en Google Cloud. El hipervisor local no ejecuta esa carga."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cloud computing y modelos de servicio",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-cloud-computing.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-47",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "Varias oficinas informan al mismo tiempo de fallos al entrar a reuniones, tanto en el cliente web como en el de escritorio. Otros servicios de Internet están disponibles. ¿Qué comprobación reduce el riesgo de intervenir innecesariamente en cada equipo?",
+    "options": [
+      {
+        "text": "Modificar la caché del navegador de todos los usuarios.",
+        "rationale": "Los síntomas también ocurren en el cliente de escritorio y en oficinas distintas."
+      },
+      {
+        "text": "Reinstalar el cliente de escritorio en cada oficina.",
+        "rationale": "La reinstalación no aborda de forma directa un fallo presente también en la web."
+      },
+      {
+        "text": "Pedir a todos los asistentes que cambien su contraseña.",
+        "rationale": "No se ha identificado un error de credenciales común a todas las personas afectadas."
+      },
+      {
+        "text": "Consultar el estado del servicio y comparar la hora y el componente de una incidencia publicada con los síntomas.",
+        "rationale": "La coincidencia de alcance y horario permite valorar si hay una interrupción general antes de hacer cambios locales."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Resolución de problemas al entrar a una reunión",
+        "url": "https://help.webex.com/article/WBX9000018881"
+      },
+      {
+        "label": "Cisco Webex · Comprobación de servicios y conectividad",
+        "url": "https://help.webex.com/article/n2g8glg"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-48",
+    "set": 4,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "La organizadora de una reunión cambió la hora en el calendario pero parte del equipo conserva la invitación anterior con la hora original. ¿Qué debe utilizar para distribuir la corrección?",
+    "options": [
+      {
+        "text": "Enviar la actualización de la invitación desde el evento que organiza.",
+        "rationale": "Actualizar el evento y notificar a las personas invitadas permite conservar una única referencia con la hora vigente."
+      },
+      {
+        "text": "Editar solo una copia del evento en el calendario de otro asistente.",
+        "rationale": "Modificar una copia local no actualiza la invitación oficial para todo el grupo."
+      },
+      {
+        "text": "Borrar el evento del calendario personal y conservar sin aviso la invitación anterior.",
+        "rationale": "El resto de las personas seguirá viendo la convocatoria anterior."
+      },
+      {
+        "text": "Cambiar la zona horaria del equipo de la organizadora.",
+        "rationale": "La zona horaria de un solo equipo no comunica una nueva hora a los asistentes."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Actualizaciones de invitaciones del calendario",
+        "url": "https://help.webex.com/article/wy517z"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-49",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Un fallo empezó después del mantenimiento nocturno de Windows. Soporte quiere comprobar qué parches instaló el equipo y en qué fecha antes de plantear un cambio. ¿Qué debe abrir?",
+    "options": [
+      {
+        "text": "El historial de descargas del navegador.",
+        "rationale": "El historial del navegador no muestra los paquetes gestionados por Windows Update."
+      },
+      {
+        "text": "El Administrador de tareas en la pestaña Procesos.",
+        "rationale": "La lista de procesos activos no contiene el historial de parches instalados."
+      },
+      {
+        "text": "El historial de actualizaciones de Windows Update.",
+        "rationale": "El historial permite cotejar las actualizaciones instaladas y sus fechas con el inicio del fallo."
+      },
+      {
+        "text": "La opción para instalar todas las actualizaciones disponibles.",
+        "rationale": "Buscar o instalar parches añade cambios. La tarea inicial es obtener el historial existente."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Diagnóstico de actualizaciones y procesos de Windows",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/anyconnect40/administration/guide/b_AnyConnect_Administrator_Guide_4-0/troubleshoot-anyconnect.html"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-50",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Un monitor externo muestra bien la imagen. El control de brillo de Windows solo modifica el panel integrado y el monitor externo tiene su propio menú de ajuste. ¿Qué debe usar la usuaria para bajar el brillo externo?",
+    "options": [
+      {
+        "text": "La escala de Windows para el monitor externo.",
+        "rationale": "La escala cambia el tamaño de texto y controles."
+      },
+      {
+        "text": "El ajuste de resolución del monitor externo.",
+        "rationale": "La resolución cambia la cantidad de píxeles de la imagen. El brillo del panel se ajusta aparte."
+      },
+      {
+        "text": "La opción de duplicar pantallas.",
+        "rationale": "Duplicar copia el contenido de una pantalla en otra y no regula el panel externo."
+      },
+      {
+        "text": "El control Brillo del propio monitor, mediante su menú.",
+        "rationale": "En ese equipo, el menú del monitor ajusta directamente el brillo del panel externo."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-51",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Una aplicación auxiliar de Windows funciona correctamente, pero se abre sola en cada inicio de sesión. El usuario quiere conservarla y seguir abriéndola a mano. ¿Qué puede hacer soporte?",
+    "options": [
+      {
+        "text": "Desactivar su entrada en Aplicaciones de inicio del Administrador de tareas.",
+        "rationale": "Esto impide su arranque automático y conserva la aplicación disponible para abrirla manualmente."
+      },
+      {
+        "text": "Finalizar su proceso una vez.",
+        "rationale": "El proceso se cierra esa vez, pero su entrada de inicio sigue activa."
+      },
+      {
+        "text": "Desinstalarla desde la lista de aplicaciones.",
+        "rationale": "La desinstalación quitaría la posibilidad de abrirla a mano."
+      },
+      {
+        "text": "Quitar la asociación entre la aplicación y sus archivos.",
+        "rationale": "La asociación regula qué programa abre ciertos archivos y no controla esa entrada de inicio."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Webex · Requisitos, instalación y actualizaciones",
+        "url": "https://help.webex.com/en-us/article/nw5p67g"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-52",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Un disco externo montado en macOS no se expulsa. Finder indica que una aplicación está usando un archivo del disco. ¿Qué secuencia protege mejor los datos?",
+    "options": [
+      {
+        "text": "Desconectar el cable y comprobar más tarde si el archivo abre.",
+        "rationale": "Desconectar mientras se usa el disco puede interrumpir operaciones sobre el archivo."
+      },
+      {
+        "text": "Guardar y cerrar los documentos abiertos del disco, cerrar la aplicación si es necesario y volver a expulsarlo.",
+        "rationale": "Así se liberan los archivos en uso y el sistema puede desmontar el volumen de forma ordenada."
+      },
+      {
+        "text": "Desactivar el ajuste que muestra discos externos en Finder.",
+        "rationale": "Ocultar el icono no cierra los archivos ni desmonta el volumen."
+      },
+      {
+        "text": "Mover el archivo abierto a la papelera y retirar el disco.",
+        "rationale": "Moverlo puede afectar a sus datos y no resuelve de forma segura su uso actual."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-53",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "En un Mac, una aplicación suele congelarse mientras el resto del sistema sigue respondiendo. Antes de forzar la salida, soporte quiere comprobar si el proceso está consumiendo CPU o aparece como «No responde». ¿Qué vista le da ambos datos?",
+    "options": [
+      {
+        "text": "La sección de almacenamiento de Ajustes del Sistema.",
+        "rationale": "Esa vista compara el espacio de disco y no describe el estado de los procesos."
+      },
+      {
+        "text": "La pestaña de información general de Acerca de este Mac.",
+        "rationale": "Muestra características del sistema, sin el estado de cada aplicación en ejecución."
+      },
+      {
+        "text": "La lista de procesos y CPU en Monitor de Actividad.",
+        "rationale": "Monitor de Actividad muestra uso de CPU y permite identificar procesos que no responden."
+      },
+      {
+        "text": "La lista de elementos de inicio de sesión.",
+        "rationale": "Indica qué se abre al iniciar sesión y deja fuera el estado de ejecución actual."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-54",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "Un iPhone tiene una línea personal y una eSIM corporativa activas. Al marcar números nuevos, la aplicación Teléfono usa la línea personal. La usuaria quiere que las llamadas nuevas salgan normalmente por la línea de trabajo. ¿Qué ajuste corresponde?",
+    "options": [
+      {
+        "text": "Seleccionar la eSIM como línea predeterminada de datos móviles.",
+        "rationale": "La línea de datos controla la conexión de Internet y puede ser distinta de la línea predeterminada de voz."
+      },
+      {
+        "text": "Cambiar la cuenta que se usa en iMessage.",
+        "rationale": "La cuenta de iMessage no determina la línea que utiliza la aplicación Teléfono para marcar números nuevos."
+      },
+      {
+        "text": "Eliminar la eSIM y volver a instalarla.",
+        "rationale": "La eSIM ya está activa. Volver a instalarla no selecciona por sí solo la línea para nuevas llamadas."
+      },
+      {
+        "text": "Seleccionar la línea de trabajo como línea de voz predeterminada.",
+        "rationale": "Ese ajuste decide qué línea se usa para los números sin una preferencia previa."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Selección de la línea de voz y de datos en iPhone",
+        "url": "https://www.cisco.com/c/en/us/support/docs/unified-communications/webex-calling/220178-configure-webex-calling-esim-webex-go.html"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-55",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "En una flota Android, la aplicación de colaboración se actualizó y el fabricante dejó de admitir una versión del sistema. La tienda corporativa marca la actualización como incompatible en un solo móvil. ¿Qué dos datos deben compararse para verificar esa causa? Elige dos.",
+    "options": [
+      {
+        "text": "La versión de Android instalada en el móvil afectado.",
+        "rationale": "Es la versión real que debe cumplir el requisito de la aplicación."
+      },
+      {
+        "text": "La cantidad de reuniones guardadas en el calendario.",
+        "rationale": "El contenido del calendario no determina la compatibilidad con Android."
+      },
+      {
+        "text": "La versión mínima de Android que declara la versión publicada de la aplicación.",
+        "rationale": "El requisito oficial permite saber si el móvil aún está dentro de las versiones admitidas."
+      },
+      {
+        "text": "La versión del cliente de colaboración del ordenador del usuario.",
+        "rationale": "El cliente de escritorio tiene requisitos distintos y no determina la instalación móvil."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Diagnóstico de problemas en la aplicación móvil",
+        "url": "https://help.webex.com/en-us/article/WBX9000036488"
+      },
+      {
+        "label": "Cisco Webex · Requisitos, instalación y actualizaciones",
+        "url": "https://help.webex.com/en-us/article/nw5p67g"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-56",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "Un iPhone inscrito en la gestión corporativa perdió el acceso al correo al caducar un perfil gestionado. El usuario podría instalar un perfil que encontró en un foro. ¿Qué respuesta corresponde a soporte?",
+    "options": [
+      {
+        "text": "Instalar el perfil del foro y abrir el correo para ver si funciona.",
+        "rationale": "Un perfil externo puede cambiar ajustes y credenciales sin autorización."
+      },
+      {
+        "text": "Verificar el estado del dispositivo en la gestión corporativa y renovar el perfil por el canal oficial.",
+        "rationale": "El equipo administrador puede volver a desplegar la configuración vigente para el dispositivo inscrito."
+      },
+      {
+        "text": "Reenviar los mensajes a una cuenta personal mientras le permiten instalar otro perfil.",
+        "rationale": "Eso traslada datos corporativos fuera del canal autorizado y deja pendiente la causa."
+      },
+      {
+        "text": "Desactivar las notificaciones de correo y volver a activarlas.",
+        "rationale": "Los avisos no restauran la configuración administrada ni el acceso al correo."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Perfiles de configuración gestionados en dispositivos Apple",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/wireless/access-points/enterprise-best-practices-ios-ipados-wp.html"
+      },
+      {
+        "label": "Cisco Meraki · Separación de perfiles personales y de trabajo",
+        "url": "https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Install_and_Get_Started/Device_Enrollment/Containerization_with_Systems_Manager"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-57",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Una organización reserva una infraestructura de nube para uso exclusivo. La administra un proveedor en su propio centro de datos y ofrece recursos bajo demanda. ¿Cómo se clasifica por el acceso descrito?",
+    "options": [
+      {
+        "text": "Nube pública, por estar físicamente en el centro del proveedor.",
+        "rationale": "La ubicación por sí sola no determina si otros clientes pueden usar la nube."
+      },
+      {
+        "text": "Nube híbrida, porque intervienen dos organizaciones.",
+        "rationale": "Un proveedor externo no implica que se integren una nube pública y otra privada."
+      },
+      {
+        "text": "Nube privada, por estar aprovisionada exclusivamente para esa organización.",
+        "rationale": "La infraestructura puede alojarse en instalaciones de un tercero y seguir siendo de uso exclusivo."
+      },
+      {
+        "text": "Software como servicio, porque el proveedor administra la infraestructura.",
+        "rationale": "SaaS clasifica una forma de consumir aplicaciones. La pregunta trata de acceso a la infraestructura."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cloud computing y modelos de servicio",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-cloud-computing.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-58",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Soporte quiere probar dos versiones de una aplicación que requieren sistemas operativos distintos. Solo dispone de un servidor físico con recursos suficientes y necesita ejecutar las pruebas a la vez. ¿Qué diseño encaja?",
+    "options": [
+      {
+        "text": "Instalar los dos sistemas en arranque dual.",
+        "rationale": "El arranque dual alterna entre sistemas después de reiniciar y no cumple la ejecución simultánea."
+      },
+      {
+        "text": "Usar dos perfiles de usuario en el mismo sistema operativo.",
+        "rationale": "Los perfiles comparten el mismo sistema y no permiten satisfacer dos requisitos de sistema distintos."
+      },
+      {
+        "text": "Crear dos carpetas de instalación para que cada una actúe como sistema operativo.",
+        "rationale": "Separar archivos en carpetas no proporciona dos sistemas en ejecución."
+      },
+      {
+        "text": "Ejecutar dos máquinas virtuales con sus respectivos sistemas invitados.",
+        "rationale": "El hipervisor permite ejecutar en paralelo dos entornos de sistema operativo separados en un mismo servidor."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Máquinas virtuales e hipervisores",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-a-virtual-machine.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-59",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "Una usuaria abre un PDF correctamente desde el visor aprobado con «Abrir con». Al hacer doble clic en cualquier PDF se abre una aplicación incorrecta. ¿Qué cambio resuelve el comportamiento general?",
+    "options": [
+      {
+        "text": "Asignar el visor aprobado como aplicación predeterminada para los archivos .pdf.",
+        "rationale": "La asociación de la extensión determina qué aplicación usa Windows al abrir un PDF directamente."
+      },
+      {
+        "text": "Cambiar el nombre de cada PDF para que termine en .txt.",
+        "rationale": "Cambiar la extensión no convierte el contenido y puede hacer que se interprete como otro formato."
+      },
+      {
+        "text": "Volver a descargar todos los PDF desde el servidor.",
+        "rationale": "Los mismos documentos funcionan en el visor correcto. La descarga no modifica su asociación."
+      },
+      {
+        "text": "Desactivar el visor aprobado de las aplicaciones de inicio.",
+        "rationale": "La opción afecta a su inicio automático, no a la aplicación vinculada a los PDF."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Apertura de archivos con la aplicación asociada",
+        "url": "https://www.cisco.com/c/dam/en/us/td/docs/net_mgmt/datacenter_mgmt/Process_Orchestrator/3-5/Hardening_Guide/Cisco_Process_Orchestrator_Hardening_Guide_3_5.pdf#page=6"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-60",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "El cliente de correo muestra «Trabajar sin conexión» y los mensajes nuevos permanecen en la bandeja de salida. El webmail funciona en el mismo equipo. ¿Cuál es la primera intervención?",
+    "options": [
+      {
+        "text": "Rotar la contraseña de toda la cuenta.",
+        "rationale": "La cuenta ya funciona en el navegador y el cliente tiene indicado un modo local sin conexión."
+      },
+      {
+        "text": "Volver a poner el cliente en línea y comprobar que la bandeja de salida se vacía.",
+        "rationale": "El cliente reanuda la comunicación con el servidor y puede enviar lo que quedó en espera."
+      },
+      {
+        "text": "Borrar los mensajes de la bandeja de salida.",
+        "rationale": "Se perderían los mensajes pendientes y el cliente seguiría en modo sin conexión."
+      },
+      {
+        "text": "Aumentar el tamaño máximo de los archivos adjuntos.",
+        "rationale": "La observación no menciona un rechazo por tamaño y afecta al estado general del cliente."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-61",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Una usuaria de Windows puede pulsar una tecla cada vez, pero le cuesta mantener Ctrl pulsada mientras toca otra tecla. Quiere seguir usando los mismos atajos. ¿Qué función aborda esa dificultad?",
+    "options": [
+      {
+        "text": "Las Teclas de filtro, configuradas para ignorar pulsaciones breves.",
+        "rationale": "Las Teclas de filtro modifican la respuesta a pulsaciones breves o repetidas y no habilitan pulsaciones secuenciales de modificadores."
+      },
+      {
+        "text": "Las Teclas especiales (Sticky Keys), para pulsar los modificadores de uno en uno.",
+        "rationale": "Windows puede conservar temporalmente Ctrl, Alt, Mayús o la tecla Windows para completar el atajo de forma secuencial."
+      },
+      {
+        "text": "Los subtítulos en directo.",
+        "rationale": "Los subtítulos proporcionan texto del audio y no modifican la entrada del teclado."
+      },
+      {
+        "text": "La Lupa en modo de pantalla completa.",
+        "rationale": "La Lupa amplía el contenido visual sin cambiar cómo se pulsan los atajos."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Pruebas de accesibilidad en Windows con Sticky Keys",
+        "url": "https://www.cisco.com/c/dam/en_us/about/responsibility/accessibility/downloads/vpats/Cisco-VPAT-PacketTracer-Windows_v70.pdf#page=4"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-62",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "Los archivos de un proyecto aparecen en OneDrive con un icono de nube. Una persona los necesitará durante un viaje sin Internet y el portátil aún está conectado. ¿Qué debe hacer ahora?",
+    "options": [
+      {
+        "text": "Hacer clic en «Liberar espacio» para cada archivo.",
+        "rationale": "El resultado es una copia solo en línea, que seguirá requiriendo conexión para abrirse."
+      },
+      {
+        "text": "Copiar los enlaces de los archivos a un documento local.",
+        "rationale": "Un enlace local guarda la ubicación, no el contenido del archivo."
+      },
+      {
+        "text": "Marcar la carpeta como «Mantener siempre en este dispositivo» y verificar que se descarga.",
+        "rationale": "El ajuste conserva una copia local que se puede abrir sin conexión cuando la descarga termina."
+      },
+      {
+        "text": "Cerrar sesión en OneDrive antes de viajar.",
+        "rationale": "Cerrar sesión no hace que se descarguen los archivos pendientes para usarlos fuera de línea."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-63",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.1",
+    "prompt": "El firmware encuentra el disco interno y el equipo llega al entorno de recuperación de Windows, pero Windows falla antes de mostrar la pantalla de inicio de sesión. ¿Qué herramienta integrada intenta corregir problemas de arranque antes de plantear un restablecimiento?",
+    "options": [
+      {
+        "text": "Restaurar a valores de fábrica de inmediato.",
+        "rationale": "El restablecimiento cambia más componentes y puede eliminar aplicaciones o datos según la opción seleccionada."
+      },
+      {
+        "text": "Ejecutar el comprobador de actualizaciones desde la sesión del usuario.",
+        "rationale": "La sesión habitual no está disponible. Este ajuste se usa después de iniciar el sistema."
+      },
+      {
+        "text": "Cambiar el tiempo de suspensión desde el firmware.",
+        "rationale": "El sistema llega a recuperación. El temporizador de energía no repara los archivos de arranque."
+      },
+      {
+        "text": "Reparación de inicio, desde las opciones avanzadas de recuperación.",
+        "rationale": "Es una función de Windows para diagnosticar y reparar problemas que impiden el inicio."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-64",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Un volumen externo figura montado en Utilidad de Discos de macOS y aparece bajo Ubicaciones en Finder. La usuaria solo quiere que los discos externos se muestren también en el escritorio. ¿Qué debe cambiar?",
+    "options": [
+      {
+        "text": "Activar la visualización de discos externos en los ajustes generales de Finder.",
+        "rationale": "La presentación de iconos del escritorio se configura por separado del montaje del volumen."
+      },
+      {
+        "text": "Volver a montar el disco con Utilidad de Discos.",
+        "rationale": "El volumen ya está montado y se puede ver en Finder."
+      },
+      {
+        "text": "Formatear el disco con otro sistema de archivos.",
+        "rationale": "El formato actual ya funciona. Formatear pondría en riesgo los datos."
+      },
+      {
+        "text": "Activar la grabación de pantalla para Finder.",
+        "rationale": "Los permisos de grabación no controlan qué iconos se muestran en el escritorio."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-65",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Una aplicación de reuniones se cierra de forma inesperada en un Mac y se vuelve a abrir con normalidad. El equipo de soporte necesita el informe del cierre ocurrido a las 10:35. ¿Qué información debe localizar?",
+    "options": [
+      {
+        "text": "El nombre de la pantalla externa y su frecuencia de actualización.",
+        "rationale": "Estos datos describen el monitor, pero no registran el cierre de un proceso."
+      },
+      {
+        "text": "El informe de diagnóstico de esa aplicación, identificado por la hora del cierre.",
+        "rationale": "El informe de fallo vincula una aplicación con el incidente concreto y aporta datos para investigar el cierre."
+      },
+      {
+        "text": "El tamaño actual de la caché del navegador.",
+        "rationale": "La caché del navegador no conserva el informe del cierre de la aplicación."
+      },
+      {
+        "text": "La lista de volúmenes del sistema en Utilidad de Discos.",
+        "rationale": "La lista de discos no contiene informes de cierres de procesos."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Registros de cierres en macOS",
+        "url": "https://help.webex.com/article/WBX000026384"
+      },
+      {
+        "label": "Cisco · Consulta de registros en macOS y Windows",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/admin/guide/b-cisco-secure-client-admin-guide-5-1/troubleshoot-anyconnect.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-66",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Una usuaria quiere prolongar la autonomía de un Mac compatible hasta que pueda volver a enchufarlo. Acepta una reducción de rendimiento, pero necesita seguir trabajando con la pantalla activa. ¿Qué ajuste está pensado para ese objetivo?",
+    "options": [
+      {
+        "text": "Programar la suspensión inmediata con batería.",
+        "rationale": "El equipo dejaría de ejecutar su sesión activa."
+      },
+      {
+        "text": "Cambiar el monitor principal de la configuración de escritorio.",
+        "rationale": "Ese ajuste distribuye los elementos de la interfaz y no está pensado para ahorrar batería."
+      },
+      {
+        "text": "Activar el modo de bajo consumo cuando funciona con batería.",
+        "rationale": "El modo reduce el consumo con posibles ajustes de rendimiento y permite seguir usando el equipo."
+      },
+      {
+        "text": "Cambiar únicamente la disposición de teclado.",
+        "rationale": "La distribución de teclas no aporta la reducción de consumo buscada."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-67",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "En un iPhone, una aplicación actualiza sus datos al abrirla y recibe avisos, pero ya no actualiza su contenido mientras está en segundo plano. Los datos móviles funcionan y las notificaciones están autorizadas. ¿Qué ajuste específico debería revisar el usuario?",
+    "options": [
+      {
+        "text": "La autorización para mostrar avisos en la pantalla bloqueada.",
+        "rationale": "Los avisos ya se reciben y este ajuste no controla la sincronización de contenido."
+      },
+      {
+        "text": "El permiso del micrófono.",
+        "rationale": "El acceso al micrófono no programa actualizaciones de datos en segundo plano."
+      },
+      {
+        "text": "El permiso de acceso a los contactos.",
+        "rationale": "Acceder a la agenda no controla la actividad de la aplicación cuando deja de estar visible."
+      },
+      {
+        "text": "Actualización en segundo plano para esa aplicación.",
+        "rationale": "El ajuste determina si la aplicación puede refrescar datos cuando el usuario utiliza otras funciones del teléfono."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Permisos de aplicaciones móviles",
+        "url": "https://help.webex.com/en-us/article/jywty8/iPhone-and-iPad"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-68",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.3",
+    "prompt": "Se pierde un teléfono corporativo inscrito en MDM. El procedimiento de la empresa exige mantener sus datos y bloquear el acceso mientras se busca. ¿Qué acción debe solicitarse al equipo autorizado?",
+    "options": [
+      {
+        "text": "Aplicar un bloqueo remoto administrado, según la política del dispositivo.",
+        "rationale": "El bloqueo restringe el acceso y permite preservar los datos mientras se gestiona la pérdida."
+      },
+      {
+        "text": "Ordenar un borrado completo del teléfono.",
+        "rationale": "El borrado completo eliminaría los datos que la política exige conservar en este momento."
+      },
+      {
+        "text": "Retirar la asignación del catálogo de aplicaciones.",
+        "rationale": "La retirada de las asignaciones no garantiza que se bloquee el dispositivo extraviado."
+      },
+      {
+        "text": "Cambiar su nombre de inventario para indicar que está perdido.",
+        "rationale": "El nombre puede ayudar a identificar el activo, pero no restringe el acceso a él."
+      }
+    ],
+    "correct": [
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco Meraki · Bloqueo remoto y otras funciones de MDM",
+        "url": "https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Operate_and_Maintain/Monitoring_and_Reporting/MDM_Commands_in_Systems_Manager"
+      },
+      {
+        "label": "Cisco Networking Academy · Operating Systems Support",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-69",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Una tienda en línea amplía temporalmente su capacidad de cómputo en la nube durante una campaña. Después libera los recursos extra y mantiene su capacidad habitual. ¿Qué característica ilustra?",
+    "options": [
+      {
+        "text": "Aislamiento de usuarios en una nube pública.",
+        "rationale": "El aislamiento protege recursos de distintos clientes. Aquí se describe el cambio de capacidad en el tiempo."
+      },
+      {
+        "text": "Elasticidad.",
+        "rationale": "La capacidad se adapta a la demanda y puede reducirse después de un pico."
+      },
+      {
+        "text": "Persistencia de una copia de seguridad.",
+        "rationale": "La copia conserva datos para restaurarlos. Aquí se están asignando y liberando recursos de cómputo."
+      },
+      {
+        "text": "Aprovisionamiento fijo.",
+        "rationale": "El aprovisionamiento fijo mantendría la misma capacidad durante toda la campaña."
+      }
+    ],
+    "correct": [
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Cloud computing y modelos de servicio",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-cloud-computing.html"
+      },
+      {
+        "label": "Cisco · Infraestructura en la nube",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/cloud-infrastructure.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-70",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Tres máquinas virtuales del mismo anfitrión dejan de responder a la vez. Otras máquinas virtuales del mismo clúster siguen disponibles. Antes de reiniciar invitados por separado, ¿qué causa compartida merece revisar el equipo de virtualización?",
+    "options": [
+      {
+        "text": "El navegador instalado en el primer sistema invitado.",
+        "rationale": "El navegador de un invitado no explica el fallo simultáneo en los otros dos."
+      },
+      {
+        "text": "El espacio ocupado por un documento de un usuario.",
+        "rationale": "Un documento individual no es un recurso compartido de los tres huéspedes."
+      },
+      {
+        "text": "El estado del anfitrión físico y de su hipervisor.",
+        "rationale": "Las tres máquinas dependen de esa plataforma y pueden dejar de funcionar juntas si la plataforma falla."
+      },
+      {
+        "text": "El horario de copias de una máquina situada en otro anfitrión.",
+        "rationale": "No hay evidencia que conecte esa máquina disponible con el patrón común de las tres afectadas."
+      }
+    ],
+    "correct": [
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Máquinas virtuales e hipervisores",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-a-virtual-machine.html"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-71",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "Tras un cambio de puesto, una persona tiene acceso a Webex y puede participar. Ya no puede organizar reuniones desde ningún equipo. Soporte confirma que su rol requiere una licencia de organizador que ha dejado de estar asignada. ¿Cómo procede?",
+    "options": [
+      {
+        "text": "Solicitar un navegador distinto para volver a intentar organizar la reunión.",
+        "rationale": "La falta de licencia afecta a la cuenta aunque se use otro navegador."
+      },
+      {
+        "text": "Reiniciar el servicio para todos los usuarios.",
+        "rationale": "El alcance es una cuenta y su derecho para organizar reuniones."
+      },
+      {
+        "text": "Modificar los permisos de cámara en el equipo principal.",
+        "rationale": "La cámara afecta a la entrada de vídeo local. La licencia determina si puede organizar reuniones."
+      },
+      {
+        "text": "Pedir al administrador del servicio que compruebe y reponga la licencia autorizada para ese rol.",
+        "rationale": "El administrador puede restablecer la capacidad asociada a la cuenta si la persona sigue teniendo derecho."
+      }
+    ],
+    "correct": [
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Problemas de acceso y licencias",
+        "url": "https://help.webex.com/en-us/article/WBX9000036499"
+      }
+    ]
+  },
+  {
+    "id": "ccst-systems-72",
+    "set": null,
+    "domain": "systems",
+    "skill": "4.5",
+    "prompt": "Una actualización de un programa de reuniones introduce un fallo descrito en las notas del proveedor. Una versión posterior aprobada por TI dice corregir exactamente ese fallo. ¿Qué dos comprobaciones justifican proponer esa actualización para el equipo afectado? Elige dos.",
+    "options": [
+      {
+        "text": "La versión instalada se encuentra en el intervalo que el proveedor identifica como afectado.",
+        "rationale": "Esto confirma que el fallo descrito puede corresponder a la instalación del caso."
+      },
+      {
+        "text": "El nombre de la cuenta aparece en una captura de otro incidente.",
+        "rationale": "El nombre no demuestra que las versiones o el fallo coincidan."
+      },
+      {
+        "text": "La página de descargas muestra otra versión con el mismo icono.",
+        "rationale": "La apariencia del icono no establece si una versión contiene la corrección."
+      },
+      {
+        "text": "La versión correctiva es compatible con el sistema del equipo y está aprobada para él.",
+        "rationale": "Esto comprueba que la corrección se puede desplegar en ese entorno por el canal autorizado."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Notas de versión y problemas conocidos",
+        "url": "https://help.webex.com/article/73zvl3"
+      },
+      {
+        "label": "Cisco · Recursos de asistencia técnica",
+        "url": "https://www.cisco.com/c/en/us/support/web/tac/technical-services-resource-guide.html"
+      }
+    ]
+  }
+]

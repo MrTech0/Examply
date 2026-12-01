@@ -12,7 +12,7 @@ const sourceSchema = z.object({
 export const questionSchema = z
   .object({
     id: identifier,
-    set: count.positive(),
+    set: count.positive().nullable(),
     domain: identifier,
     skill: nonempty,
     prompt: nonempty,
@@ -28,13 +28,22 @@ export const questionSchema = z
     'La solución debe identificar un subconjunto válido de opciones',
   )
 
-const domainSchema = z.object({
-  id: identifier,
-  label: nonempty,
-  quota: count.positive(),
-  minPercent: count.max(100),
-  maxPercent: count.max(100),
-})
+const domainSchema = z
+  .object({
+    id: identifier,
+    label: nonempty,
+    quota: count.positive(),
+    minPercent: count.max(100).optional(),
+    maxPercent: count.max(100).optional(),
+    objectives: z.array(nonempty).min(1).optional(),
+  })
+  .refine(
+    ({ minPercent, maxPercent }) =>
+      minPercent === undefined
+        ? maxPercent === undefined
+        : maxPercent !== undefined && minPercent <= maxPercent,
+    'La ponderación oficial debe indicar un intervalo completo',
+  )
 
 const examDefinitionSchema = z.object({
   id: identifier,
@@ -44,6 +53,7 @@ const examDefinitionSchema = z.object({
   durationMinutes: count.positive(),
   questionsPerAttempt: count.positive(),
   sets: z.array(count.positive()).min(1),
+  separatePractice: z.boolean().optional(),
   domains: z.array(domainSchema).min(1),
 })
 
@@ -68,6 +78,9 @@ const attemptSchema = z
       attempt.index < attempt.questions.length &&
       attempt.questions.length === attempt.exam.questionsPerAttempt &&
       attempt.answers.length === attempt.questions.length &&
+      attempt.questions.every(({ set }) =>
+        attempt.set === null && !attempt.exam.separatePractice ? set !== null : set === attempt.set,
+      ) &&
       (attempt.set === null
         ? attempt.deadline === null
         : attempt.deadline !== null && attempt.exam.sets.includes(attempt.set)) &&

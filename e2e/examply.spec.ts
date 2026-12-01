@@ -1,5 +1,33 @@
 import { expect, test, type Page } from '@playwright/test'
 
+const az900Path = '/?estudio=cloud/microsoft/az-900'
+const ccstPath = '/?estudio=redes/cisco/100-140'
+
+test('el catálogo abre el AZ-900 y conserva la jerarquía al recargar o retroceder', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Elige un área de estudio' })).toBeVisible()
+  await page.getByRole('link', { name: /^Cloud/ }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Cloud', exact: true })).toBeFocused()
+  await page.getByRole('link', { name: /^Microsoft/ }).click()
+  await page.getByRole('link', { name: /^AZ-900/ }).click()
+  await expect(page).toHaveURL(az900Path)
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Empezar práctica' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Ruta de estudio' }).getByRole('link', { name: 'AZ-900' })).toHaveAttribute('aria-current', 'page')
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: 'Microsoft', exact: true })).toBeVisible()
+  await page.goForward()
+  await expect(page.getByRole('heading', { name: 'Prepárate para el AZ-900' })).toBeVisible()
+})
+
+test('las rutas inexistentes permiten volver al catálogo', async ({ page }) => {
+  await page.goto('/?estudio=redes/microsoft/az-900')
+  await expect(page.getByRole('heading', { name: 'Página no disponible' })).toBeVisible()
+  await page.getByRole('link', { name: 'Volver al catálogo' }).click()
+  await expect(page.getByRole('heading', { name: 'Elige un área de estudio' })).toBeVisible()
+})
+
 async function answerCurrent(page: Page, correct: boolean) {
   const question = await page.evaluate(() => {
     const { active } = JSON.parse(localStorage.getItem('examply.progress') ?? '{}')
@@ -20,9 +48,71 @@ async function startSimulation(page: Page) {
   await expect(page.getByText('Pregunta 1 de 50', { exact: true })).toBeVisible()
 }
 
+test('Cisco ofrece práctica independiente con corrección y referencias oficiales', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: /^Redes/ }).click()
+  await page.getByRole('link', { name: /^Cisco/ }).click()
+  await page.getByRole('link', { name: /^CCST IT Support/ }).click()
+  await expect(page).toHaveURL(ccstPath)
+  await expect(page.getByText('50 minutos', { exact: true })).toBeVisible()
+  await expect(page.getByText('Preguntas por simulacro · reparto de Examply')).toBeVisible()
+  await page.getByRole('button', { name: 'Empezar práctica' }).click()
+  await expect(page.getByText('Pregunta 1 de 50', { exact: true })).toBeVisible()
+  const practice = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('examply.progress') ?? '{}').active,
+  )
+  expect(practice.deadline).toBeNull()
+  expect(practice.questions).toHaveLength(50)
+  expect(practice.questions.map((question: { set: number | null }) => question.set)).toEqual(
+    Array.from({ length: 50 }, () => null),
+  )
+  await answerCurrent(page, false)
+  await page.getByRole('button', { name: 'Comprobar respuesta' }).click()
+  await expect(page.getByText('Respuesta incorrecta', { exact: true })).toBeVisible()
+  const source = practice.questions[0].sources[0]
+  await expect(page.getByRole('link', { name: source.label + ' (abre una pestaña nueva)', exact: true }))
+    .toHaveAttribute('href', source.url)
+  await page.reload()
+  await page.getByRole('button', { name: 'Retomar intento' }).click()
+  await expect(page.getByText('Respuesta incorrecta', { exact: true })).toBeVisible()
+})
+
+test('el simulacro de Cisco dura 50 minutos, permite revisar y califica al vencer', async ({ page }) => {
+  const started = Date.parse('2026-12-01T10:00:00Z')
+  await page.clock.install({ time: new Date(started) })
+  await page.goto(ccstPath)
+  await startSimulation(page)
+  const simulation = await page.evaluate(() => {
+    const active = JSON.parse(localStorage.getItem('examply.progress') ?? '{}').active
+    return { ...active, remaining: active.deadline - Date.now() }
+  })
+  expect(simulation.exam.id).toBe('100-140')
+  expect(simulation.remaining).toBeGreaterThan(49 * 60_000)
+  expect(simulation.remaining).toBeLessThanOrEqual(50 * 60_000)
+  expect(simulation.questions.map((question: { set: number | null }) => question.set)).toEqual(
+    Array.from({ length: 50 }, () => 1),
+  )
+  await page.getByRole('button', { name: 'Marcar pendiente' }).click()
+  await page.getByRole('button', { name: 'Siguiente', exact: true }).click()
+  await page.getByRole('button', { name: /Pregunta 1, pendiente/ }).click()
+  await expect(page.getByRole('button', { name: 'Quitar marca de pendiente' })).toBeVisible()
+  await answerCurrent(page, true)
+  await expect(page.getByText('Respuesta correcta', { exact: true })).toHaveCount(0)
+  await page.clock.fastForward('50:01')
+  await expect(page.getByRole('heading', { name: 'Resultado del simulacro' })).toBeVisible()
+  await expect(page.getByText('Tiempo agotado', { exact: true })).toBeVisible()
+  await expect(page.getByText('1/50', { exact: true })).toBeVisible()
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('examply.progress') ?? '{}').completed),
+  ).toEqual({ '100-140': [1] })
+  await page.goto(az900Path)
+  await page.getByRole('button', { name: 'Elegir simulacro' }).click()
+  await expect(page.getByRole('button', { name: 'Iniciar simulacro 1' })).toBeEnabled()
+})
+
 test('el tema oscuro sigue el sistema y recuerda una elección manual', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
-  await page.goto('/')
+  await page.goto(az900Path)
   const toggle = page.getByRole('button', { name: 'Tema oscuro' })
   const body = page.locator('body')
   await expect(toggle).toHaveAttribute('aria-pressed', 'true')
@@ -46,7 +136,7 @@ test('el tema oscuro sigue el sistema y recuerda una elección manual', async ({
 })
 
 test('práctica permite marcar, retroceder y consultar la corrección', async ({ page }) => {
-  await page.goto('/')
+  await page.goto(az900Path)
   await page.getByRole('button', { name: 'Empezar práctica' }).click()
   await page.getByRole('button', { name: 'Marcar pendiente' }).click()
   await page.getByRole('button', { name: 'Siguiente', exact: true }).click()
@@ -69,7 +159,7 @@ test('práctica permite marcar, retroceder y consultar la corrección', async ({
 
 test('un simulacro se recupera tras recargar y corrige al vencer', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-11-29T12:00:00Z') })
-  await page.goto('/')
+  await page.goto(az900Path)
   await startSimulation(page)
   await answerCurrent(page, true)
   await page.getByRole('button', { name: 'Siguiente', exact: true }).click()
@@ -89,7 +179,7 @@ test('un simulacro se recupera tras recargar y corrige al vencer', async ({ page
 })
 
 test('la entrega manual confirma las preguntas sin responder', async ({ page }) => {
-  await page.goto('/')
+  await page.goto(az900Path)
   await startSimulation(page)
   await page.getByRole('button', { name: 'Entregar simulacro' }).click()
   const dialog = page.getByRole('dialog')
@@ -105,7 +195,7 @@ test('la entrega manual confirma las preguntas sin responder', async ({ page }) 
 
 test('volver después del plazo corrige directamente las respuestas guardadas', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-11-29T12:00:00Z') })
-  await page.goto('/')
+  await page.goto(az900Path)
   await startSimulation(page)
   await answerCurrent(page, true)
   await page.goto('about:blank')
@@ -114,27 +204,29 @@ test('volver después del plazo corrige directamente las respuestas guardadas', 
   await expect(page.getByRole('heading', { name: 'Resultado del simulacro' })).toBeVisible()
   await expect(page.getByText('1/50', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('examply.progress') ?? '{}').completed['az-900'])).toEqual([1])
+  await page.getByRole('button', { name: 'Volver al examen' }).click()
+  await expect(page).toHaveURL(az900Path)
 })
 
-test('solo una pestaña edita y otra puede retomar al volver al inicio', async ({ page, context }) => {
-  await page.goto('/')
+test('solo una pestaña edita y otra puede retomar al volver al examen', async ({ page, context }) => {
+  await page.goto(az900Path)
   await page.getByRole('button', { name: 'Empezar práctica' }).click()
   const other = await context.newPage()
-  await other.goto('/')
+  await other.goto(az900Path)
   await expect(other.getByText(/Examply está activo en otra pestaña/)).toBeVisible()
   await expect(other.getByRole('button', { name: 'Retomar intento' })).toBeDisabled()
-  await page.getByRole('button', { name: 'Inicio', exact: true }).click()
+  await page.getByRole('button', { name: 'Volver al examen', exact: true }).click()
   await expect(other.getByRole('button', { name: 'Retomar intento' })).toBeEnabled()
   await other.getByRole('button', { name: 'Retomar intento' }).click()
   await expect(other.getByText('Pregunta 1 de 50')).toBeVisible()
 })
 
 test('una confirmación de descarte pierde validez si cambia el intento', async ({ page, context }) => {
-  await page.goto('/')
+  await page.goto(az900Path)
   await page.getByRole('button', { name: 'Empezar práctica' }).click()
-  await page.getByRole('button', { name: 'Inicio', exact: true }).click()
+  await page.getByRole('button', { name: 'Volver al examen', exact: true }).click()
   const other = await context.newPage()
-  await other.goto('/')
+  await other.goto(az900Path)
   await other.getByRole('button', { name: 'Descartar', exact: true }).click()
   await expect(other.getByRole('dialog')).toBeVisible()
   await page.getByRole('button', { name: 'Descartar', exact: true }).click()
@@ -145,7 +237,7 @@ test('una confirmación de descarte pierde validez si cambia el intento', async 
 })
 
 test('permite entregar cuando una escritura grande supera el espacio disponible', async ({ page }) => {
-  await page.goto('/')
+  await page.goto(az900Path)
   await startSimulation(page)
   await page.evaluate(() => {
     const setItem = Storage.prototype.setItem
@@ -164,10 +256,16 @@ test('permite entregar cuando una escritura grande supera el espacio disponible'
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('examply.progress') ?? '{}').completed['az-900'])).toEqual([1])
 })
 
-test('sin bloqueo de pestañas usa un intento temporal', async ({ page }) => {
+test('sin bloqueo de pestañas conserva un intento temporal al navegar por el catálogo', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'locks', { value: undefined }))
-  await page.goto('/')
+  await page.goto(az900Path)
   await page.getByRole('button', { name: 'Empezar práctica' }).click()
   await expect(page.getByText(/El navegador no puede guardar el progreso/)).toBeVisible()
+  await page.getByRole('button', { name: 'Marcar pendiente' }).click()
+  await page.getByRole('link', { name: 'Examply, catálogo' }).click()
+  await page.getByRole('link', { name: /^Redes/ }).click()
+  await page.getByRole('link', { name: 'Ir al intento en curso de AZ-900' }).click()
+  await page.getByRole('button', { name: 'Retomar intento' }).click()
+  await expect(page.getByRole('button', { name: 'Quitar marca de pendiente' })).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem('examply.progress'))).toBeNull()
 })

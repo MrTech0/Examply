@@ -20,6 +20,7 @@ const domainIcons = [Cloud, Layers3, ShieldCheck]
 type Props = {
   exam: ExamDefinition
   active: Attempt | null
+  hasOtherAttempt: boolean
   completed: number[]
   busy: boolean
   starting: boolean
@@ -28,9 +29,10 @@ type Props = {
   onDiscard: () => void
 }
 
-export function Home({
+export function ExamHome({
   exam,
   active,
+  hasOtherAttempt,
   completed,
   busy,
   starting,
@@ -41,6 +43,7 @@ export function Home({
   const [showSets, setShowSets] = useState(false)
   const setsTitle = useRef<HTMLHeadingElement>(null)
   const allComplete = exam.sets.every((set) => completed.includes(set))
+  const attemptInProgress = active !== null || hasOtherAttempt
 
   useEffect(() => {
     if (showSets) setsTitle.current?.focus()
@@ -65,13 +68,14 @@ export function Home({
             <span className="whitespace-nowrap text-primary">{exam.id.toUpperCase()}</span>
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-hero-copy sm:text-lg">
-            Practica con explicaciones de Microsoft Learn o pon a prueba tu preparación en un
-            simulacro cronometrado.
+            Practica con explicaciones basadas en fuentes oficiales o pon a prueba tu preparación en
+            un simulacro cronometrado.
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-hero-copy">
             <span className="inline-flex items-center gap-2">
               <BookOpen className="size-4 text-primary" aria-hidden="true" />{' '}
-              {exam.questionsPerAttempt * exam.sets.length} preguntas
+              {exam.questionsPerAttempt * (exam.sets.length + (exam.separatePractice ? 1 : 0))}{' '}
+              preguntas
             </span>
             <span className="inline-flex items-center gap-2">
               <Layers3 className="size-4 text-primary" aria-hidden="true" /> {exam.domains.length}{' '}
@@ -81,6 +85,11 @@ export function Home({
         </div>
         <div className="blueprint rounded-2xl p-5 text-white shadow-lg shadow-[#253f7d26] sm:p-6">
           <h2 className="text-base font-bold">Dominios del examen</h2>
+          {exam.domains.some(({ minPercent }) => minPercent === undefined) && (
+            <p className="mt-1 text-xs text-[#e0eaff]">
+              Preguntas por simulacro · reparto de Examply
+            </p>
+          )}
           <ul className="mt-3.5 space-y-2">
             {exam.domains.map((domain, index) => {
               const Icon = domainIcons[index] ?? BookOpen
@@ -96,7 +105,9 @@ export function Home({
                     {domain.label}
                   </span>
                   <span className="shrink-0 text-xs font-semibold text-[#e0eaff] tabular-nums">
-                    {domain.minPercent}–{domain.maxPercent} %
+                    {domain.minPercent === undefined
+                      ? domain.quota
+                      : `${domain.minPercent}–${domain.maxPercent} %`}
                   </span>
                 </li>
               )
@@ -142,14 +153,16 @@ export function Home({
             </div>
             <h3 className="mt-3 text-2xl font-bold tracking-tight">Práctica</h3>
             <p className="mt-1.5 flex-1 text-sm leading-6 text-muted-foreground">
-              Responde {exam.questionsPerAttempt} preguntas a tu ritmo. Al confirmar, puedes
-              aprender de tu respuesta antes de avanzar.
+              Responde {exam.questionsPerAttempt} preguntas a tu ritmo.{' '}
+              {exam.separatePractice
+                ? 'Este banco es independiente de los simulacros.'
+                : 'Al confirmar, puedes aprender de tu respuesta antes de avanzar.'}
             </p>
             <Button
               className="mt-5 w-fit"
               size="lg"
               onClick={() => onStart(null)}
-              disabled={busy || starting || Boolean(active)}
+              disabled={busy || starting || attemptInProgress}
             >
               Empezar práctica <ArrowRight aria-hidden="true" />
             </Button>
@@ -195,14 +208,14 @@ export function Home({
             ref={setsTitle}
             className="text-xl font-bold tracking-tight"
           >
-            Simulacros AZ-900
+            Simulacros {exam.id.toUpperCase()}
           </h2>
           <span className="text-sm text-muted-foreground">
             {completed.filter((set) => exam.sets.includes(set)).length} de {exam.sets.length}{' '}
             completados
           </span>
         </div>
-        {active && (
+        {attemptInProgress && (
           <p className="mt-2 text-sm text-muted-foreground">
             Retoma o descarta tu intento en curso para iniciar otro.
           </p>
@@ -225,7 +238,7 @@ export function Home({
                   <Button
                     variant="outline"
                     onClick={() => onStart(set)}
-                    disabled={busy || starting || Boolean(active)}
+                    disabled={busy || starting || attemptInProgress}
                   >
                     {label}
                   </Button>

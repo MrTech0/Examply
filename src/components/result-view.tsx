@@ -41,7 +41,7 @@ export function ResultView({ result, onExit }: { result: AttemptResult; onExit: 
             )}
           </div>
           <Button onClick={onExit} variant="outline">
-            <ArrowLeft aria-hidden="true" /> Volver al inicio
+            <ArrowLeft aria-hidden="true" /> Volver al examen
           </Button>
         </div>
         <h1

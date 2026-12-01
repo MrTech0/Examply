@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Cloud, Database, TriangleAlert } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { ArrowLeft, BookOpen, Database, TriangleAlert } from 'lucide-react'
 import { AttemptView } from './components/attempt-view'
 import { ConfirmDialog } from './components/confirm-dialog'
-import { Home } from './components/home'
+import { ExamHome } from './components/exam-home'
 import { ResultView } from './components/result-view'
+import { StudyBreadcrumbs, StudyCatalog } from './components/study-catalog'
 import { ThemeToggle } from './components/theme-toggle'
 import { Button } from './components/ui/button'
-import { exam } from './content/az-900/config'
+import { findExamPath, resolveStudyPath } from './content/study-catalog'
 import {
   applyAction,
   createAttempt,
@@ -23,19 +24,94 @@ type View = 'home' | 'attempt' | 'result'
 type Screen = Exclude<View, 'attempt'> | { attemptId: string }
 type Confirmation = { action: 'discard' | 'finish'; attemptId: string }
 
+function getStudyPath(search = window.location.search) {
+  return new URLSearchParams(search).get('estudio') ?? ''
+}
+
+function hrefFor(path: string) {
+  return path ? `?estudio=${path}` : window.location.pathname
+}
+
 export function App() {
   const { progress, notice, busy, claim, release, save, getProgress } = useBrowserProgress()
+  const [path, setPath] = useState(getStudyPath)
   const [screen, setScreen] = useState<Screen>('home')
   const [result, setResult] = useState<AttemptResult | null>(null)
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   const [starting, setStarting] = useState(false)
   const [contentError, setContentError] = useState(false)
-  const lastView = useRef<View>('home')
+  const currentPath = useRef(path)
+  const lastPage = useRef(`catalog:${path}`)
+  const trail = resolveStudyPath(path)
+  const entry = trail?.at(-1)
+  const examEntry = entry?.kind === 'exam' ? entry : undefined
+  const exam = examEntry?.definition
   const active = progress.active
+  const activeExamPath =
+    active && active.exam.id !== exam?.id ? findExamPath(active.exam.id) : undefined
   const openAttemptId = active?.id
   const deadline = active?.deadline
   const view: View =
     typeof screen === 'string' ? screen : screen.attemptId === openAttemptId ? 'attempt' : 'home'
+  const catalogTitle = examEntry
+    ? `Prepárate para el ${examEntry.label}`
+    : (entry?.label ?? (trail ? 'Elige un área de estudio' : 'Página no disponible'))
+  const pageKey = view === 'home' ? `catalog:${path}` : view
+  const pageTitle =
+    view === 'home'
+      ? catalogTitle
+      : view === 'result'
+        ? 'Resultado del intento'
+        : active?.set === null
+          ? 'Modo práctica'
+          : `Simulacro ${active?.set}`
+
+  const closeStudy = useCallback(() => {
+    release()
+    setScreen('home')
+    setResult(null)
+    setConfirmation(null)
+    setContentError(false)
+  }, [release])
+
+  const selectPath = useCallback(
+    (nextPath: string) => {
+      if (currentPath.current === nextPath) return
+      currentPath.current = nextPath
+      closeStudy()
+      setPath(nextPath)
+    },
+    [closeStudy],
+  )
+
+  useEffect(() => {
+    const onPopState = () => selectPath(getStudyPath())
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [selectPath])
+
+  function navigate(nextPath: string) {
+    if (currentPath.current === nextPath) {
+      if (view !== 'home') closeStudy()
+      return
+    }
+    window.history.pushState(null, '', hrefFor(nextPath))
+    selectPath(nextPath)
+  }
+
+  function onNavigate(event: MouseEvent<HTMLAnchorElement>) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return
+    event.preventDefault()
+    navigate(getStudyPath(event.currentTarget.search))
+  }
 
   const finish = useCallback(
     (reason: FinishReason) => {
@@ -85,46 +161,56 @@ export function App() {
   }, [claim, deadline, finish, getProgress, openAttemptId, release])
 
   useEffect(() => {
-    const title =
-      view === 'home'
-        ? 'Prepárate para el AZ-900'
-        : view === 'result'
-          ? 'Resultado del intento'
-          : active?.set === null
-            ? 'Modo práctica'
-            : `Simulacro ${active?.set}`
-    document.title = `${title} · Examply`
-    if (lastView.current !== view)
+    document.title = `${pageTitle} · Examply`
+    if (lastPage.current !== pageKey)
       document.querySelector<HTMLElement>('[data-view-heading]')?.focus()
-    lastView.current = view
-  }, [active?.set, view])
+    lastPage.current = pageKey
+  }, [pageKey, pageTitle])
+
+  async function claimOnCurrentPage() {
+    if (currentPath.current !== path || !(await claim())) return false
+    if (currentPath.current === path) return true
+    release()
+    return false
+  }
 
   async function start(set: number | null) {
+    if (!examEntry) return
+    const definition = examEntry.definition
     setStarting(true)
     setContentError(false)
     try {
-      const { questionBank } = await import('./content/az-900/bank')
-      if (!(await claim())) return
+      const questionBank = await examEntry.loadQuestions()
+      if (!(await claimOnCurrentPage())) return
       const current = getProgress()
       if (current.active) {
-        openCurrent(current.active.id)
+        if (current.active.exam.id === definition.id) openCurrent(current.active.id)
+        else release()
         return
       }
-      const completed = current.completed[exam.id] ?? []
+      const completed = current.completed[definition.id] ?? []
       if (
         set !== null &&
         completed.includes(set) &&
-        !exam.sets.every((item) => completed.includes(item))
+        !definition.sets.every((item) => completed.includes(item))
       ) {
         release()
         return
       }
-      const attempt = createAttempt(exam, questionBank, set, Date.now(), window.crypto.randomUUID())
+      const attempt = createAttempt(
+        definition,
+        questionBank,
+        set,
+        Date.now(),
+        window.crypto.randomUUID(),
+      )
       save({ ...current, active: attempt })
       setScreen({ attemptId: attempt.id })
     } catch {
-      setContentError(true)
-      release()
+      if (currentPath.current === path) {
+        setContentError(true)
+        release()
+      }
     } finally {
       setStarting(false)
     }
@@ -141,14 +227,14 @@ export function App() {
   }
 
   async function resume() {
-    if (!(await claim())) return
+    if (!(await claimOnCurrentPage())) return
     const current = getProgress().active
-    if (current) openCurrent(current.id)
+    if (current && current.exam.id === exam?.id) openCurrent(current.id)
     else release()
   }
 
   async function perform(action: AttemptAction) {
-    if (!(await claim())) return
+    if (!(await claimOnCurrentPage())) return
     const current = getProgress()
     if (current.active?.id !== active?.id || !current.active) {
       release()
@@ -166,7 +252,7 @@ export function App() {
   async function acceptConfirmation() {
     const requested = confirmation
     setConfirmation(null)
-    if (!requested || !(await claim())) return
+    if (!requested || !(await claimOnCurrentPage())) return
     const current = getProgress()
     if (!current.active || current.active.id !== requested.attemptId) {
       release()
@@ -182,11 +268,11 @@ export function App() {
     }
   }
 
-  function home() {
-    release()
-    setScreen('home')
-    setResult(null)
-    setConfirmation(null)
+  function backToExam() {
+    const examId = result?.attempt.exam.id ?? active?.exam.id
+    const examPath = examId ? findExamPath(examId) : undefined
+    if (examPath && examPath !== currentPath.current) navigate(examPath)
+    else closeStudy()
   }
 
   const omitted =
@@ -202,18 +288,24 @@ export function App() {
       </a>
       <header className="border-b bg-card">
         <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-2.5 text-xl font-bold tracking-[-0.035em]">
+          <a
+            href={hrefFor('')}
+            onClick={onNavigate}
+            className="flex items-center gap-2.5 rounded-lg text-xl font-bold tracking-[-0.035em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            aria-label="Examply, catálogo"
+          >
             <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-              <Cloud className="size-4.5" aria-hidden="true" />
+              <BookOpen className="size-4.5" aria-hidden="true" />
             </span>
             <span>Examply</span>
-          </div>
+          </a>
           <div className="flex items-center gap-1 sm:gap-3">
-            {view !== 'home' ? (
-              <Button variant="ghost" className="text-muted-foreground" onClick={home}>
-                <ArrowLeft aria-hidden="true" /> Inicio
+            {view === 'attempt' && (
+              <Button variant="ghost" className="text-muted-foreground" onClick={backToExam}>
+                <ArrowLeft aria-hidden="true" /> Volver al examen
               </Button>
-            ) : (
+            )}
+            {view === 'home' && (
               <span className="hidden items-center gap-1.5 text-sm text-muted-foreground sm:inline-flex">
                 <Database className="size-3.5" aria-hidden="true" /> Progreso en este navegador
               </span>
@@ -227,6 +319,9 @@ export function App() {
         tabIndex={-1}
         className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 sm:px-6 sm:py-8"
       >
+        {view === 'home' && trail && trail.length > 0 && (
+          <StudyBreadcrumbs trail={trail} hrefFor={hrefFor} onNavigate={onNavigate} />
+        )}
         {(notice || busy) && (
           <div
             role="status"
@@ -250,16 +345,39 @@ export function App() {
             No se pudieron cargar las preguntas. Comprueba tu conexión y vuelve a intentarlo.
           </p>
         )}
-        {view === 'home' && (
-          <Home
+        {view === 'home' && activeExamPath && active && (
+          <p className="mb-5 rounded-xl border border-info-border bg-accent p-3 text-sm text-accent-foreground">
+            <a
+              href={hrefFor(activeExamPath)}
+              onClick={onNavigate}
+              className="font-medium underline underline-offset-4"
+            >
+              Ir al intento en curso de {active.exam.id.toUpperCase()}
+            </a>
+          </p>
+        )}
+        {view === 'home' && exam && (
+          <ExamHome
+            key={exam.id}
             exam={exam}
-            active={active}
+            active={active?.exam.id === exam.id ? active : null}
+            hasOtherAttempt={Boolean(activeExamPath)}
             completed={progress.completed[exam.id] ?? []}
             busy={busy}
             starting={starting}
             onStart={start}
             onResume={resume}
             onDiscard={() => active && setConfirmation({ action: 'discard', attemptId: active.id })}
+          />
+        )}
+        {view === 'home' && !exam && (
+          <StudyCatalog
+            current={entry?.kind === 'exam' ? undefined : entry}
+            path={path}
+            title={catalogTitle}
+            missing={trail === null}
+            hrefFor={hrefFor}
+            onNavigate={onNavigate}
           />
         )}
         {view === 'attempt' && active && (
@@ -269,18 +387,21 @@ export function App() {
             onFinish={() => setConfirmation({ action: 'finish', attemptId: active.id })}
           />
         )}
-        {view === 'result' && result && <ResultView result={result} onExit={home} />}
+        {view === 'result' && result && <ResultView result={result} onExit={backToExam} />}
       </main>
       <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-5 text-sm text-muted-foreground sm:px-6">
-        <span>Examply · {exam.title}</span>
-        <a
-          href="https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/az-900"
-          target="_blank"
-          rel="noreferrer"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          Guía oficial del AZ-900 <span className="sr-only">(abre una pestaña nueva)</span>
-        </a>
+        <span>Examply</span>
+        {examEntry && (
+          <a
+            href={examEntry.guideUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Guía oficial del {examEntry.label}{' '}
+            <span className="sr-only">(abre una pestaña nueva)</span>
+          </a>
+        )}
       </footer>
       {confirmation && active && confirmation.attemptId === active.id && (
         <ConfirmDialog
