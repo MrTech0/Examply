@@ -7,7 +7,7 @@
     "prompt": "Una cooperativa necesita capacidad de cómputo y almacenamiento en pocos minutos. ¿Qué propuesta refleja el modelo de computación en la nube?",
     "options": [
       {
-        "text": "Contratar a un técnico para el mantenimiento del CPD.",
+        "text": "Contratar a un técnico para el mantenimiento del centro de datos local.",
         "rationale": "El mantenimiento contratado cubre labores operativas. La capacidad sigue dependiendo del inventario físico."
       },
       {
@@ -19,7 +19,7 @@
         "rationale": "La ampliación local usa hardware que ya controla la cooperativa."
       },
       {
-        "text": "Aprovisionar ambos recursos como servicios accesibles por Internet.",
+        "text": "Aprovisionar cómputo y almacenamiento como servicios bajo demanda a través de la red.",
         "rationale": "La nube permite obtener capacidad bajo demanda mediante servicios como cómputo y almacenamiento."
       }
     ],
@@ -72,7 +72,7 @@
     "set": 1,
     "domain": "cloud",
     "skill": "Seguridad física",
-    "prompt": "Una tienda ejecuta sus cargas en máquinas virtuales de un centro de datos de Azure. ¿Qué dos tareas corresponden a Microsoft? Selecciona dos respuestas.",
+    "prompt": "Una tienda ejecuta sus cargas en máquinas virtuales de Azure bajo el modelo de infraestructura como servicio (IaaS). ¿Qué dos tareas corresponden a Microsoft? Selecciona dos respuestas.",
     "options": [
       {
         "text": "Instalar actualizaciones del sistema operativo invitado.",
@@ -497,7 +497,7 @@
     "set": 2,
     "domain": "cloud",
     "skill": "Clases de servicios",
-    "prompt": "Una organización inventaría los servicios que podría adquirir mediante computación en la nube. ¿Qué dos elementos corresponden a servicios de TI suministrados de esta forma? Selecciona dos respuestas.",
+    "prompt": "Una organización prepara un inventario de los servicios informáticos que puede contratar en la nube. ¿Qué dos elementos corresponden a servicios suministrados de esta forma? Selecciona dos respuestas.",
     "options": [
       {
         "text": "Capacidad de análisis de datos aprovisionada en línea.",
@@ -508,7 +508,7 @@
         "rationale": "El almacenamiento remoto es un ejemplo de servicio de computación en la nube."
       },
       {
-        "text": "Mano de obra para cablear el CPD local.",
+        "text": "Mano de obra para cablear el centro de datos local.",
         "rationale": "El trabajo de instalación física pertenece al funcionamiento del emplazamiento local."
       },
       {
@@ -1086,7 +1086,7 @@
     "set": 3,
     "domain": "cloud",
     "skill": "Capacidad interrumpible",
-    "prompt": "Un proceso recalcula previsualizaciones a partir de archivos que conserva en almacenamiento persistente. El equipo quiere reducir el coste de cómputo y admite que los trabajadores se expulsen cuando Azure necesite recuperar capacidad. ¿Qué opción aprovecha esa tolerancia?",
+    "prompt": "Un proceso recalcula vistas previas a partir de archivos que conserva en almacenamiento persistente. El equipo quiere reducir el coste de cómputo y acepta que Azure pueda desalojar las máquinas virtuales si necesita recuperar capacidad. ¿Qué opción aprovecha esa tolerancia?",
     "options": [
       {
         "text": "Un plan de ahorro de proceso.",
@@ -1094,7 +1094,7 @@
       },
       {
         "text": "Máquinas virtuales de Azure Spot.",
-        "rationale": "Spot ofrece capacidad sobrante a un precio reducido y Azure puede recuperar esa capacidad."
+        "rationale": "Spot ofrece capacidad de cómputo sobrante a un precio reducido. Azure puede desalojar las máquinas virtuales si necesita recuperar esa capacidad."
       },
       {
         "text": "Una reserva de máquinas virtuales.",
@@ -1261,7 +1261,7 @@
     "set": 3,
     "domain": "cloud",
     "skill": "Migración con cambios mínimos",
-    "prompt": "Una universidad debe desalojar un CPD y trasladar un sistema antiguo conservando el programa, el sistema operativo compatible y sus servicios instalados. ¿Qué modalidad facilita este primer traslado con menos cambios?",
+    "prompt": "Una universidad debe desalojar su centro de datos y trasladar un sistema antiguo conservando el programa, el sistema operativo compatible y sus servicios instalados. ¿Qué modalidad facilita este primer traslado con menos cambios?",
     "options": [
       {
         "text": "Almacenamiento de archivos en la nube sin cómputo.",
@@ -1418,7 +1418,7 @@
       },
       {
         "text": "Una función iniciada únicamente al crear un archivo.",
-        "rationale": "Ese desencadenador espera un evento de almacenamiento. La hora se tendría que trasladar a otro componente."
+        "rationale": "Ese desencadenador inicia la función cuando ocurre un evento de almacenamiento. Un cierre diario requiere una programación horaria."
       },
       {
         "text": "Una alerta de presupuesto configurada a las 02:00.",
@@ -1800,7 +1800,7 @@
     "set": 4,
     "domain": "cloud",
     "skill": "Alertas operativas",
-    "prompt": "Un equipo quiere enterarse en minutos cuando un recurso deja de responder, sin revisar la consola manualmente cada hora. ¿Qué opción aprovecha una capacidad de administración de la nube?",
+    "prompt": "Un equipo quiere recibir un aviso cuando un recurso deja de responder, sin esperar a la siguiente revisión manual de la consola. ¿Qué opción aprovecha una capacidad de administración de la nube?",
     "options": [
       {
         "text": "Cambiar la modalidad de facturación del recurso.",
@@ -1869,11 +1869,11 @@
     "set": 4,
     "domain": "cloud",
     "skill": "Plataforma frente a producto",
-    "prompt": "Un municipio evalúa una plataforma para desplegar un formulario que su equipo programa y una herramienta de encuestas que viene terminada. ¿Cómo se clasifican, en ese orden?",
+    "prompt": "Un municipio compara dos ofertas. La primera aloja el código del formulario que desarrolla su equipo sobre un entorno que administra el proveedor. La segunda ofrece una aplicación de encuestas que el proveedor mantiene y que el equipo puede usar directamente. ¿Cuál es el tipo de cada servicio, en ese orden?",
     "options": [
       {
         "text": "IaaS y PaaS.",
-        "rationale": "La primera se describe como una plataforma administrada y la segunda ya entrega la aplicación."
+        "rationale": "La primera ofrece un entorno de ejecución administrado para código propio. La segunda entrega una aplicación terminada."
       },
       {
         "text": "PaaS e IaaS.",
@@ -1990,7 +1990,7 @@
         "rationale": "La misma solución puede consumir infraestructura como servicio en un entorno de nube pública."
       },
       {
-        "text": "IaaS se aplica únicamente a la infraestructura en un CPD propio.",
+        "text": "IaaS se aplica únicamente a la infraestructura de un centro de datos propio.",
         "rationale": "Las máquinas virtuales bajo demanda de un proveedor son un caso habitual de IaaS."
       }
     ],
@@ -2153,7 +2153,7 @@
     "set": 5,
     "domain": "cloud",
     "skill": "Latencia de inicio en frío",
-    "prompt": "En el plan Flex Consumption, la primera petición HTTP tras un periodo sin actividad tarda más. El negocio acepta un coste base para reducir esa latencia. ¿Qué configuración aborda específicamente ese objetivo?",
+    "prompt": "En una aplicación de Azure Functions con el plan Flex Consumption, la primera petición HTTP tras un periodo sin actividad tarda más. El negocio acepta un coste base para reducir esa latencia. ¿Qué configuración aborda específicamente ese objetivo?",
     "options": [
       {
         "text": "Cambiar un desencadenador HTTP por uno de almacenamiento.",
@@ -2374,23 +2374,23 @@
     "set": 5,
     "domain": "cloud",
     "skill": "Versiones de la plataforma",
-    "prompt": "Un entorno PaaS ejecuta el código de un equipo en un runtime administrado. El proveedor va a retirar la versión seleccionada por la aplicación. ¿Qué decisión corresponde al equipo que publica el código?",
+    "prompt": "Una aplicación desplegada en PaaS utiliza un entorno de ejecución administrado. El proveedor va a retirar la versión que usa la aplicación. ¿Qué decisión corresponde al equipo que publica el código?",
     "options": [
       {
         "text": "Parchear directamente el sistema operativo anfitrión para reinstalar la versión retirada.",
         "rationale": "El sistema anfitrión del entorno administrado lo opera el proveedor."
       },
       {
-        "text": "Pedir a cada usuario final que instale el runtime para el servidor.",
+        "text": "Pedir a cada usuario final que instale el entorno de ejecución del servidor.",
         "rationale": "Las ejecuciones tienen lugar en el servicio y la aplicación debe ser compatible allí."
       },
       {
         "text": "Cambiar a una reserva de cómputo para prolongar el soporte de la versión.",
-        "rationale": "Una modalidad de precio cambia los compromisos de consumo. El soporte del runtime depende del servicio."
+        "rationale": "Un compromiso de consumo altera el precio. La disponibilidad de cada versión depende del servicio PaaS."
       },
       {
         "text": "Adaptar y probar su aplicación para que funcione en una versión compatible que ofrezca el servicio.",
-        "rationale": "El proveedor mantiene los runtimes disponibles. El cliente controla la compatibilidad del código propio y la versión que selecciona."
+        "rationale": "El proveedor mantiene los entornos de ejecución que ofrece. El cliente elige una versión compatible y adapta su código cuando hace falta."
       }
     ],
     "correct": [

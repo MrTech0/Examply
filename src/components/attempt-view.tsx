@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,10 +10,11 @@ import {
   ListChecks,
   X,
 } from 'lucide-react'
-import { hasCompleteSelection, isCorrect, questionStatus, type AttemptAction } from '../exam/engine'
-import type { Attempt } from '../exam/types'
+import { isCorrect, questionStatus, type AttemptAction } from '../exam/engine'
+import { hasCompleteSelection, unfilledOption, type Attempt } from '../exam/types'
 import { cn } from '../lib/utils'
 import { AnswerExplanation } from './answer-explanation'
+import { QuestionAnswer } from './question-answer'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 
@@ -65,12 +66,9 @@ export function AttemptView({
   const question = questions[index]
   const answer = answers[index]
   const promptRef = useRef<HTMLHeadingElement>(null)
-  const summaryId = useId()
-  const inputName = useId()
   const isPractice = attempt.set === null
   const complete = hasCompleteSelection(question, answer)
   const correct = answer.confirmed && isCorrect(question, answer)
-  const required = question.correct.length
   const domain = attempt.exam.domains.find(({ id }) => id === question.domain)
   const statuses = questions.map((_, position) => questionStatus(attempt, position))
   const answered = statuses.filter((status) => status === 'answered').length
@@ -86,16 +84,6 @@ export function AttemptView({
   useEffect(() => {
     promptRef.current?.focus()
   }, [index])
-
-  function toggleOption(option: number) {
-    const options =
-      required === 1
-        ? [option]
-        : answer.selected.includes(option)
-          ? answer.selected.filter((value) => value !== option)
-          : [...answer.selected, option]
-    onAction({ type: 'select', options })
-  }
 
   return (
     <div className="space-y-4 sm:space-y-5">
@@ -131,52 +119,13 @@ export function AttemptView({
             {question.prompt}
           </h1>
 
-          <fieldset className="mt-5 min-w-0" aria-describedby={summaryId}>
-            <legend id={summaryId} className="text-sm font-medium text-muted-foreground">
-              {required === 1
-                ? 'Selecciona una opción.'
-                : `Selecciona ${required} opciones (${answer.selected.length}/${required}).`}
-            </legend>
-            <div className="mt-2.5 grid gap-2">
-              {question.options.map((option, optionIndex) => {
-                const id = `${inputName}-${optionIndex}`
-                const selected = answer.selected.includes(optionIndex)
-                const solution = question.correct.includes(optionIndex)
-                return (
-                  <label
-                    key={id}
-                    htmlFor={id}
-                    className="answer-option flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2.5 leading-relaxed hover:bg-accent/55 sm:px-4"
-                  >
-                    <input
-                      id={id}
-                      name={inputName}
-                      className="size-[1.125rem] shrink-0"
-                      type={required === 1 ? 'radio' : 'checkbox'}
-                      checked={selected}
-                      disabled={answer.confirmed || (required > 1 && complete && !selected)}
-                      onChange={() => toggleOption(optionIndex)}
-                    />
-                    <span className="min-w-0 flex-1 text-sm sm:text-base">{option.text}</span>
-                    {answer.confirmed && !correct && solution && (
-                      <Check
-                        className="size-4 shrink-0 text-success"
-                        aria-label="Opción correcta"
-                      />
-                    )}
-                    {answer.confirmed && selected && !solution && (
-                      <X
-                        className="size-4 shrink-0 text-destructive"
-                        aria-label="Opción incorrecta"
-                      />
-                    )}
-                  </label>
-                )
-              })}
-            </div>
-          </fieldset>
+          <QuestionAnswer
+            question={question}
+            answer={answer}
+            onSelect={(options) => onAction({ type: 'select', options })}
+          />
 
-          {!answer.confirmed && answer.selected.length > 0 && (
+          {!answer.confirmed && answer.selected.some((option) => option !== unfilledOption) && (
             <Button
               className="mt-2 px-0 text-muted-foreground"
               variant="ghost"

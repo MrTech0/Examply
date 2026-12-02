@@ -42,7 +42,7 @@
     "set": 1,
     "domain": "connectivity",
     "skill": "3.1",
-    "prompt": "Una persona puede descargar archivos de una carpeta compartida, pero el servidor rechaza la edición. Su responsable ya aprobó que pueda editar. ¿Qué debe comprobar primero soporte?",
+    "prompt": "Una persona puede descargar archivos de una carpeta compartida. Al guardar cambios en un archivo de prueba que nadie más tiene abierto, el servidor responde «Acceso denegado». Su responsable ya aprobó que pueda editar. ¿Qué debe comprobar primero soporte?",
     "options": [
       {
         "text": "Si el portal sigue aceptando la contraseña de esa persona",
@@ -57,8 +57,8 @@
         "rationale": "El servidor ya responde a las operaciones de lectura."
       },
       {
-        "text": "El permiso efectivo de modificación para esa cuenta sobre la carpeta",
-        "rationale": "La lectura ya funciona y la operación rechazada requiere un permiso de escritura o modificación."
+        "text": "El permiso efectivo de modificación de esa cuenta sobre el archivo y la carpeta",
+        "rationale": "La lectura funciona. Guardar cambios requiere permisos de escritura o modificación, que pueden ser distintos de los aprobados en la solicitud."
       }
     ],
     "correct": [
@@ -83,7 +83,7 @@
     "prompt": "El inventario interno solo admite conexiones remotas a través de la VPN corporativa. Desde casa, el navegador abre páginas públicas, pero el cliente VPN indica «Desconectado». ¿Cuál es la primera acción pertinente?",
     "options": [
       {
-        "text": "Conectar con el perfil VPN autorizado y volver a abrir el inventario",
+        "text": "Conectarse a la VPN con el perfil autorizado y volver a abrir el inventario",
         "rationale": "El acceso público ya funciona y la VPN es el requisito de red del inventario."
       },
       {
@@ -191,7 +191,7 @@
     "set": 1,
     "domain": "connectivity",
     "skill": "3.2",
-    "prompt": "Recepción tiene dos impresoras con nombres parecidos. Al enviar un documento a «Recepción 2», sale inmediatamente en el pasillo. El resto del equipo imprime normalmente en la impresora del mostrador. ¿Qué cambio procede en el puesto de recepción?",
+    "prompt": "Recepción tiene dos impresoras con nombres parecidos. Cuando alguien envía un documento a «Recepción 2», sale inmediatamente en el pasillo. El resto del equipo puede imprimir en la impresora del mostrador. ¿Qué cambio permite imprimir en el mostrador desde el puesto de recepción?",
     "options": [
       {
         "text": "Restablecer la conexión Wi-Fi de la impresora del mostrador",
@@ -202,8 +202,8 @@
         "rationale": "La impresora del pasillo está ejecutando los trabajos que recibe."
       },
       {
-        "text": "Cambiar el puerto USB del teclado",
-        "rationale": "El cambio no modifica la asociación entre la cola y la impresora."
+        "text": "Volver a enviar el documento a «Recepción 2» como página de prueba",
+        "rationale": "Esa cola ya imprime correctamente en el pasillo. Repetir el envío no cambia el destino."
       },
       {
         "text": "Seleccionar la cola asignada a la impresora del mostrador",
@@ -232,12 +232,12 @@
         "rationale": "Resolver un nombre requiere conectividad y no corrige la ausencia de enlace físico."
       },
       {
-        "text": "Reasentar ambos extremos y probar un cable Ethernet que funcione",
-        "rationale": "Estas pruebas comprueban si el enlace físico puede establecerse."
+        "text": "Volver a conectar ambos extremos y probar un cable Ethernet que se sabe que funciona",
+        "rationale": "Volver a conectar ambos extremos comprueba el contacto, y sustituir el cable permite comprobar si el fallo se reproduce con uno que funciona."
       },
       {
-        "text": "Actualizar la dirección IP del servidor de correo",
-        "rationale": "La configuración de la aplicación es posterior a que exista enlace de red."
+        "text": "Comprobar el intervalo de direcciones disponibles del servidor DHCP",
+        "rationale": "La asignación de direcciones se prueba después de que el adaptador establezca enlace."
       },
       {
         "text": "Verificar si la cuenta está autorizada en la carpeta compartida",
@@ -274,8 +274,8 @@
         "rationale": "La dirección de enlace local no da acceso IPv4 enrutable fuera del enlace."
       },
       {
-        "text": "El equipo se asignó una dirección IPv4 local tras no obtener una concesión utilizable",
-        "rationale": "El prefijo 169.254.0.0/16 es característico de la autoconfiguración IPv4 de enlace local."
+        "text": "El equipo se asignó una dirección IPv4 de enlace local mediante APIPA tras no obtener una concesión utilizable",
+        "rationale": "En este caso, el prefijo 169.254.0.0/16 identifica la dirección que el cliente se asigna al no recibir una válida por DHCP."
       },
       {
         "text": "El servidor DNS le ha entregado una dirección para equipos nuevos",
@@ -301,7 +301,7 @@
     "set": 1,
     "domain": "connectivity",
     "skill": "3.3",
-    "prompt": "Un agente alcanza por IPv4 el servidor autorizado de pruebas. Al consultar su nombre con nslookup desde el mismo equipo, recibe un tiempo de espera del DNS configurado. ¿Qué investiga primero?",
+    "prompt": "Un agente alcanza por IPv4 el servidor autorizado de pruebas. Al consultar su nombre con nslookup desde el mismo equipo, la consulta al DNS configurado agota el tiempo de espera. ¿Qué investiga primero?",
     "options": [
       {
         "text": "Si la tarjeta Ethernet está totalmente desconectada",
@@ -317,7 +317,7 @@
       },
       {
         "text": "Si el equipo puede comunicarse con el servicio DNS configurado",
-        "rationale": "La respuesta por IP demuestra un camino al servidor de pruebas y el tiempo de espera apunta a la consulta DNS."
+        "rationale": "El acceso al servidor por dirección ya se comprobó. El tiempo de espera indica que la consulta no recibió una respuesta del resolutor a tiempo."
       }
     ],
     "correct": [
@@ -346,12 +346,12 @@
         "rationale": "La comparación espacial permite investigar una zona de cobertura insuficiente."
       },
       {
-        "text": "Solo el modelo de la impresora más próxima",
-        "rationale": "Ese dato no mide las diferencias de señal ni registra las ubicaciones útiles."
+        "text": "La intensidad de señal solo junto al punto de acceso y el modelo del portátil",
+        "rationale": "La medición en la zona que funciona deja fuera la ubicación donde se reproducen los cortes."
       },
       {
-        "text": "Solo el resultado de una prueba de velocidad hecha junto al punto de acceso",
-        "rationale": "Una prueba en la zona buena omite la ubicación donde se reproduce el problema."
+        "text": "El resultado de una prueba de velocidad solo en la zona donde falla",
+        "rationale": "Ayuda a describir el síntoma, pero falta una medición comparable de la señal en ambos lugares."
       },
       {
         "text": "El nombre de la cuenta sin indicar el lugar de los fallos",
@@ -377,7 +377,7 @@
     "set": 2,
     "domain": "connectivity",
     "skill": "3.1",
-    "prompt": "Una usuaria estrenó teléfono. Guarda el antiguo y aún puede aprobar con él en el portal de enrolamiento. ¿Cuál es la secuencia más segura para sustituir su método de MFA según el procedimiento aprobado?",
+    "prompt": "Una usuaria estrenó teléfono. Guarda el antiguo y aún puede aprobar con él un inicio de sesión en el portal de registro de dispositivos. ¿Cuál es la secuencia más segura para sustituir su método de autenticación multifactor (MFA) según el procedimiento aprobado?",
     "options": [
       {
         "text": "Eliminar primero el único método funcional y después intentar entrar con la contraseña",
@@ -494,12 +494,12 @@
     "prompt": "La luz de la cámara USB se activa en una videollamada y los participantes reciben una imagen negra. El modelo tiene una tapa mecánica deslizante. ¿Qué compruebas antes de cambiar controladores?",
     "options": [
       {
-        "text": "Que los auriculares estén configurados como salida",
-        "rationale": "La salida de audio no despeja la obstrucción de la lente."
+        "text": "Subir la exposición de la cámara desde la aplicación",
+        "rationale": "Subir la exposición no elimina una obstrucción física en la lente."
       },
       {
-        "text": "Que el monitor externo esté en la entrada HDMI correcta",
-        "rationale": "La entrada del monitor no cambia lo que capta la cámara."
+        "text": "Cambiar la resolución de vídeo de la cámara",
+        "rationale": "La resolución cambia el tamaño de la imagen. Si la tapa está cerrada, la cámara sigue sin recibir luz."
       },
       {
         "text": "Que el navegador resuelva el dominio de la videollamada",
@@ -536,8 +536,8 @@
         "rationale": "Ese modo permite que el portátil los descubra e inicie la asociación."
       },
       {
-        "text": "Desactivar Bluetooth y actualizar la lista de dispositivos",
-        "rationale": "Con la radio desactivada, el portátil no podrá descubrirlos."
+        "text": "Reinstalar el controlador Bluetooth del portátil antes de activar el modo de emparejamiento",
+        "rationale": "El portátil ya detecta otros accesorios. Primero hay que poner los auriculares en el modo que permite descubrirlos."
       },
       {
         "text": "Elegirlos como altavoz predeterminado antes de asociarlos",
@@ -605,15 +605,15 @@
     "set": 2,
     "domain": "connectivity",
     "skill": "3.3",
-    "prompt": "Dos ordenadores de una oficina pueden intercambiar datos dentro de la misma subred IPv4. Uno llega a otras subredes. El otro es estático y tiene dirección y máscara correctas, pero no muestra puerta de enlace. ¿Qué dato necesita revisar este segundo equipo?",
+    "prompt": "Dos ordenadores de una oficina intercambian datos dentro de la misma subred IPv4. Uno llega a otras subredes. El otro usa una dirección manual y tiene dirección y máscara correctas, pero carece de puerta de enlace predeterminada y de rutas estáticas. ¿Qué dato necesita para llegar a redes remotas?",
     "options": [
       {
-        "text": "La dirección IPv4 del router de salida en su propia subred",
+        "text": "La dirección IPv4 de la puerta de enlace de su subred",
         "rationale": "El equipo necesita un siguiente salto para llegar a redes remotas según el diseño descrito."
       },
       {
-        "text": "La contraseña del punto de acceso de invitados",
-        "rationale": "El parámetro ausente es de encaminamiento IPv4 y no de asociación Wi-Fi."
+        "text": "La dirección IPv4 de un equipo vecino que sí llega a otras subredes",
+        "rationale": "Que el vecino tenga una ruta de salida no significa que pueda encaminar tráfico para el puesto afectado."
       },
       {
         "text": "El nombre DNS del otro ordenador de la oficina",
@@ -719,11 +719,11 @@
     "set": 2,
     "domain": "connectivity",
     "skill": "3.3",
-    "prompt": "El portátil del ponente se conecta al SSID «Eventos-Invitados» y navega. La aplicación de presentaciones solo funciona en el SSID corporativo y hay credenciales autorizadas. ¿Qué compruebas antes de escalar un fallo del servidor?",
+    "prompt": "El portátil del ponente se conecta al SSID «Eventos-Invitados» y navega. La aplicación de presentaciones solo funciona en el SSID corporativo y hay credenciales autorizadas. ¿Qué prueba debe realizar soporte antes de escalar un posible fallo del servidor?",
     "options": [
       {
-        "text": "Solicitar una dirección IP pública para el servidor interno",
-        "rationale": "Cambiar la exposición del servicio es innecesario para probar el acceso por la red prevista."
+        "text": "Probar el nombre de la aplicación con DNS público desde la red de invitados",
+        "rationale": "Aunque el nombre se resuelva, la red de invitados sigue sin ofrecer acceso al servicio interno."
       },
       {
         "text": "Probar varios navegadores mientras el equipo permanece en invitados",
@@ -833,7 +833,7 @@
     "set": 3,
     "domain": "connectivity",
     "skill": "3.1",
-    "prompt": "El servidor autoriza una carpeta de almacén al grupo de seguridad «Almacén-Lectura». La persona recibe correo de la lista «Almacén-Avisos», pero no puede abrir la carpeta con su cuenta corporativa. ¿Qué debe comprobar soporte?",
+    "prompt": "El servidor concede acceso a una carpeta de almacén al grupo de seguridad «Almacén-Lectura». La persona recibe correo de la lista «Almacén-Avisos», pero no puede abrir la carpeta con su cuenta corporativa. ¿Qué debe comprobar soporte?",
     "options": [
       {
         "text": "Si la cuenta consta como miembro del grupo de seguridad que autoriza la carpeta",
@@ -871,11 +871,11 @@
     "set": 3,
     "domain": "connectivity",
     "skill": "3.2",
-    "prompt": "El equipo reconoce como entrada el micrófono de los auriculares y en una llamada se escucha al resto. El medidor de entrada queda en cero y el control físico del auricular señala mute. ¿Qué haces antes de cambiar la configuración de la reunión?",
+    "prompt": "El equipo tiene seleccionado el micrófono de los auriculares. Durante una llamada se escucha al resto, pero el medidor de entrada queda en cero y el control físico del auricular indica «Silencio». ¿Qué haces para recuperar ese micrófono antes de cambiar la configuración de la reunión?",
     "options": [
       {
-        "text": "Cambiar el micrófono de posición en la lista de dispositivos",
-        "rationale": "El dispositivo correcto ya está seleccionado y su control físico sigue en silencio."
+        "text": "Subir la ganancia del micrófono en la aplicación",
+        "rationale": "La ganancia amplifica la señal recibida. El control físico de silencio mantiene esa señal bloqueada."
       },
       {
         "text": "Quitar el silencio en el auricular y repetir la prueba del micrófono",
@@ -912,20 +912,20 @@
     "prompt": "Al conectar un portátil por HDMI a una pantalla, el menú de la pantalla funciona y esa toma de HDMI se ha validado con otro ordenador. La pantalla indica que la entrada seleccionada es DisplayPort. ¿Qué ajuste corriges primero?",
     "options": [
       {
-        "text": "Cambiar el micrófono predeterminado del portátil",
-        "rationale": "El micrófono no interviene en la selección de la fuente de imagen."
+        "text": "Cambiar la frecuencia de actualización del portátil a un valor menor",
+        "rationale": "Ese ajuste puede resolver incompatibilidades de vídeo, pero la pantalla sigue seleccionando una entrada distinta."
       },
       {
         "text": "Elegir la entrada HDMI que corresponde al cable conectado",
-        "rationale": "La pantalla está escuchando una entrada distinta de la que recibe la señal."
+        "rationale": "El monitor debe mostrar la señal de la entrada física donde está conectado el cable."
       },
       {
         "text": "Actualizar el firmware de la pantalla como primera medida",
         "rationale": "Ya se conoce una discrepancia de entrada que puede corregirse directamente."
       },
       {
-        "text": "Reducir la resolución del portátil con la pantalla aún en DisplayPort",
-        "rationale": "La resolución no cambia qué entrada física supervisa la pantalla."
+        "text": "Volver a conectar el cable HDMI y dejar seleccionada la entrada DisplayPort",
+        "rationale": "Volver a conectar el cable puede corregir un contacto suelto. El monitor seguiría mostrando la entrada equivocada."
       }
     ],
     "correct": [
@@ -954,8 +954,8 @@
         "rationale": "Reiniciar no altera el destino configurado de la impresión."
       },
       {
-        "text": "Mover los trabajos pendientes entre la cola activa y la papelera",
-        "rationale": "Gestionar la lista no redirige el destino equivocado de la cola."
+        "text": "Cancelar los trabajos pendientes y volver a enviarlos a la misma cola",
+        "rationale": "Un nuevo envío a esa misma cola conserva como destino la dirección antigua."
       },
       {
         "text": "Cambiar el tamaño de papel predeterminado",
@@ -1019,7 +1019,7 @@
     "set": 3,
     "domain": "connectivity",
     "skill": "3.3",
-    "prompt": "Desde un equipo, el ping a un servidor web no recibe respuesta. En ese mismo instante el navegador abre una página de prueba que ese servidor entrega por HTTPS. ¿Qué conclusión es defendible?",
+    "prompt": "Desde un equipo, el ping a un servidor web no recibe respuesta. En ese mismo instante el servidor responde por HTTPS al abrir una página de prueba sin usar la caché. ¿Qué conclusión permite esta comprobación?",
     "options": [
       {
         "text": "Es imprescindible cambiar la dirección IP del cliente",
@@ -1057,15 +1057,15 @@
     "set": 3,
     "domain": "connectivity",
     "skill": "3.3",
-    "prompt": "Los portátiles de una sala deben obtener IPv6 global mediante SLAAC. Todos conservan fe80:: pero han dejado de obtener el prefijo global previsto. ¿Qué información revisa el equipo de red primero?",
+    "prompt": "Los portátiles de una sala deben obtener su IPv6 global por autoconfiguración sin estado (SLAAC). Todos conservan direcciones de enlace local que empiezan por fe80:, pero han dejado de obtener el prefijo global previsto. ¿Qué información revisa el equipo de red primero?",
     "options": [
       {
         "text": "Si el router transmite anuncios con el prefijo adecuado para autoconfiguración",
         "rationale": "SLAAC usa la información de prefijo de los anuncios del router."
       },
       {
-        "text": "Si los teclados de la sala usan la misma numeración de puertos USB",
-        "rationale": "El puerto de un periférico no controla los anuncios IPv6 en la red."
+        "text": "Si el servidor DHCPv6 anuncia una puerta de enlace predeterminada",
+        "rationale": "Los anuncios del router transmiten el prefijo para SLAAC y la información para seleccionar el router predeterminado."
       },
       {
         "text": "Si los clientes reciben una nueva dirección del servidor DHCP de IPv4",
@@ -1102,8 +1102,8 @@
         "rationale": "El síntoma distingue dominios con el túnel operativo, no redes inalámbricas cercanas."
       },
       {
-        "text": "El controlador gráfico del portátil",
-        "rationale": "El controlador gráfico no participa en la selección del resolutor."
+        "text": "Si hay que renovar la dirección DHCP de la interfaz doméstica",
+        "rationale": "El equipo ya mantiene el túnel y alcanza el servidor interno por IP. Renovar la interfaz de acceso no comprueba el DNS para ese dominio."
       },
       {
         "text": "Los permisos de escritura del usuario en el servidor",
@@ -1275,8 +1275,8 @@
         "url": "https://www.cisco.com/c/es_mx/td/docs/voice_ip_comm/cuipph/Webex/Deskcamera/userguide/wdpv_b_webex-desk-camera-ug/wdpv_m_maintain-camera.html"
       },
       {
-        "label": "Cisco Webex · Diagnóstico de cámaras de escritorio",
-        "url": "https://help.webex.com/article/nlqcj5cb/Common-troubleshooting-scenarios-for-Cisco-Desk-Camera"
+        "label": "Cisco Webex · Permisos de cámara y problemas de compartición",
+        "url": "https://help.webex.com/article/uivl6j"
       }
     ]
   },
@@ -1285,7 +1285,7 @@
     "set": 4,
     "domain": "connectivity",
     "skill": "3.2",
-    "prompt": "La base inalámbrica de unos auriculares tiene alimentación independiente. El ordenador reconoce sus dispositivos USB habituales, pero los auriculares no cargan y el indicador de la base permanece apagado. ¿Qué dos puntos del camino de alimentación compruebas primero? Elige dos respuestas.",
+    "prompt": "La base inalámbrica de unos auriculares tiene alimentación independiente. El ordenador reconoce sus dispositivos USB habituales, pero los auriculares no cargan y el indicador de la base permanece apagado. ¿Qué dos puntos de la conexión eléctrica compruebas primero? Elige dos respuestas.",
     "options": [
       {
         "text": "Que el adaptador esté conectado a una toma que funcione",
@@ -1296,7 +1296,7 @@
         "rationale": "La preferencia de reproducción no suministra corriente a la base."
       },
       {
-        "text": "El ajuste del conector de alimentación en la base",
+        "text": "Que el conector de alimentación esté bien insertado en la base",
         "rationale": "Un conector suelto interrumpe la alimentación de la base."
       },
       {
@@ -1324,11 +1324,11 @@
     "set": 4,
     "domain": "connectivity",
     "skill": "3.2",
-    "prompt": "Una cámara USB se ilumina con un cable recién sustituido. El sistema no enumera la cámara con ese cable. La misma cámara y el mismo puerto sí funcionan al usar su cable de datos original. ¿Qué conclusión está respaldada por la prueba?",
+    "prompt": "Una cámara USB se ilumina con un cable recién sustituido, pero el sistema no la detecta. La misma cámara funciona en el mismo puerto con el cable de datos original. ¿Qué conclusión está respaldada por la prueba?",
     "options": [
       {
         "text": "El objetivo está tapado y por ello el sistema no enumera la cámara",
-        "rationale": "Una tapa afecta a la imagen capturada, no a la enumeración USB."
+        "rationale": "Una tapa afecta a la imagen. Su posición no impide que el sistema detecte la cámara por USB."
       },
       {
         "text": "El cable de reemplazo puede suministrar energía sin ofrecer un enlace de datos utilizable",
@@ -1336,7 +1336,7 @@
       },
       {
         "text": "La aplicación deniega una cámara que el sistema detectó en ambos casos",
-        "rationale": "La enumeración difiere entre cables y ocurre antes de que la aplicación la seleccione."
+        "rationale": "Con el cable de reemplazo, el sistema ni siquiera detecta el dispositivo. Todavía no llega a elegirlo la aplicación."
       },
       {
         "text": "El puerto USB carece de soporte para cualquier cámara",
@@ -1362,7 +1362,7 @@
     "set": 4,
     "domain": "connectivity",
     "skill": "3.3",
-    "prompt": "El portátil del visitante se asocia a la red correcta, recibe una IPv4, y abre una página oficial de acceso de invitados con las condiciones pendientes de aceptar. El visitante tiene autorización para usar la red. ¿Qué acción habilita la navegación según este diseño?",
+    "prompt": "El portátil del visitante se asocia a la red correcta, recibe una dirección IPv4 y abre la página oficial de acceso de invitados con las condiciones pendientes de aceptar. El visitante tiene autorización para usar la red. ¿Qué paso habilita la navegación según este diseño?",
     "options": [
       {
         "text": "Cambiar de categoría el cable Ethernet del puesto",
@@ -1377,8 +1377,8 @@
         "rationale": "Una dirección válida no indica que se haya satisfecho el requisito del portal."
       },
       {
-        "text": "Introducir manualmente una dirección IP que ya use otro equipo",
-        "rationale": "Eso arriesga un conflicto y no completa el control de acceso."
+        "text": "Renovar la concesión DHCP y cerrar el portal sin aceptar las condiciones",
+        "rationale": "La concesión reemplaza o renueva la configuración IP. Aceptar las condiciones sigue siendo un requisito distinto."
       }
     ],
     "correct": [
@@ -1514,11 +1514,11 @@
     "set": 5,
     "domain": "connectivity",
     "skill": "3.1",
-    "prompt": "Un fallo aparece después de introducir la contraseña. El usuario ya accede a otra aplicación con la misma identidad y MFA. Solo el portal de contratos informa «Cuenta sin aprovisionar». ¿Qué debe comprobar soporte con el responsable del portal?",
+    "prompt": "Un portal de contratos usa el inicio de sesión central. El usuario ya accede a otra aplicación con la misma identidad y autenticación multifactor. Solo el portal de contratos muestra «Cuenta sin aprovisionar». ¿Qué debe verificar soporte con el responsable del portal?",
     "options": [
       {
-        "text": "La existencia y asignación de la cuenta al portal de contratos",
-        "rationale": "El inicio de sesión central funciona y el mensaje indica que falta aprovisionamiento para esa aplicación."
+        "text": "Que la identidad tenga asignada la aplicación y exista la cuenta vinculada en el portal",
+        "rationale": "La identidad central funciona. El mensaje indica que hay que revisar si el portal ha recibido o creado la cuenta de esa persona."
       },
       {
         "text": "Si es necesario desactivar el MFA para todas las aplicaciones",
@@ -1542,8 +1542,8 @@
         "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-sign-on/sso-quick-start-guide/sso-qsg-faq.html"
       },
       {
-        "label": "Cisco · Seguridad de usuarios y equipos",
-        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-user-security.html"
+        "label": "Cisco · Aprovisionamiento de usuarios y grupos con Microsoft Entra ID",
+        "url": "https://www.cisco.com/c/en/us/support/docs/security/secure-access/225884-provision-users-and-groups-to-secure.html"
       }
     ]
   },
@@ -1593,7 +1593,7 @@
     "prompt": "Una persona debe autenticarse desde una ubicación sin cobertura móvil ni Wi-Fi en el teléfono. El ordenador sí tiene acceso por cable. Su aplicación MFA ya está registrada y la política permite sus códigos generados localmente. ¿Qué método puede usar?",
     "options": [
       {
-        "text": "Esperar una aprobación push en el teléfono sin conectividad",
+        "text": "Esperar una notificación de aprobación en el teléfono sin conectividad",
         "rationale": "La notificación requiere comunicación con el teléfono."
       },
       {
@@ -1662,7 +1662,7 @@
     "set": 5,
     "domain": "connectivity",
     "skill": "3.2",
-    "prompt": "El panel de una impresora compartida indica «Atasco eliminado» y una prueba local sale bien. En un único portátil la cola dice «En pausa». Desde otro portátil se acaba de imprimir con éxito. ¿Qué haces en el portátil afectado?",
+    "prompt": "El panel de una impresora compartida indica «Atasco eliminado» y una prueba local sale bien. Desde otro portátil se acaba de imprimir con éxito. Solo la cola del portátil afectado indica «En pausa». ¿Qué haces en ese portátil?",
     "options": [
       {
         "text": "Corregir la dirección del servidor DHCP de toda la oficina",
@@ -1677,8 +1677,8 @@
         "rationale": "La impresora acaba de recibir e imprimir el trabajo del segundo portátil."
       },
       {
-        "text": "Reanudar la cola de impresión de ese portátil y revisar los trabajos pendientes",
-        "rationale": "La impresión local y desde otro cliente funcionan y la pausa aparece en esa cola."
+        "text": "Revisar con la usuaria los trabajos pendientes y reanudar la cola de su portátil",
+        "rationale": "La impresión ya funciona desde la impresora y desde otro cliente. Revisar la cola antes de reanudar permite confirmar qué trabajos deben salir."
       }
     ],
     "correct": [
@@ -1737,16 +1737,16 @@
     "prompt": "La red por cable funciona hasta que se mueve el cable cerca de la roseta. En ese instante se apaga el indicador de enlace y vuelve al dejar quieto el cable. ¿Qué dos comprobaciones delimitan mejor el problema? Elige dos respuestas.",
     "options": [
       {
-        "text": "Probar con un latiguillo conocido en otra toma habilitada y comparar",
-        "rationale": "Permite saber si el comportamiento sigue al tramo de la roseta cuando se mantiene el equipo."
+        "text": "Probar ese mismo cable comprobado en otra toma habilitada y comparar",
+        "rationale": "Mantener el cable y el equipo permite observar si el problema se limita a la primera roseta."
       },
       {
         "text": "Consultar el DNS cada vez que se apaga el indicador",
         "rationale": "El fallo físico observado ya explica que las consultas se interrumpan."
       },
       {
-        "text": "Probar un latiguillo conocido en esa misma roseta y registrar el estado del enlace",
-        "rationale": "Mantiene fija la toma y comprueba si el fallo acompaña al cable original."
+        "text": "Probar un cable Ethernet que se sabe que funciona en esa misma roseta y registrar el estado del enlace",
+        "rationale": "Mantener la toma permite comprobar si el fallo se reproduce al sustituir únicamente el cable."
       },
       {
         "text": "Poner una IPv4 manual para que el indicador permanezca encendido",
@@ -1811,15 +1811,15 @@
     "set": 5,
     "domain": "connectivity",
     "skill": "3.3",
-    "prompt": "Soporte prueba la resolución de nombres. Un servidor devuelve «nombre inexistente» para una consulta, pero responde con una dirección a otra enviada desde el mismo equipo. ¿Cuál es la comprobación más específica?",
+    "prompt": "El servidor DNS configurado responde «Nombre inexistente» a una consulta por un nombre que figura en el inventario. El mismo DNS devuelve una dirección al consultar otro nombre desde el mismo equipo. ¿Cuál es la comprobación más específica?",
     "options": [
       {
-        "text": "Cambiar la máscara IPv4 para que todos los nombres tengan respuesta",
-        "rationale": "La máscara no crea registros DNS y el servidor ya es alcanzable."
+        "text": "Cambiar de servidor DNS antes de comprobar el nombre consultado",
+        "rationale": "El servidor actual devuelve respuestas. Un cambio de resolutor sin verificar el nombre puede repetir el mismo error o consultar una zona distinta."
       },
       {
-        "text": "Verificar la escritura del nombre que falla y si su registro existe en la zona consultada",
-        "rationale": "El servidor responde y el error se limita al nombre concreto."
+        "text": "Verificar el nombre consultado y si existe su registro en la zona DNS correspondiente",
+        "rationale": "El servidor responde. Comprobar el nombre completo y su registro ayuda a distinguir un error de escritura de un problema en los datos DNS."
       },
       {
         "text": "Revisar el rol de edición del usuario en la aplicación web",
@@ -1925,7 +1925,7 @@
     "set": null,
     "domain": "connectivity",
     "skill": "3.1",
-    "prompt": "La propietaria de una carpeta concede acceso individual de lectura a cuatro cuentas. Una quinta persona reenvía el enlace desde una cuenta sin permiso y recibe «Solicitar acceso». ¿Quién debe autorizar el acceso de la quinta cuenta?",
+    "prompt": "La propietaria de una carpeta concede acceso individual de lectura a cuatro cuentas. Una persona autorizada reenvía el enlace a una quinta, que abre el enlace desde su propia cuenta y recibe «Solicitar acceso». ¿Quién debe autorizar el acceso de la quinta cuenta?",
     "options": [
       {
         "text": "La quinta persona al volver a reenviarse el enlace",
@@ -1974,8 +1974,8 @@
         "rationale": "Agregar permisos no supera una comprobación de identidad fallida."
       },
       {
-        "text": "El servidor de informes no se puede alcanzar por ninguna ruta",
-        "rationale": "La pantalla de autenticación ya responde y el fallo observado se refiere al método registrado."
+        "text": "El navegador no consigue resolver el nombre del portal",
+        "rationale": "El navegador llega a la pantalla de autenticación. La persona aún no puede completar la verificación de identidad."
       },
       {
         "text": "El rol no habilita al usuario para editar los informes",
@@ -2001,7 +2001,7 @@
     "set": null,
     "domain": "connectivity",
     "skill": "3.2",
-    "prompt": "Después de instalar una aplicación de videollamadas, aparecen dos entradas de micrófono con nombres parecidos. ¿Qué prueba permite saber cuál corresponde al micrófono USB antes de seleccionar una entrada permanente?",
+    "prompt": "Después de instalar una aplicación de videollamadas aparecen dos entradas de micrófono con nombres parecidos. El micrófono USB tiene un botón de silencio. ¿Qué prueba permite identificar su entrada antes de seleccionarla de forma permanente?",
     "options": [
       {
         "text": "Ejecutar solo el sonido de prueba del altavoz USB",
@@ -2039,7 +2039,7 @@
     "set": null,
     "domain": "connectivity",
     "skill": "3.2",
-    "prompt": "Una impresora USB antigua funciona en otros puestos y el equipo nuevo la enumera por USB. El sistema indica «controlador no disponible» y el fabricante publica un paquete firmado para ese modelo y versión del sistema. ¿Qué paso procede?",
+    "prompt": "Una impresora USB antigua funciona en otros puestos y el equipo nuevo la detecta al conectarla. El sistema indica «Controlador no disponible» y el fabricante publica un paquete firmado para ese modelo y versión del sistema. ¿Qué paso procede?",
     "options": [
       {
         "text": "Cambiar la dirección IP del ordenador",
@@ -2114,8 +2114,8 @@
     "prompt": "Tras corregir un problema de DHCP, el puesto conserva una concesión cuyo DNS es el anterior. El administrador confirma que el ámbito publica ya los valores correctos. ¿Qué paso permite solicitar la configuración actualizada en Windows?",
     "options": [
       {
-        "text": "Registrar la dirección MAC del puesto como servidor DNS",
-        "rationale": "Un resolutor DNS debe identificarse mediante una dirección IP válida."
+        "text": "Renovar la concesión de un adaptador que no se usa para la conexión",
+        "rationale": "La renovación debe solicitarse en el adaptador que conserva los valores antiguos."
       },
       {
         "text": "Introducir otra máscara a mano sin revisar la concesión",
@@ -2152,7 +2152,7 @@
     "prompt": "Un cliente IPv4 responde a un ping a 127.0.0.1. En ese momento no se ha probado su puerta de enlace ni la conexión con otro equipo. ¿Qué queda comprobado?",
     "options": [
       {
-        "text": "El procesamiento básico de IPv4 y de eco en el propio equipo",
+        "text": "El procesamiento local de IPv4 y de los mensajes de eco ICMP",
         "rationale": "La dirección de bucle local se procesa sin salir por el adaptador físico."
       },
       {
@@ -2164,8 +2164,8 @@
         "rationale": "La prueba usa una dirección numérica local y no necesita al DNS."
       },
       {
-        "text": "La comunicación con todas las redes externas",
-        "rationale": "Una prueba externa requeriría enviar tráfico fuera del propio equipo."
+        "text": "La comunicación con la puerta de enlace de la oficina",
+        "rationale": "Para comprobar la puerta de enlace hay que probar su dirección y enviar tráfico fuera del propio equipo."
       }
     ],
     "correct": [
@@ -2198,8 +2198,8 @@
         "rationale": "En el diseño normal descrito, el router anuncia la salida y el servicio DHCPv6 asigna direcciones."
       },
       {
-        "text": "Una concesión IPv4 pública para traducir automáticamente la dirección fe80::",
-        "rationale": "DHCPv6 suministra configuración IPv6 y no concede direcciones IPv4."
+        "text": "El prefijo de un anuncio de router para que el cliente construya su propia dirección con SLAAC",
+        "rationale": "El prefijo para SLAAC se anuncia por el router. En este diseño, el servidor DHCPv6 con estado debe asignar una dirección al cliente."
       },
       {
         "text": "Una dirección fe80:: que pueda usarse directamente en cualquier red externa",
@@ -2225,7 +2225,7 @@
     "set": null,
     "domain": "connectivity",
     "skill": "3.3",
-    "prompt": "La mitad de los usuarios pierde Wi-Fi tras un corte eléctrico. Todos los afectados están en el ala este. Los ordenadores por cable de esa ala y el Wi-Fi del ala oeste funcionan. ¿Qué observación aportaría una verificación concreta antes de escalar?",
+    "prompt": "La mitad de los usuarios pierde Wi-Fi tras un corte eléctrico. Todos los afectados están en el ala este. Los ordenadores por cable de esa ala y el Wi-Fi del ala oeste funcionan. ¿Qué comprobación concreta conviene realizar antes de escalar?",
     "options": [
       {
         "text": "Cambiar a una IP estática en todos los clientes afectados",

@@ -11,6 +11,8 @@ export function catalogErrors(
   const domains = new Map(exam.domains.map((domain) => [domain.id, domain]))
   const sets = new Set<number | null>(exam.sets)
   if (exam.separatePractice) sets.add(null)
+  if (exam.domains.reduce((total, { quota }) => total + quota, 0) !== exam.questionsPerAttempt)
+    errors.push('La suma de las cuotas debe coincidir con el número de preguntas por intento')
 
   for (const question of bank) {
     const { id, domain, set, prompt, sources } = question
@@ -42,21 +44,27 @@ export function catalogErrors(
   for (const set of sets) {
     const label = set === null ? 'Práctica' : `Simulacro ${set}`
     const questions = bank.filter((item) => item.set === set)
-    if (questions.length !== exam.questionsPerAttempt) errors.push(`${label}: total incorrecto`)
     for (const { id, quota, minPercent, maxPercent, objectives } of exam.domains) {
       const byDomain = questions.filter((item) => item.domain === id)
-      const percent = (byDomain.length * 100) / exam.questionsPerAttempt
+      const regular = byDomain.filter((item) => !item.interaction)
+      const interactive = byDomain.filter((item) => item.interaction)
+      const percent = (quota * 100) / exam.questionsPerAttempt
       if (
-        byDomain.length !== quota ||
+        regular.length < quota ||
         (minPercent !== undefined && percent < minPercent) ||
         (maxPercent !== undefined && percent > maxPercent)
       ) {
         errors.push(`${label}: reparto incorrecto en ${id}`)
       }
       for (const objective of objectives ?? []) {
-        if (!byDomain.some((question) => question.skill === objective))
+        if (!regular.some((question) => question.skill === objective))
           errors.push(`${label}: falta el objetivo ${objective}`)
       }
+      const unrepresented = (objectives ?? []).filter(
+        (objective) => !interactive.some(({ skill }) => skill === objective),
+      )
+      if (interactive.length + unrepresented.length > quota)
+        errors.push(`${label}: los ejercicios no caben en la cuota de ${id}`)
     }
   }
   return errors

@@ -41,8 +41,8 @@
     "prompt": "Un fabricante quiere que su panel de planta siga operativo ante la pérdida de una zona, sin salir de la región elegida. ¿Dónde debería distribuir sus instancias?",
     "options": [
       {
-        "text": "En dos subredes de la misma zona",
-        "rationale": "Las subredes dividen el espacio de direcciones y pueden compartir la misma infraestructura física."
+        "text": "En dos subredes, con todas las instancias en la misma zona",
+        "rationale": "Las subredes dividen el espacio de direcciones de la red virtual. Si todas las instancias se despliegan en la misma zona, siguen expuestas a un fallo de esa zona."
       },
       {
         "text": "En dos grupos de recursos",
@@ -64,6 +64,10 @@
       {
         "label": "Zonas de disponibilidad de Azure",
         "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"
+      },
+      {
+        "label": "Redes virtuales y zonas de disponibilidad",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
       }
     ]
   },
@@ -344,7 +348,7 @@
       },
       {
         "text": "Archivo (Archive)",
-        "rationale": "Archive es el nivel sin conexión para conservación prolongada y exige rehidratar antes de leer."
+        "rationale": "Archive tiene la tarifa de almacenamiento más baja de estos niveles. Los blobs se conservan sin conexión y deben rehidratarse antes de leerlos."
       },
       {
         "text": "Frío (Cold)",
@@ -366,23 +370,23 @@
     "set": 1,
     "domain": "azure",
     "skill": "Redundancia zonal",
-    "prompt": "Un equipo exige que su cuenta siga atendiendo lecturas y escrituras si falla una zona, y que las copias permanezcan en la región principal. ¿Qué opción encaja?",
+    "prompt": "Una aplicación usa Azure Blob Storage en el nivel de acceso frecuente, en una región que admite redundancia zonal. Los datos deben seguir disponibles para lectura y escritura si falla una sola zona de disponibilidad. Por requisitos de residencia, todas las réplicas deben permanecer en la región primaria. ¿Qué opción de redundancia cumple ambos requisitos?",
     "options": [
       {
-        "text": "LRS",
-        "rationale": "LRS guarda copias dentro de una única ubicación física de la región."
+        "text": "Almacenamiento con redundancia local (LRS)",
+        "rationale": "LRS mantiene todas las copias en un único centro de datos. Cumple la restricción de residencia, pero no protege la disponibilidad de los datos frente a la caída de ese centro."
       },
       {
-        "text": "GRS",
-        "rationale": "GRS usa LRS en la primaria y replica a otra región."
+        "text": "Almacenamiento con redundancia geográfica (GRS)",
+        "rationale": "GRS usa LRS en la región primaria y replica a una segunda región. Esa réplica geográfica incumple el requisito de residencia."
       },
       {
-        "text": "GZRS",
-        "rationale": "GZRS usa zonas en la primaria y agrega copias en una región secundaria."
+        "text": "Almacenamiento con redundancia de zona geográfica (GZRS)",
+        "rationale": "GZRS permite seguir leyendo y escribiendo ante el fallo de una zona, pero también mantiene réplicas en una región secundaria."
       },
       {
-        "text": "ZRS",
-        "rationale": "ZRS replica de forma síncrona entre zonas de disponibilidad de la región principal."
+        "text": "Almacenamiento con redundancia de zona (ZRS)",
+        "rationale": "ZRS replica de forma síncrona entre zonas de una única región. Al fallar una zona, los datos siguen disponibles para lectura y escritura. Algunas solicitudes pueden requerir reintentos mientras Azure actualiza la red."
       }
     ],
     "correct": [
@@ -391,7 +395,7 @@
     "sources": [
       {
         "label": "Redundancia de Azure Storage",
-        "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/3-redundancy"
+        "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy#zone-redundant-storage"
       }
     ]
   },
@@ -502,7 +506,7 @@
       },
       {
         "text": "Verificación multifactor",
-        "rationale": "MFA verifica dos o más factores; no describe la reutilización de la sesión en varias aplicaciones."
+        "rationale": "La autenticación multifactor verifica la identidad con factores de categorías distintas. El inicio de sesión único permite acceder a varias aplicaciones integradas tras autenticarse."
       }
     ],
     "correct": [
@@ -713,7 +717,7 @@
     "set": 2,
     "domain": "azure",
     "skill": "Conjuntos de disponibilidad",
-    "prompt": "Dos VM deben permanecer en un mismo conjunto de disponibilidad. ¿Qué componentes lógicos limitan que fallen juntas por una interrupción de hardware o mantenimiento planeado? Selecciona dos opciones.",
+    "prompt": "Dos máquinas virtuales están desplegadas en un conjunto de disponibilidad. ¿Qué dos tipos de dominio ayudan a reducir el riesgo de que ambas queden fuera de servicio al mismo tiempo? Selecciona dos opciones.",
     "options": [
       {
         "text": "Las zonas DNS privadas",
@@ -721,7 +725,7 @@
       },
       {
         "text": "Los dominios de error",
-        "rationale": "Distribuyen las VM entre grupos que comparten infraestructura física, como alimentación y red."
+        "rationale": "Cada dominio de error agrupa máquinas que comparten infraestructura física, como alimentación o red. Al repartir las máquinas entre dominios, el fallo de ese hardware afecta a menos instancias."
       },
       {
         "text": "Los grupos de administración",
@@ -782,7 +786,7 @@
     "set": 2,
     "domain": "azure",
     "skill": "Procesamiento por eventos",
-    "prompt": "Una imprenta quiere validar cada PDF al llegar a Blob Storage ejecutando una sola función de código por evento. ¿Qué opción ofrece un desencadenador para ese patrón?",
+    "prompt": "Una imprenta quiere ejecutar su código de validación cuando se carga un PDF en Azure Blob Storage. ¿Qué servicio ofrece un desencadenador de almacenamiento para este patrón?",
     "options": [
       {
         "text": "Azure Virtual Desktop",
@@ -794,7 +798,7 @@
       },
       {
         "text": "Azure VM con tarea manual",
-        "rationale": "La VM permite ejecutar código pero requeriría configurar el mecanismo para detectar el evento y lanzar la tarea."
+        "rationale": "Una máquina virtual permite ejecutar el código. El equipo tendría que implementar o configurar por separado la detección de nuevas cargas y el inicio de la validación."
       }
     ],
     "correct": [
@@ -804,6 +808,10 @@
       {
         "label": "Azure Functions",
         "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/6-functions"
+      },
+      {
+        "label": "Desencadenador de Blob Storage para Azure Functions",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-storage-blob-trigger"
       }
     ]
   },
@@ -1248,7 +1256,7 @@
     "set": 3,
     "domain": "azure",
     "skill": "Separación por suscripción",
-    "prompt": "Una compañía escinde dos unidades y necesita separar el ámbito de facturación y el despliegue de cada una, conservando un único directorio corporativo. ¿Qué diseño le sirve?",
+    "prompt": "Una compañía separa dos unidades de negocio. Cada una necesita un ámbito independiente para administrar varios grupos de recursos y analizar su gasto en conjunto. Ambas deben conservar el directorio corporativo común. ¿Qué diseño cumple los requisitos?",
     "options": [
       {
         "text": "Una única suscripción y dos grupos de recursos",
@@ -1260,7 +1268,7 @@
       },
       {
         "text": "Dos suscripciones vinculadas al mismo inquilino de Microsoft Entra",
-        "rationale": "Dos suscripciones permiten separar la facturación y los ámbitos administrativos mientras comparten identidades."
+        "rationale": "Cada suscripción delimita los recursos cuyo acceso y gasto se administran. Ambas pueden confiar en el mismo inquilino de Microsoft Entra para usar el directorio corporativo."
       }
     ],
     "correct": [
@@ -1312,7 +1320,7 @@
     "set": 3,
     "domain": "azure",
     "skill": "Discos de VM",
-    "prompt": "Un servidor de informes perderá su VM al reconstruir el equipo, pero debe conservar los informes y poder conectar su volumen a otra VM compatible. ¿Dónde debe escribirlos?",
+    "prompt": "Un equipo va a eliminar la máquina virtual de un servidor de informes y crear otra. ¿Dónde debe guardar los informes para conservarlos y poder conectar su volumen a la nueva máquina virtual compatible?",
     "options": [
       {
         "text": "En el disco temporal de la VM",
@@ -1462,7 +1470,7 @@
     "set": 3,
     "domain": "azure",
     "skill": "Nombres privados",
-    "prompt": "Una compañía quiere que las VM de dos redes vinculadas resuelvan facturacion.interna como nombre privado sin publicar el registro en Internet. ¿Qué opción debe usar?",
+    "prompt": "Una compañía quiere que las máquinas virtuales de dos redes virtuales de Azure resuelvan facturacion.interna como nombre privado. ¿Qué opción debe configurar para que ambas redes resuelvan el nombre sin publicarlo en Internet?",
     "options": [
       {
         "text": "Zona privada de Azure DNS vinculada a las redes",
@@ -1526,7 +1534,7 @@
     "set": 3,
     "domain": "azure",
     "skill": "Nivel intermedio de blobs",
-    "prompt": "Un equipo consulta grabaciones solo de manera ocasional, suele conservarlas 45 días y quiere acceso inmediato. Busca el nivel optimizado para ese patrón y periodo. ¿Cuál elige?",
+    "prompt": "Un equipo guarda grabaciones durante 45 días en una cuenta de propósito general v2 y elimina los blobs definitivamente al terminar ese plazo. ¿Qué nivel de acceso ofrece la menor tarifa de almacenamiento entre las opciones que permiten leerlas en línea sin cargos por eliminación anticipada en ese plazo?",
     "options": [
       {
         "text": "Caliente (Hot)",
@@ -1534,7 +1542,7 @@
       },
       {
         "text": "Frío (Cold)",
-        "rationale": "Es un nivel en línea para acceso muy raro con una permanencia recomendada de al menos 90 días."
+        "rationale": "Cold permite acceder en línea. En una cuenta de propósito general v2, eliminar un blob antes de 90 días puede generar un cargo por eliminación anticipada."
       },
       {
         "text": "Archivo (Archive)",
@@ -1542,7 +1550,7 @@
       },
       {
         "text": "Esporádico (Cool)",
-        "rationale": "Es un nivel en línea para acceso infrecuente con permanencia recomendada de al menos 30 días."
+        "rationale": "Cool mantiene los blobs en línea, reduce la tarifa de almacenamiento respecto a Hot y tiene un periodo mínimo facturable de 30 días en una cuenta de propósito general v2."
       }
     ],
     "correct": [
@@ -1951,7 +1959,7 @@
     "set": 4,
     "domain": "azure",
     "skill": "Contenedores administrados",
-    "prompt": "Un servicio de pedidos empaquetado como contenedor debe ejecutar un proceso web y ajustar réplicas por peticiones HTTP. El equipo no quiere administrar ni acceder directamente a un clúster Kubernetes. ¿Qué opción es la más indicada?",
+    "prompt": "Un servicio de pedidos empaquetado como contenedor requiere alojamiento web y escalado automático integrado del número de réplicas en respuesta a peticiones HTTP. El equipo quiere administrar la aplicación sin operar un clúster de Kubernetes. ¿Qué opción es la más indicada?",
     "options": [
       {
         "text": "Azure Virtual Desktop",
@@ -1959,7 +1967,7 @@
       },
       {
         "text": "Azure Container Instances",
-        "rationale": "Permite ejecutar contenedores directamente y carece del escalado administrado de aplicaciones requerido por el escenario."
+        "rationale": "Azure Container Instances permite ejecutar contenedores directamente. El escalado integrado por peticiones HTTP de las aplicaciones es una función de Azure Container Apps."
       },
       {
         "text": "Azure Container Apps",
@@ -2049,7 +2057,7 @@
     "set": 4,
     "domain": "azure",
     "skill": "Acceso público de un servicio",
-    "prompt": "Una cuenta de almacenamiento conserva su punto de conexión público, accesible mediante una dirección pública según sus reglas de red y empieza a usar un punto privado. El equipo debe impedir cualquier acceso de datos por la ruta pública. ¿Qué debe hacer?",
+    "prompt": "Una cuenta de almacenamiento de Azure permite acceso desde redes públicas y ya tiene un punto de conexión privado operativo. No hay excepciones de firewall para servicios de confianza ni instancias de recursos. ¿Qué ajuste bloquea el acceso a los datos desde redes públicas?",
     "options": [
       {
         "text": "Confiar en que el punto privado elimina el punto público",
@@ -2061,7 +2069,7 @@
       },
       {
         "text": "Deshabilitar el acceso de red pública en la cuenta",
-        "rationale": "La configuración de red puede bloquear la ruta pública mientras el punto privado sigue siendo utilizable."
+        "rationale": "Deshabilitar el acceso de red pública bloquea las solicitudes de datos que llegan directamente desde redes públicas. El punto de conexión privado sigue ofreciendo una ruta desde la red virtual."
       }
     ],
     "correct": [
@@ -2075,6 +2083,10 @@
       {
         "label": "Seguridad de red en Azure Storage",
         "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security"
+      },
+      {
+        "label": "Excepciones y restricciones del firewall de Azure Storage",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-limitations"
       }
     ]
   },
@@ -2143,11 +2155,11 @@
     "set": 4,
     "domain": "azure",
     "skill": "Almacenamiento frío en línea",
-    "prompt": "Una aseguradora guarda capturas que casi nunca consulta durante al menos un año. Necesita lectura rápida sin rehidratación y el menor coste de almacenamiento entre los niveles en línea. ¿Qué elige?",
+    "prompt": "Una aseguradora conserva durante al menos un año capturas que casi nunca consulta. Necesita leerlas sin rehidratación y quiere la menor tarifa por capacidad almacenada entre los niveles en línea indicados. ¿Qué nivel elige?",
     "options": [
       {
         "text": "Frío (Cold)",
-        "rationale": "Cold está optimizado para datos raramente accedidos que deben seguir en línea con recuperación rápida."
+        "rationale": "Cold cuesta menos por capacidad que Hot o Cool y mantiene los datos en línea para que puedan leerse sin rehidratarlos."
       },
       {
         "text": "Esporádico (Cool)",
@@ -2601,19 +2613,19 @@
     "set": 5,
     "domain": "azure",
     "skill": "Escalado de funciones",
-    "prompt": "Una tarea eventual se ejecuta con Azure Functions en un plan que admite escalar a cero. ¿Qué propiedad permite reducir la capacidad reservada durante periodos sin eventos?",
+    "prompt": "Una aplicación de Azure Functions usa un plan sin servidor que ha reducido a cero sus instancias durante la noche. Al comenzar la jornada, llegan varios eventos al desencadenador. ¿Cómo vuelve a estar disponible la capacidad de ejecución?",
     "options": [
       {
-        "text": "El alojamiento conserva siempre la capacidad máxima reservada",
-        "rationale": "Conservar la capacidad máxima impide escalar a cero."
+        "text": "La aplicación espera a que alguien cambie el tamaño de una máquina virtual",
+        "rationale": "El plan sin servidor puede ajustar el número de instancias de ejecución ante la demanda sin que el cliente tenga que redimensionar una máquina."
       },
       {
-        "text": "El programador cambia a mano el tamaño de las VM para cada evento",
-        "rationale": "Cambiar el tamaño manualmente no es necesario en el plan descrito."
+        "text": "Azure activa una reserva de cómputo que el equipo debe comprar cada día",
+        "rationale": "Una reserva es una modalidad de facturación. El plan de hospedaje y el desencadenador determinan cuándo se activan las instancias."
       },
       {
-        "text": "El plan puede retirar las instancias de ejecución cuando no hay demanda",
-        "rationale": "Los planes compatibles ajustan la capacidad según la carga y pueden liberar todas las instancias durante la inactividad."
+        "text": "Azure Functions inicia instancias de ejecución en respuesta a los eventos",
+        "rationale": "El plan puede aprovisionar instancias desde cero cuando llega trabajo y aumentar su número según la carga."
       }
     ],
     "correct": [
@@ -2911,7 +2923,7 @@
       },
       {
         "text": "SSO concede permisos administrativos en las aplicaciones",
-        "rationale": "SSO autentica al usuario; las aplicaciones siguen aplicando sus permisos."
+        "rationale": "El inicio de sesión único reutiliza la autenticación. Cada aplicación sigue aplicando los permisos que corresponden al usuario."
       },
       {
         "text": "SSO permitió reutilizar la sesión con las aplicaciones integradas",
@@ -2964,7 +2976,7 @@
     "set": 5,
     "domain": "azure",
     "skill": "Permisos sobre datos de Storage",
-    "prompt": "Una persona con rol Lector en una cuenta ve su configuración, pero recibe acceso denegado al listar blobs usando su identidad de Entra. ¿Qué rol integrado permite leer los blobs sin modificarlos?",
+    "prompt": "Una persona con el rol Lector en una cuenta de almacenamiento puede ver su configuración, pero recibe acceso denegado al listar blobs con su identidad de Microsoft Entra. ¿Qué rol integrado le concede acceso de lectura a los blobs sin permitir su modificación?",
     "options": [
       {
         "text": "Colaborador",
@@ -2972,7 +2984,7 @@
       },
       {
         "text": "Propietario",
-        "rationale": "Propietario da administración de recursos y permisos en el ámbito; es más amplio y tampoco equivale a un rol de lectura de datos de blobs."
+        "rationale": "Propietario permite administrar el recurso y asignar permisos. La lectura directa de blobs con la identidad de Microsoft Entra requiere una asignación con permisos sobre los datos."
       },
       {
         "text": "Lector de datos de blobs de almacenamiento",

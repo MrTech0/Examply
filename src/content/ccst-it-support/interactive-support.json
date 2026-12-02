@@ -1,0 +1,304 @@
+[
+  {
+    "id": "ccst-match-support-01",
+    "set": 1,
+    "domain": "support",
+    "skill": "1.1",
+    "prompt": "Relaciona cada elemento de una mesa de ayuda con el concepto que lo describe.",
+    "options": [
+      {
+        "text": "Indicador clave de rendimiento (KPI).",
+        "rationale": "El promedio mensual mide el rendimiento observado del equipo."
+      },
+      {
+        "text": "Cola de incidencias.",
+        "rationale": "La cola organiza los casos pendientes para decidir cuál atender a continuación."
+      },
+      {
+        "text": "Acuerdo de nivel de servicio (SLA).",
+        "rationale": "El plazo acordado define el nivel de servicio que debe cumplir el equipo de soporte."
+      }
+    ],
+    "correct": [
+      2,
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Gestión de niveles de servicio",
+        "url": "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
+      },
+      {
+        "label": "Cisco · Métricas de atención al usuario",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/contact-center/webex-contact-center/datasheet-c78-742822.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "Compromiso acordado de responder en 20 minutos a las incidencias críticas.",
+        "Tiempo medio hasta la primera respuesta durante el último mes.",
+        "Lista de incidencias pendientes ordenadas por prioridad y vencimiento."
+      ]
+    }
+  },
+  {
+    "id": "ccst-match-support-02",
+    "set": 2,
+    "domain": "hardware",
+    "skill": "2.2",
+    "prompt": "Relaciona cada solicitud de diagnóstico con la herramienta o vista que proporciona los datos.",
+    "options": [
+      {
+        "text": "Monitor de Actividad, en la pestaña Memoria.",
+        "rationale": "La pestaña muestra la memoria que utiliza cada proceso en ejecución."
+      },
+      {
+        "text": "Visor de eventos, en el registro Sistema.",
+        "rationale": "El registro permite buscar por fecha y hora los eventos de los componentes del sistema."
+      },
+      {
+        "text": "Información del sistema (msinfo32).",
+        "rationale": "El resumen identifica la versión y la compilación del sistema operativo instalado."
+      },
+      {
+        "text": "ifconfig.",
+        "rationale": "La salida se agrupa por interfaz y presenta las direcciones IPv6 en las líneas inet6."
+      }
+    ],
+    "correct": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Obtención de información del equipo con msinfo32",
+        "url": "https://www.cisco.com/c/en/us/support/docs/smb/routers/cisco-rv-series-small-business-routers/smb5459-gather-information-for-basic-troubleshooting-on-cisco-anycon.pdf#page=2"
+      },
+      {
+        "label": "Cisco · Herramientas de diagnóstico de equipos Windows y macOS",
+        "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/endpoint-diagnostic-tool-intro/t_client_endpoint_diagnostic_tool.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "Identificar la versión y el número de compilación de Windows en el resumen del equipo.",
+        "Consultar, desde Terminal de macOS, qué interfaz tiene configurada una dirección IPv6.",
+        "Comparar el uso de memoria por proceso en macOS mientras se abre un proyecto de vídeo.",
+        "Buscar un error de disco registrado por Windows alrededor de las 16:00."
+      ]
+    }
+  },
+  {
+    "id": "ccst-match-support-03",
+    "set": 3,
+    "domain": "systems",
+    "skill": "4.2",
+    "prompt": "Relaciona cada solicitud de soporte en macOS con el ajuste o la herramienta que permite atenderla.",
+    "options": [
+      {
+        "text": "Zoom en Accesibilidad.",
+        "rationale": "Zoom permite ampliar lo que se ve en pantalla mediante atajos si se habilitan en sus ajustes."
+      },
+      {
+        "text": "Seleccionar el volumen y pulsar Montar en Utilidad de Discos.",
+        "rationale": "Montar un volumen hace que macOS intente poner sus archivos a disposición del usuario."
+      },
+      {
+        "text": "Configurar el proyector para ampliar el escritorio en los ajustes de Pantallas.",
+        "rationale": "El escritorio ampliado permite colocar ventanas distintas en la pantalla principal y el proyector."
+      },
+      {
+        "text": "Revisar el permiso de grabación de pantalla de esa aplicación en Privacidad y seguridad.",
+        "rationale": "Compartir el escritorio requiere un permiso del sistema independiente del acceso a la cámara."
+      }
+    ],
+    "correct": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Permisos de cámara, micrófono y pantalla",
+        "url": "https://help.webex.com/article/uivl6j"
+      },
+      {
+        "label": "Cisco Networking Academy · Soporte de sistemas operativos",
+        "url": "https://www.netacad.com/trainings/operating-systems-support?courseLang=en-US"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "Una aplicación de reuniones puede usar la cámara, pero macOS bloquea compartir el escritorio.",
+        "El proyector duplica el escritorio y el ponente necesita mostrar contenido distinto en cada pantalla.",
+        "La usuaria necesita ampliar visualmente áreas de la pantalla con un atajo de teclado.",
+        "Un volumen externo compatible aparece como desmontado y la usuaria necesita abrir sus archivos."
+      ]
+    }
+  },
+  {
+    "id": "ccst-match-support-04",
+    "set": 4,
+    "domain": "hardware",
+    "skill": "2.4",
+    "prompt": "Relaciona cada ampliación de un ordenador de sobremesa con la comprobación que resuelve la duda pendiente antes de instalar el componente.",
+    "options": [
+      {
+        "text": "Confirmar qué soporte trasero de perfil bajo admite el modelo exacto de tarjeta.",
+        "rationale": "El cuerpo de la tarjeta y el soporte deben ajustarse a la caja y al hueco de expansión."
+      },
+      {
+        "text": "Consultar la lista de procesadores admitidos y la versión mínima de firmware de la placa.",
+        "rationale": "Compartir zócalo es un requisito físico. La lista del fabricante confirma la compatibilidad del modelo y del firmware."
+      },
+      {
+        "text": "Consultar las reglas aplicables a la configuración completa de cuatro módulos.",
+        "rationale": "Las reglas del fabricante pueden establecer límites de capacidad, velocidad o tipo cuando se ocupan todas las ranuras."
+      }
+    ],
+    "correct": [
+      1,
+      2,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Compatibilidad y sustitución del procesador",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/hw/blade-servers/B200M4/m_servicing_a_blade_server.html"
+      },
+      {
+        "label": "Cisco · Compatibilidad de módulos y reglas de ocupación de ranuras",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c220m8/install/b-cisco-ucs-c220-m8-install/m-servicing.html"
+      },
+      {
+        "label": "Cisco · Compatibilidad de tarjetas y ranuras PCIe",
+        "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c240m8/install/b-cisco-ucs-c240-m8-install/m-servicing.html"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "El procesador nuevo comparte zócalo con el actual, pero salió al mercado después que la placa base.",
+        "Los módulos de memoria son compatibles por separado y se van a ocupar las cuatro ranuras de la placa.",
+        "Una tarjeta de expansión compatible con PCIe cabe en la torre compacta, pero el soporte metálico trasero montado es demasiado alto."
+      ]
+    }
+  },
+  {
+    "id": "ccst-match-support-05",
+    "set": 5,
+    "domain": "systems",
+    "skill": "4.4",
+    "prompt": "Relaciona cada incidencia en la nube con el equipo al que se debe escalar primero según el componente que presenta el problema.",
+    "options": [
+      {
+        "text": "Equipo de asistencia del proveedor de software como servicio (SaaS).",
+        "rationale": "El proveedor opera la aplicación completa y puede investigar la interrupción confirmada de su servicio."
+      },
+      {
+        "text": "Equipo que administra el sistema operativo invitado en la infraestructura como servicio (IaaS).",
+        "rationale": "El cliente puede corregir la configuración definida dentro del sistema operativo de su máquina virtual."
+      },
+      {
+        "text": "Equipo que desarrolla la aplicación desplegada en la plataforma como servicio (PaaS).",
+        "rationale": "El código de validación pertenece a la aplicación del cliente. El proveedor mantiene la plataforma donde se ejecuta."
+      }
+    ],
+    "correct": [
+      1,
+      2,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Modelos de servicio en la nube",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/computing/what-is-cloud-computing.html"
+      },
+      {
+        "label": "Cisco · Reparto de responsabilidades en servicios en la nube",
+        "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-security/safe-secure-cloud-architecture-guide.html"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "En una máquina virtual alquilada, se aplica una configuración incorrecta al adaptador de red del sistema invitado. La infraestructura del proveedor sigue operativa.",
+        "Una aplicación propia falla al validar formularios tras publicar una versión nueva de su código. La plataforma gestionada que la ejecuta está operativa.",
+        "El proveedor de una suite de oficina en el navegador confirma una interrupción de la aplicación que afecta a varios clientes."
+      ]
+    }
+  },
+  {
+    "id": "ccst-match-support-06",
+    "set": null,
+    "domain": "support",
+    "skill": "1.2",
+    "prompt": "Relaciona cada nota del historial de una incidencia de inventario con la función que cumple en el expediente.",
+    "options": [
+      {
+        "text": "Comprobación de la recuperación.",
+        "rationale": "La prueba después del cambio confirma que la operación afectada se completa con la misma cuenta."
+      },
+      {
+        "text": "Resultado de la prueba de diagnóstico.",
+        "rationale": "El agente reproduce el síntoma antes de intervenir y registra el mensaje y el tiempo observados."
+      },
+      {
+        "text": "Síntoma comunicado por la usuaria.",
+        "rationale": "La nota identifica lo que experimentó la usuaria y le atribuye la observación."
+      },
+      {
+        "text": "Cambio aplicado.",
+        "rationale": "La nota registra la modificación concreta realizada para intentar resolver el fallo."
+      }
+    ],
+    "correct": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Redacción de casos de soporte",
+        "url": "https://www.cisco.com/c/en/us/support/docs/instructions-guides/220312-open-a-tac-support-case-for-fast-dedica.html"
+      },
+      {
+        "label": "Cisco · Modelo de resolución de problemas",
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"
+      },
+      {
+        "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
+        "url": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics"
+      }
+    ],
+    "interaction": {
+      "type": "match",
+      "rows": [
+        "La usuaria informa que el cliente de inventario deja de responder al buscar una referencia.",
+        "Al repetir la búsqueda antes de intervenir, se observó el aviso «Tiempo de espera agotado» a los 45 segundos.",
+        "Se retiró un filtro obsoleto siguiendo el procedimiento de soporte de la aplicación.",
+        "Con el filtro retirado y la misma cuenta, se repitió la búsqueda original y se obtuvo el resultado en dos segundos."
+      ]
+    }
+  }
+]

@@ -74,8 +74,7 @@ export function ExamHome({
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-hero-copy">
             <span className="inline-flex items-center gap-2">
               <BookOpen className="size-4 text-primary" aria-hidden="true" />{' '}
-              {exam.questionsPerAttempt * (exam.sets.length + (exam.separatePractice ? 1 : 0))}{' '}
-              preguntas
+              {exam.questionsPerAttempt} preguntas por intento
             </span>
             <span className="inline-flex items-center gap-2">
               <Layers3 className="size-4 text-primary" aria-hidden="true" /> {exam.domains.length}{' '}

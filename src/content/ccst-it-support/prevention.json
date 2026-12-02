@@ -42,7 +42,7 @@
     "set": 1,
     "domain": "prevention",
     "skill": "5.1",
-    "prompt": "Se recibe un mensaje inesperado con enlace a una supuesta advertencia de nómina. La persona aún no ha pulsado el enlace. El procedimiento pide usar el botón corporativo de reporte, que conserva el mensaje original. ¿Qué hace la persona?",
+    "prompt": "Una persona recibe un mensaje inesperado con un enlace sobre un supuesto problema de nómina. Aún no ha pulsado el enlace. El procedimiento pide usar el botón corporativo de notificación, que conserva el mensaje original. ¿Qué debe hacer?",
     "options": [
       {
         "text": "Abrir el enlace para adjuntar una captura de lo que encuentre",
@@ -57,7 +57,7 @@
         "rationale": "Con ello el equipo de seguridad puede perder una muestra útil para detectar la campaña."
       },
       {
-        "text": "Usar el botón de reporte sin seguir el enlace y dejar el análisis a seguridad",
+        "text": "Usar el botón de notificación sin seguir el enlace y dejar el análisis al equipo de seguridad",
         "rationale": "El canal autorizado conserva la evidencia necesaria para evaluar el mensaje sin visitar el destino."
       }
     ],
@@ -87,12 +87,12 @@
         "rationale": "Restaurar revierte la contención antes de que se valide el archivo."
       },
       {
-        "text": "Mantenerlo en cuarentena y solicitar revisión a seguridad por el canal autorizado",
+        "text": "Mantener el archivo en cuarentena y solicitar una revisión al equipo de seguridad",
         "rationale": "La cuarentena contiene el objeto mientras se verifica la detección y su procedencia."
       },
       {
         "text": "Incluir la carpeta de descargas en las exclusiones permanentes del antivirus",
-        "rationale": "La exclusión reduciría la protección de futuras descargas y no valida esta detección."
+        "rationale": "Excluir la carpeta reduce la protección de futuras descargas y deja sin verificar la detección actual."
       },
       {
         "text": "Dar el caso por resuelto porque el nombre coincide con un documento esperado",
@@ -126,7 +126,7 @@
       },
       {
         "text": "Restablecer la credencial y completar la verificación en el siguiente contacto",
-        "rationale": "El reset ya habría ocurrido antes de comprobar que se trata de la titular."
+        "rationale": "El restablecimiento ya habría ocurrido antes de comprobar que se trata de la titular."
       },
       {
         "text": "Mantener el proceso de verificación de identidad antes de autorizar el restablecimiento",
@@ -142,8 +142,8 @@
     ],
     "sources": [
       {
-        "label": "Cisco · Ingeniería social",
-        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-social-engineering.html"
+        "label": "Cisco · Suplantación del identificador de llamada",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/security/what-is-spoofing.html"
       },
       {
         "label": "Cisco · Seguridad de usuarios y equipos",
@@ -156,11 +156,11 @@
     "set": 1,
     "domain": "prevention",
     "skill": "5.2",
-    "prompt": "Contabilidad recibe un correo que comunica un cambio de cuenta bancaria de un proveedor antes de un pago. Procede de la dirección habitual y el tono es normal. ¿Qué comprobación reduce el riesgo antes de cambiar los datos?",
+    "prompt": "Antes de pagar una factura prevista, contabilidad recibe un correo que comunica un cambio de cuenta bancaria del proveedor. El mensaje cita la factura correcta, procede de la dirección habitual y usa un tono normal. ¿Qué comprobación reduce el riesgo antes de cambiar los datos?",
     "options": [
       {
-        "text": "Aceptar el cambio si el nombre del archivo coincide con el de la factura anterior",
-        "rationale": "El nombre de archivo no verifica el titular de la nueva cuenta."
+        "text": "Aceptar el cambio al comprobar que el importe y el número de factura coinciden",
+        "rationale": "Quien tiene acceso al intercambio de facturas puede conocer esos datos. La coincidencia no verifica al titular de la nueva cuenta."
       },
       {
         "text": "Autorizar primero un pago menor para probar que la transferencia llega a algún banco",
@@ -171,8 +171,8 @@
         "rationale": "La respuesta sigue dependiendo del mismo buzón o conversación."
       },
       {
-        "text": "Confirmar el cambio llamando al contacto de confianza registrado por una vía independiente",
-        "rationale": "La confirmación externa al mensaje ayuda a detectar instrucciones fraudulentas incluso si el correo habitual fue comprometido."
+        "text": "Confirmar el cambio llamando al número del proveedor que figura en el registro de contactos",
+        "rationale": "La llamada a un contacto ya registrado verifica el cambio por una vía independiente del correo recibido."
       }
     ],
     "correct": [
@@ -197,8 +197,8 @@
     "prompt": "Un caso de soporte de interfaz necesita una captura que muestre el texto del error. La captura original también contiene nombres y teléfonos de clientes que son ajenos al fallo. ¿Qué versión adjuntas al ticket interno?",
     "options": [
       {
-        "text": "Una captura recortada o enmascarada que conserve el error y oculte esos datos",
-        "rationale": "La evidencia conserva lo que necesita el diagnóstico y reduce exposición de datos personales."
+        "text": "Una copia que conserve el error y tenga los datos personales recortados u ocultos de forma permanente",
+        "rationale": "La evidencia aporta el texto necesario sin revelar nombres ni teléfonos ajenos al diagnóstico."
       },
       {
         "text": "La imagen completa, porque un sistema interno puede contener cualquier detalle visible",
@@ -209,8 +209,8 @@
         "rationale": "Esa copia aumenta innecesariamente la difusión y usa un medio fuera del procedimiento."
       },
       {
-        "text": "La imagen completa en un archivo con otro nombre",
-        "rationale": "Renombrar el archivo no elimina los datos que contiene."
+        "text": "La imagen completa con un rectángulo editable encima de los datos",
+        "rationale": "Un elemento editable puede moverse o eliminarse y dejar visibles los datos de la imagen original."
       }
     ],
     "correct": [
@@ -350,12 +350,12 @@
     "prompt": "Tras abrir un archivo, la herramienta de seguridad detecta ejecución sospechosa en el equipo. El procedimiento indica preservar la información para investigación y escalar. ¿Qué contenido resulta más útil en la primera notificación?",
     "options": [
       {
-        "text": "Solo la marca de los monitores y la lista de impresoras del usuario",
-        "rationale": "Esos datos no ubican la detección ni aclaran qué ocurrió antes."
+        "text": "Solo la extensión del archivo y el nombre de la aplicación que lo abrió",
+        "rationale": "Esos datos describen el archivo y la aplicación, pero omiten dónde y cuándo se detectó la actividad."
       },
       {
-        "text": "Una estimación del coste del equipo sin mencionar el aviso",
-        "rationale": "El coste no permite correlacionar el evento técnico ni priorizar según la detección."
+        "text": "El texto del aviso sin hora ni referencia al equipo",
+        "rationale": "El texto ayuda a reconocer la detección. La hora y el identificador permiten localizar el evento concreto entre los registros."
       },
       {
         "text": "El archivo ejecutado enviado a todos los integrantes del departamento",
@@ -385,15 +385,15 @@
     "set": 2,
     "domain": "prevention",
     "skill": "5.2",
-    "prompt": "Llega una notificación inesperada de un repositorio que afirma que hay documentos de una reunión disponibles. Hay una reunión real y la persona conoce la dirección oficial del repositorio. ¿Qué dos acciones permiten buscar los documentos sin confiar en el mensaje? Elige dos respuestas.",
+    "prompt": "Se recibe un aviso inesperado de que se han compartido documentos de una reunión en un repositorio. La reunión existe y la persona conoce la dirección oficial del repositorio. ¿Qué dos acciones permiten buscar los documentos sin confiar en el mensaje? Elige dos respuestas.",
     "options": [
       {
         "text": "Abrir el repositorio mediante la dirección oficial conocida y buscar el documento allí",
         "rationale": "El acceso parte del sitio ya identificado y evita depender del destino que incluye la notificación."
       },
       {
-        "text": "Abrir el botón del mensaje porque incluye el nombre correcto de la reunión",
-        "rationale": "El nombre de una reunión no acredita el origen del botón."
+        "text": "Abrir el enlace del mensaje porque incluye el nombre correcto de la reunión",
+        "rationale": "El nombre de la reunión no acredita que el enlace lleve al repositorio oficial."
       },
       {
         "text": "Usar la dirección de contacto que figura solo en la propia notificación",
@@ -500,7 +500,7 @@
     "set": 2,
     "domain": "prevention",
     "skill": "5.3",
-    "prompt": "Una hoja con direcciones de clientes se envió por error fuera del grupo autorizado. El correo ya salió y existe un canal interno específico para incidentes de privacidad. ¿Qué paso corresponde?",
+    "prompt": "Una hoja con direcciones postales de clientes se envió por error a una persona ajena al grupo autorizado. El correo ya salió y existe un canal interno específico para incidentes de privacidad. ¿Qué paso corresponde?",
     "options": [
       {
         "text": "Borrar solo el mensaje de «Enviados» y cerrar el incidente",
@@ -516,7 +516,7 @@
       },
       {
         "text": "Avisar por ese canal e indicar qué datos se enviaron, a quién y cuándo",
-        "rationale": "El equipo responsable necesita esos datos para valorar el alcance y coordinar las medidas."
+        "rationale": "El equipo responsable necesita esos datos para valorar el alcance y coordinar las medidas sin volver a difundir el archivo."
       }
     ],
     "correct": [
@@ -538,11 +538,11 @@
     "set": 3,
     "domain": "prevention",
     "skill": "5.1",
-    "prompt": "El gestor de contraseñas aprobado avisa de que la misma credencial se reutiliza en dos portales de trabajo. ¿Qué cambio reduce el impacto de que uno de los portales sufra una exposición?",
+    "prompt": "El gestor de contraseñas aprobado avisa de que la misma contraseña se usa en dos portales de trabajo. ¿Qué cambio reduce el impacto si la contraseña queda expuesta en uno de ellos?",
     "options": [
       {
         "text": "Generar contraseñas distintas con el gestor aprobado para cada portal",
-        "rationale": "Una contraseña expuesta en un servicio deja de servir para iniciar sesión en el otro."
+        "rationale": "Si se expone la contraseña de un portal, esa misma contraseña ya no sirve para entrar en el otro."
       },
       {
         "text": "Guardar la contraseña común en dos entradas con títulos diferentes",
@@ -576,7 +576,7 @@
     "set": 3,
     "domain": "prevention",
     "skill": "5.1",
-    "prompt": "El sistema envía una alerta fiable de un inicio de sesión desde un equipo no reconocido y la titular confirma que estaba ausente. El procedimiento asigna a respuesta a incidentes la revocación de sesiones. ¿Cuál es la actuación de soporte?",
+    "prompt": "El sistema notifica un inicio de sesión desde un equipo no reconocido. La titular confirma que no inició esa sesión. El procedimiento asigna al equipo de respuesta a incidentes la revocación de sesiones. ¿Cuál es la actuación de soporte?",
     "options": [
       {
         "text": "Cambiar el rol de la titular para darle más permisos durante la revisión",
@@ -587,7 +587,7 @@
         "rationale": "Una contraseña aún válida no descarta que otra persona tenga una sesión abierta."
       },
       {
-        "text": "Notificar la posible toma de cuenta al equipo de respuesta e incluir los datos de la alerta",
+        "text": "Notificar un posible acceso no autorizado al equipo de respuesta e incluir los datos de la alerta",
         "rationale": "Ese equipo puede investigar el acceso y revocar sesiones conforme a sus permisos."
       },
       {
@@ -614,14 +614,14 @@
     "set": 3,
     "domain": "prevention",
     "skill": "5.1",
-    "prompt": "Tras abrir una descarga inesperada, el equipo presenta actividad extraña sin señales de un incidente activo que requiera aislamiento inmediato. El procedimiento pide una comprobación inicial con el agente corporativo de seguridad. ¿Qué indicación puede dar soporte?",
+    "prompt": "Tras abrir una descarga inesperada, el equipo presenta actividad extraña. La evaluación inicial de seguridad indica que procede iniciar un análisis con el agente corporativo antes de tomar otras medidas. ¿Qué indicación puede dar soporte?",
     "options": [
       {
         "text": "Realizar la comprobación solo desde otro ordenador que no abrió la descarga",
         "rationale": "El análisis debe revisar el equipo en el que se observó el comportamiento."
       },
       {
-        "text": "Iniciar el análisis autorizado y registrar el momento, resultado e identificador de cualquier detección",
+        "text": "Iniciar el análisis autorizado y registrar el momento, el resultado y el identificador de cualquier detección",
         "rationale": "La herramienta aprobada comprueba el equipo y sus resultados ayudan a decidir el siguiente paso."
       },
       {
@@ -629,7 +629,7 @@
         "rationale": "Quitar el archivo no comprueba si produjo cambios o dejó otros objetos en el equipo."
       },
       {
-        "text": "Instalar un segundo escáner sugerido en la página de la descarga",
+        "text": "Instalar otro programa de análisis sugerido en la página de la descarga",
         "rationale": "La procedencia de ese programa también es incierta y el equipo ya tiene una herramienta aprobada."
       }
     ],
@@ -655,7 +655,7 @@
     "prompt": "Junto a la impresora aparece una memoria USB sin propietario con una etiqueta que dice «Cuadrante de vacaciones». El centro dispone de un procedimiento para soportes desconocidos. ¿Qué actuación reduce el riesgo de caer en ese señuelo?",
     "options": [
       {
-        "text": "Conectarla a un puesto sin iniciar sesión y abrir su contenido",
+        "text": "Conectarla a un puesto con la sesión bloqueada solo para comprobar si se detecta",
         "rationale": "El sistema interactúa con el dispositivo al conectarlo aunque el usuario no haya iniciado sesión."
       },
       {
@@ -736,7 +736,7 @@
       },
       {
         "text": "Eliminar las copias de trabajo mediante el procedimiento de eliminación aprobado",
-        "rationale": "Se respeta tanto la vigencia de los datos como el método definido para su retirada."
+        "rationale": "La eliminación autorizada retira las copias de trabajo al vencer el plazo de conservación."
       },
       {
         "text": "Mover las copias a otra carpeta por si resulta útil conservarlas",
@@ -766,15 +766,15 @@
     "set": 3,
     "domain": "prevention",
     "skill": "5.3",
-    "prompt": "Soporte retira un disco de un equipo que trató datos personales y debe entregarlo para retirada. La política exige destrucción o saneamiento certificado con registro de custodia. ¿Qué opción cumple el procedimiento?",
+    "prompt": "Soporte retira de servicio un disco que almacenó datos personales. La política exige destrucción o saneamiento certificado y un registro de custodia. ¿Qué opción cumple el procedimiento?",
     "options": [
       {
         "text": "Etiquetarlo como «fuera de servicio» y usarlo para transportar archivos",
         "rationale": "La etiqueta no sanea el contenido que pueda seguir almacenado."
       },
       {
-        "text": "Usar el servicio autorizado y registrar el número de serie y la entrega",
-        "rationale": "El procedimiento trata los datos del soporte y deja constancia de quién lo recibió."
+        "text": "Entregar el disco al servicio autorizado, registrar su número de serie y conservar el justificante de entrega y el certificado",
+        "rationale": "El número de serie vincula el disco con su custodia y el certificado acredita el tratamiento exigido."
       },
       {
         "text": "Entregarlo al primer técnico externo disponible y anotar solo el día",
@@ -790,8 +790,8 @@
     ],
     "sources": [
       {
-        "label": "Cisco Trust Center · Controles de seguridad de la información",
-        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+        "label": "Cisco Trust Center · Eliminación, saneamiento y destrucción de soportes",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf#page=7"
       },
       {
         "label": "Cisco Trust Center · Política global de privacidad",
@@ -811,8 +811,8 @@
         "rationale": "La primera aprobación ya podría confirmar el inicio de sesión que la titular no inició."
       },
       {
-        "text": "Compartir una captura con los compañeros para que alguno apruebe la solicitud",
-        "rationale": "Otra persona no debe autorizar un inicio de sesión de la titular."
+        "text": "Descartar los avisos y esperar al siguiente intento de inicio de sesión",
+        "rationale": "Descartar los avisos no comunica los intentos a seguridad ni permite tratarlos como actividad sospechosa."
       },
       {
         "text": "Cambiar el teléfono a modo silencioso y asumir que el acceso no se completó",
@@ -842,7 +842,7 @@
     "set": 4,
     "domain": "prevention",
     "skill": "5.1",
-    "prompt": "Tras instalar una extensión ajena al catálogo aprobado, un navegador envía búsquedas a una página distinta. La política ordena preservar evidencias y escalar comportamientos anómalos. ¿Qué dos datos ayudan a evaluar esa extensión concreta? Elige dos respuestas.",
+    "prompt": "Tras instalar una extensión ajena al catálogo aprobado, un navegador desvía las búsquedas a una página distinta. La política dispone preservar las evidencias y escalar comportamientos anómalos. ¿Qué dos datos ayudan más directamente a evaluar la extensión y vincularla con el cambio observado? Elige dos respuestas.",
     "options": [
       {
         "text": "Nombre o identificador de la extensión y momento aproximado de instalación",
@@ -857,8 +857,8 @@
         "rationale": "Permiten correlacionar el comportamiento con los registros sin abrir nuevas páginas sospechosas."
       },
       {
-        "text": "Una URL elegida al azar que nunca apareció en el equipo",
-        "rationale": "Una dirección sin relación con el incidente no ayuda a estudiar el comportamiento observado."
+        "text": "El buscador previsto para la empresa, sin indicar el destino realmente observado",
+        "rationale": "La configuración prevista es una referencia. Solo con ella no se puede asociar el comportamiento de ese equipo a la extensión."
       }
     ],
     "correct": [
@@ -972,7 +972,7 @@
         "rationale": "La formación no requiere recopilar credenciales y esa petición debilita hábitos seguros."
       },
       {
-        "text": "Realizar una simulación autorizada que permita usar el canal real de reporte y dar retroalimentación",
+        "text": "Realizar una simulación autorizada que permita usar el canal real de notificación y recibir comentarios sobre cómo se avisó",
         "rationale": "La práctica refuerza el comportamiento esperado y muestra cómo funciona el canal con ejemplos controlados."
       }
     ],
@@ -1033,14 +1033,14 @@
     "set": 4,
     "domain": "prevention",
     "skill": "5.3",
-    "prompt": "El correo corporativo bloquea el envío externo de un fichero con identificadores de clientes y muestra una regla de prevención de pérdida de datos. El envío aún no tiene autorización. ¿Qué gestión corresponde?",
+    "prompt": "El correo corporativo bloquea el envío externo de un archivo con identificadores de clientes y muestra una regla de prevención de pérdida de datos. El envío aún no tiene autorización. ¿Qué gestión corresponde?",
     "options": [
       {
         "text": "Pedir al destinatario que desactive una regla en su buzón",
         "rationale": "El bloqueo se origina en la política de salida corporativa y la autorización sigue pendiente."
       },
       {
-        "text": "Cambiar el nombre al fichero y volver a intentar el envío",
+        "text": "Cambiar el nombre al archivo y volver a intentar el envío",
         "rationale": "Renombrar el fichero no cambia su contenido ni satisface la regla."
       },
       {
@@ -1109,7 +1109,7 @@
     "set": 5,
     "domain": "prevention",
     "skill": "5.1",
-    "prompt": "Un familiar recibe un SMS que afirma que su cuenta de trabajo se suspenderá y le pide entrar en un enlace acortado. ¿Qué clase de amenaza describe mejor el intento de conseguir credenciales a través de ese mensaje?",
+    "prompt": "Una empleada recibe un SMS que amenaza con suspender su cuenta de trabajo y le pide confirmar sus datos de acceso mediante un enlace. ¿Qué tipo de amenaza describe mejor este intento de obtener credenciales?",
     "options": [
       {
         "text": "Phishing por SMS o smishing",
@@ -1261,7 +1261,7 @@
     "set": 5,
     "domain": "prevention",
     "skill": "5.3",
-    "prompt": "Un proveedor recibe datos de soporte autorizados solo para resolver incidencias. Otro equipo quiere usar el mismo conjunto con fines promocionales. La finalidad nueva no figura en la autorización. ¿Qué procede antes de reutilizarlo?",
+    "prompt": "Un proveedor recibe datos que solo está autorizado a usar para resolver incidencias. Su equipo comercial quiere reutilizar el mismo conjunto con fines promocionales. La finalidad nueva no figura en la autorización. ¿Qué debe hacerse antes de reutilizarlo?",
     "options": [
       {
         "text": "Reutilizarlo porque la primera transferencia ya fue autorizada",
@@ -1337,15 +1337,15 @@
     "set": null,
     "domain": "prevention",
     "skill": "5.1",
-    "prompt": "Al revisar un correo corporativo, la titular descubre una regla que reenvía mensajes nuevos a una dirección externa desconocida. Ella no la creó y existe un procedimiento de contención de cuentas. ¿Qué debe comunicar primero a respuesta a incidentes?",
+    "prompt": "Al revisar la configuración de su buzón corporativo, una usuaria descubre una regla que reenvía mensajes nuevos a una dirección externa desconocida. Ella no la creó y existe un procedimiento de contención de cuentas. ¿Qué datos debe comunicar primero al equipo de respuesta a incidentes?",
     "options": [
       {
         "text": "Solo que puede seguir enviando correo con normalidad",
         "rationale": "El correo puede seguir funcionando mientras una regla copia los mensajes."
       },
       {
-        "text": "Solo la marca y el modelo del monitor del puesto",
-        "rationale": "Los datos del monitor no identifican el correo ni el destino que debe investigarse."
+        "text": "Solo el nombre de la aplicación de correo y su versión",
+        "rationale": "Esos datos pueden ayudar a interpretar la configuración, pero no identifican el buzón afectado ni el destino del reenvío."
       },
       {
         "text": "La cuenta afectada, el destino de reenvío y cuándo observó la regla",
@@ -1379,7 +1379,7 @@
     "options": [
       {
         "text": "Acceso no autorizado confirmado en todos los buzones",
-        "rationale": "El envío a varios buzones no demuestra que alguien pudiera iniciar sesión en ellos."
+        "rationale": "Recibir mensajes no demuestra que alguien pudiera iniciar sesión en el buzón."
       },
       {
         "text": "Correo no deseado o spam",
@@ -1428,7 +1428,7 @@
         "rationale": "La sustitución no contiene el acceso del dispositivo extraviado."
       },
       {
-        "text": "Identificador del teléfono, momento aproximado de la pérdida y cuenta corporativa asociada",
+        "text": "Identificador del teléfono si lo conoce, momento aproximado de la pérdida y cuenta corporativa asociada",
         "rationale": "El equipo autorizado puede identificar el dispositivo y decidir medidas como revocar el acceso."
       }
     ],
@@ -1459,7 +1459,7 @@
       },
       {
         "text": "Priorizar llaves de seguridad compatibles que vinculen la autenticación al sitio legítimo",
-        "rationale": "Al vincular la operación al sitio esperado se dificulta que un portal imitador reutilice la prueba."
+        "rationale": "Una llave resistente al phishing vincula su respuesta al sitio registrado. Un sitio que lo imita no puede presentar esa respuesta como válida para el portal legítimo."
       },
       {
         "text": "Permitir que los usuarios intercambien códigos por correo con el equipo de soporte",
@@ -1489,7 +1489,7 @@
     "set": null,
     "domain": "prevention",
     "skill": "5.2",
-    "prompt": "Una persona abre un chat no solicitado, afirma representar a soporte y pide compartir de inmediato toda la pantalla por una supuesta incidencia. No proporciona un número de caso que exista en el sistema corporativo. ¿Qué hace el usuario?",
+    "prompt": "Una persona recibe un mensaje de chat no solicitado. Quien escribe afirma ser de soporte y pide que comparta de inmediato toda la pantalla por una supuesta incidencia. No indica un número de caso que exista en el sistema corporativo. ¿Qué debe hacer la persona que recibe la petición?",
     "options": [
       {
         "text": "Aceptar si la otra persona inicia primero su propia presentación",

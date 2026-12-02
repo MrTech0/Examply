@@ -2,11 +2,17 @@ import { Check, ExternalLink, X } from 'lucide-react'
 import type { Answer, Question } from '../exam/types'
 
 export function AnswerExplanation({ question, answer }: { question: Question; answer: Answer }) {
+  const { interaction, options, correct } = question
+  const explained = interaction ? correct : options.map((_, index) => index)
   return (
     <div className="space-y-4 pt-3 text-sm leading-6">
       <ul className="space-y-2.5">
-        {question.options.map((option, index) => {
-          const isSolution = question.correct.includes(index)
+        {explained.map((index, position) => {
+          const option = options[index]
+          const isSolution = correct.includes(index)
+          const label =
+            interaction?.type === 'match' ? interaction.rows[position] : `Paso ${position + 1}`
+          const userChoice = options[answer.selected[position]]
           const Icon = isSolution ? Check : X
           return (
             <li key={option.text} className="flex gap-2.5">
@@ -20,13 +26,19 @@ export function AnswerExplanation({ question, answer }: { question: Question; an
               />
               <div>
                 <p className="font-semibold">
+                  {interaction && <span className="text-muted-foreground">{label} → </span>}
                   {option.text}
-                  <span className="ml-2 font-normal text-muted-foreground">
-                    {isSolution ? '· Correcta' : '· Incorrecta'}
-                    {answer.selected.includes(index) ? ' · Tu selección' : ''}
-                  </span>
+                  {!interaction && (
+                    <span className="ml-2 font-normal text-muted-foreground">
+                      {isSolution ? '· Correcta' : '· Incorrecta'}
+                      {answer.selected.includes(index) ? ' · Tu selección' : ''}
+                    </span>
+                  )}
                 </p>
                 <p className="text-muted-foreground">{option.rationale}</p>
+                {interaction && userChoice && userChoice !== option && (
+                  <p className="text-muted-foreground">Tu selección fue «{userChoice.text}».</p>
+                )}
               </div>
             </li>
           )

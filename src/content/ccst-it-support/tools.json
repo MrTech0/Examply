@@ -118,7 +118,7 @@
     "set": 1,
     "domain": "tools",
     "skill": "6.2",
-    "prompt": "Tres técnicos resolvieron el mismo fallo con el mismo paso comprobado. Quieren que otra persona pueda reconocer el problema y aplicar la solución el mes próximo. ¿Qué dos elementos debe aportar el artículo interno? Elige dos.",
+    "prompt": "Tres técnicos han resuelto el mismo fallo con el mismo procedimiento verificado. Quieren que otra persona pueda reconocer el problema y aplicar la solución el mes próximo. ¿Qué dos elementos debe aportar el artículo interno? Elige dos respuestas.",
     "options": [
       {
         "text": "El síntoma y las condiciones verificadas en las que se reproduce.",
@@ -129,8 +129,8 @@
         "rationale": "El historial completo no es necesario para reutilizar la solución y puede contener información personal."
       },
       {
-        "text": "La primera hipótesis del equipo, aunque se descartó sin relación con el resultado.",
-        "rationale": "Una hipótesis descartada sin aplicación práctica distrae de la resolución comprobada."
+        "text": "La primera hipótesis del equipo, presentada como si fuera el diagnóstico confirmado",
+        "rationale": "Una hipótesis descartada no debe publicarse como diagnóstico. El artículo debe indicar en qué casos se comprobó la solución."
       },
       {
         "text": "La secuencia comprobada y cómo confirmar que el fallo quedó resuelto.",
@@ -143,8 +143,8 @@
     ],
     "sources": [
       {
-        "label": "Cisco · Guía de operaciones de soporte y bases de conocimiento",
-        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=138"
+        "label": "Cisco · Mesa de ayuda y reutilización de la base de conocimiento",
+        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=120"
       },
       {
         "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
@@ -191,7 +191,7 @@
     "set": 2,
     "domain": "tools",
     "skill": "6.1",
-    "prompt": "En la consola de asistencia aparecen dos portátiles corporativos con nombres casi iguales. El ticket autoriza intervenir solo sobre uno y la usuaria está disponible. ¿Qué permite seleccionar con seguridad antes de conectarse?",
+    "prompt": "En la consola de asistencia aparecen dos portátiles corporativos con nombres casi iguales. El ticket autoriza intervenir solo sobre uno y la usuaria está disponible. ¿Qué comprobación permite seleccionar el equipo antes de conectarse?",
     "options": [
       {
         "text": "Conectarse a ambos y conservar la sesión en la que se vea el error.",
@@ -202,7 +202,7 @@
         "rationale": "Ese identificador permite distinguir los portátiles antes de acceder al escritorio."
       },
       {
-        "text": "Seleccionar el equipo con la última hora de actividad más reciente.",
+        "text": "Seleccionar el equipo con la hora de actividad más reciente",
         "rationale": "La actividad reciente no demuestra que sea el activo autorizado."
       },
       {
@@ -282,8 +282,8 @@
         "rationale": "Así se difundiría como procedimiento una instrucción aún no comprobada."
       },
       {
-        "text": "Contrastar la indicación con la documentación de la versión y comprobarla en un entorno autorizado antes de usarla.",
-        "rationale": "La documentación y una prueba controlada permiten confirmar la existencia y el efecto del ajuste."
+        "text": "Consultar la documentación de la versión y, si el ajuste existe, comprobarlo en un entorno autorizado antes de aplicarlo",
+        "rationale": "La documentación confirma si el ajuste está disponible. Una prueba controlada permite verificar su efecto."
       }
     ],
     "correct": [
@@ -343,10 +343,10 @@
     "set": 3,
     "domain": "tools",
     "skill": "6.1",
-    "prompt": "La usuaria se unió a la sesión de Webex mediante el navegador. Se necesita conceder control sobre el escritorio de esa usuaria y el artículo de la función en uso exige la aplicación de escritorio en ambos extremos. ¿Qué debe hacer el técnico?",
+    "prompt": "Una usuaria se unió a una reunión de Webex desde el navegador. El caso requiere que pueda dar al técnico el control de su escritorio. Para esta función en la reunión, la documentación exige que ambos usen la aplicación de escritorio. ¿Qué debe hacer el técnico?",
     "options": [
       {
-        "text": "Confirmar que ambas partes usan la aplicación de escritorio aprobada y volver a solicitar el control dentro de la sesión compartida.",
+        "text": "Confirmar que ambos usan la aplicación de escritorio aprobada y volver a solicitar el control cuando la usuaria comparta su escritorio",
         "rationale": "La herramienta tiene ese requisito y la usuaria sigue decidiendo si concede el control."
       },
       {
@@ -415,7 +415,7 @@
     "set": 3,
     "domain": "tools",
     "skill": "6.2",
-    "prompt": "El fabricante solicita registros de diagnóstico para un caso abierto. Los registros incluyen datos personales que no son necesarios para investigar. ¿Qué dos pasos corresponden antes de la entrega? Elige dos.",
+    "prompt": "El fabricante solicita registros de diagnóstico para un caso abierto. Los registros incluyen datos personales que no son necesarios para investigar. ¿Qué dos pasos permiten preparar y entregar los registros de forma apropiada? Elige dos respuestas.",
     "options": [
       {
         "text": "Subir todo a un sitio público y enviar la dirección al fabricante.",
@@ -426,8 +426,8 @@
         "rationale": "La revisión conserva la evidencia necesaria y limita la divulgación de datos."
       },
       {
-        "text": "Adjuntar el archivo revisado al expediente mediante el canal seguro aprobado.",
-        "rationale": "El vínculo con el caso y el canal controlado limitan quién puede acceder al archivo."
+        "text": "Cargar el archivo revisado en el canal de asistencia autorizado para ese caso",
+        "rationale": "Vincularlo al caso mediante el canal aprobado limita el acceso a quienes deben atenderlo."
       },
       {
         "text": "Pegar el archivo íntegro en un foro para que otros lo revisen primero.",
@@ -461,8 +461,8 @@
         "rationale": "El idioma de los menús no determina cómo se interpreta cada tecla."
       },
       {
-        "text": "Coordinar la misma distribución de teclado en ambos equipos y probar letras y símbolos en un campo sin datos sensibles.",
-        "rationale": "La diferencia de distribuciones puede traducir una tecla de forma distinta al otro lado de la sesión."
+        "text": "Cambiar temporalmente la distribución en el equipo del técnico para que coincida con la del equipo remoto y probar en un campo vacío",
+        "rationale": "Una distribución distinta puede producir otros caracteres en el equipo remoto. La prueba confirma si el cambio corrige el problema sin usar datos sensibles."
       },
       {
         "text": "Aumentar los permisos de la cuenta del técnico.",
@@ -488,7 +488,7 @@
     "set": 4,
     "domain": "tools",
     "skill": "6.1",
-    "prompt": "Durante una sesión remota, un ajuste de red autorizado puede interrumpir la única conexión del equipo. La usuaria está delante del dispositivo. ¿Qué dos preparativos reducen el riesgo de dejar el equipo sin atención? Elige dos.",
+    "prompt": "Durante una sesión remota, un ajuste de red autorizado puede interrumpir la única conexión del equipo. La usuaria está delante del dispositivo y puede seguir instrucciones locales. ¿Qué dos preparativos reducen el riesgo de dejar el equipo sin atención? Elige dos respuestas.",
     "options": [
       {
         "text": "Confirmar un canal de contacto independiente, como una llamada desde otro dispositivo.",
@@ -513,8 +513,8 @@
     ],
     "sources": [
       {
-        "label": "Cisco · Diagnóstico de una sesión remota que pierde conectividad",
-        "url": "https://www.cisco.com/c/en/us/support/docs/security/secure-access/221733-troubleshoot-secure-access-error-the-vp.html"
+        "label": "Cisco · Reversión de cambios para recuperar la conectividad de administración",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/system-management/system-management/m_cm-config-rollback-confirmed-change.html"
       },
       {
         "label": "Cisco Learning Network · Temario CCST IT Support 100-140",
@@ -551,8 +551,8 @@
     ],
     "sources": [
       {
-        "label": "Cisco · Guía de operaciones de soporte y bases de conocimiento",
-        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=138"
+        "label": "Cisco · Mesa de ayuda y reutilización de la base de conocimiento",
+        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=120"
       },
       {
         "label": "Cisco · Uso de Bug Search Tool por producto y versión",
@@ -565,7 +565,7 @@
     "set": 4,
     "domain": "tools",
     "skill": "6.2",
-    "prompt": "Una aplicación de reuniones conecta, pero una persona sufre audio intermitente. Soporte quiere obtener métricas del servicio y de la conexión del cliente durante el problema con una herramienta aprobada. ¿Qué recurso proporciona esa evidencia?",
+    "prompt": "Una persona se conecta a una reunión de Webex, pero el audio se corta de forma intermitente. Soporte quiere consultar los indicadores de conectividad y calidad de medios disponibles en la aplicación durante el problema. ¿Qué herramienta proporciona esa evidencia?",
     "options": [
       {
         "text": "El catálogo de instaladores.",
@@ -580,8 +580,8 @@
         "rationale": "El hilo aporta hipótesis, no mediciones del cliente afectado."
       },
       {
-        "text": "El comprobador de estado y diagnóstico de conexión integrado en la aplicación.",
-        "rationale": "La herramienta recoge indicadores de conexión y calidad necesarios para investigar el problema observado."
+        "text": "La herramienta Diagnóstico de la aplicación Webex",
+        "rationale": "La herramienta reúne información sobre conexión y calidad de medios que permite investigar los cortes."
       }
     ],
     "correct": [
@@ -589,8 +589,8 @@
     ],
     "sources": [
       {
-        "label": "Cisco Webex · Comprobación de servicios y conectividad",
-        "url": "https://help.webex.com/article/n2g8glg"
+        "label": "Cisco Webex · Herramienta Diagnóstico para investigar la conectividad",
+        "url": "https://help.webex.com/article/x32k6/Webex-Troubleshoot-Connection-Issues-with-the-Diagnostic-Tool"
       },
       {
         "label": "Cisco · Catálogo de herramientas de asistencia",
@@ -641,7 +641,7 @@
     "set": 5,
     "domain": "tools",
     "skill": "6.1",
-    "prompt": "El equipo organiza una reunión abierta de demostración. La anfitriona quiere compartir una aplicación y evitar que el público pueda pedir control remoto. ¿Qué ajuste de la reunión actúa sobre ese riesgo concreto?",
+    "prompt": "Una anfitriona organiza una demostración abierta en Webex. Quiere mantener una aplicación visible para el público y evitar que los asistentes puedan solicitar control remoto. ¿Qué ajuste de la reunión actúa sobre ese riesgo concreto?",
     "options": [
       {
         "text": "Deshabilitar las cámaras de los asistentes.",
@@ -694,7 +694,7 @@
         "rationale": "El token continúa siendo un dato sensible sin utilidad en la consulta."
       },
       {
-        "text": "Una descripción breve y desidentificada que conserve el código genérico y la versión, sin el identificador ni el token.",
+        "text": "Una descripción del fallo con el código genérico y la versión, sin el identificador de cliente ni el token",
         "rationale": "La descripción conserva el contexto técnico y respeta la condición sobre los datos que entran al asistente."
       }
     ],
@@ -741,8 +741,8 @@
     ],
     "sources": [
       {
-        "label": "Cisco · Guía de operaciones de soporte y bases de conocimiento",
-        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=138"
+        "label": "Cisco · Mesa de ayuda y reutilización de la base de conocimiento",
+        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=120"
       },
       {
         "label": "Cisco · Recursos de asistencia técnica",
@@ -808,8 +808,8 @@
         "rationale": "La observación se mantiene dentro del permiso concedido y el ticket puede recoger las conclusiones necesarias."
       },
       {
-        "text": "Grabar únicamente tras terminar la reunión mediante una herramienta externa.",
-        "rationale": "Usar otra herramienta no cambia las condiciones de autorización para conservar una copia."
+        "text": "Capturar el vídeo de la ventana con una herramienta externa mientras la reunión sigue activa",
+        "rationale": "La herramienta cambia el método de grabación. La copia sigue necesitando la autorización adicional."
       }
     ],
     "correct": [
@@ -821,8 +821,8 @@
         "url": "https://help.webex.com/en-us/article/ndtm2gp"
       },
       {
-        "label": "Cisco Webex · Seguridad de reuniones y control del contenido",
-        "url": "https://help.webex.com/en-us/article/nhxkyce"
+        "label": "Cisco Webex · Consentimiento explícito antes de grabar una reunión",
+        "url": "https://help.webex.com/article/njy647x/Require-explicit-consent-before-meeting-attendees-are-recorded"
       }
     ]
   },
@@ -831,7 +831,7 @@
     "set": null,
     "domain": "tools",
     "skill": "6.2",
-    "prompt": "Soporte mantiene tres productos y necesita enterarse cuando un proveedor publica avisos y defectos conocidos que afectan a sus respectivas familias. ¿Qué recurso evita depender de búsquedas manuales tras cada fallo?",
+    "prompt": "Soporte mantiene tres productos Cisco y necesita enterarse cuando se publiquen avisos y defectos conocidos que afecten a sus familias. ¿Qué recurso evita depender de búsquedas manuales tras cada fallo?",
     "options": [
       {
         "text": "El historial del navegador del técnico.",
@@ -846,8 +846,8 @@
         "rationale": "La exportación refleja incidencias registradas internamente, sin avisar por sí misma de boletines del proveedor."
       },
       {
-        "text": "Suscribirse a las alertas oficiales por producto y tipo de publicación.",
-        "rationale": "Las notificaciones del proveedor permiten recibir novedades sobre los productos pertinentes."
+        "text": "Configurar en My Notifications suscripciones para los productos y tipos de publicación pertinentes",
+        "rationale": "Cisco envía avisos y actualizaciones sobre los productos y los temas incluidos en cada suscripción."
       }
     ],
     "correct": [
@@ -855,8 +855,8 @@
     ],
     "sources": [
       {
-        "label": "Cisco · Catálogo de herramientas de asistencia",
-        "url": "https://www.cisco.com/c/en/us/support/web/tools-catalog.html"
+        "label": "Cisco · Suscripciones de My Notifications",
+        "url": "https://www.cisco.com/c/en/us/support/web/tools/mynotifications/help/index.html"
       },
       {
         "label": "Cisco · Recursos de asistencia técnica",
@@ -869,7 +869,7 @@
     "set": null,
     "domain": "tools",
     "skill": "6.2",
-    "prompt": "Una recomendación interna se dejó de aplicar porque el fabricante retiró la solución temporal tras corregir el problema. Varios tickets cerrados siguen apuntando al artículo como registro histórico. ¿Qué cambios conservan el uso histórico y guían a quien consulte hoy? Elige dos.",
+    "prompt": "El fabricante corrigió un defecto y retiró la solución temporal que describía un artículo interno. Varios tickets cerrados siguen apuntando a ese artículo como registro histórico. ¿Qué dos cambios conservan el registro y orientan a quien lo consulte hoy? Elige dos respuestas.",
     "options": [
       {
         "text": "Marcar la solución temporal como obsoleta e indicar a qué versiones se aplicaba.",
@@ -894,8 +894,8 @@
     ],
     "sources": [
       {
-        "label": "Cisco · Guía de operaciones de soporte y bases de conocimiento",
-        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=138"
+        "label": "Cisco · Mesa de ayuda y reutilización de la base de conocimiento",
+        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=120"
       },
       {
         "label": "Cisco Learning Network · Temario CCST IT Support 100-140",

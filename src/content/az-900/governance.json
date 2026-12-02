@@ -114,7 +114,7 @@
       },
       {
         "text": "Una etiqueta CostCenter con el código del departamento",
-        "rationale": "Un código de centro de costos permite agrupar recursos y desglosar el gasto por la unidad responsable."
+        "rationale": "Si el servicio incluye la etiqueta en sus datos de facturación, Análisis de costos puede agrupar los cargos por ese código de departamento."
       }
     ],
     "correct": [
@@ -124,6 +124,10 @@
       {
         "label": "Propósito de las etiquetas",
         "url": "https://learn.microsoft.com/es-es/training/modules/describe-cost-management-azure/7-describe-purpose-of-tags"
+      },
+      {
+        "label": "Etiquetas de recursos y datos de facturación",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-resource-manager/management/tag-resources"
       }
     ]
   },
@@ -132,11 +136,11 @@
     "set": 1,
     "domain": "governance",
     "skill": "Descubrimiento de datos",
-    "prompt": "Un laboratorio necesita localizar automáticamente activos de datos dispersos en orígenes compatibles. ¿Qué capacidad de Purview responde a esa necesidad?",
+    "prompt": "Un laboratorio quiere crear y actualizar un inventario de activos de datos repartidos en orígenes compatibles. ¿Qué capacidad de Microsoft Purview puede descubrir esos activos automáticamente?",
     "options": [
       {
         "text": "Detección automatizada de datos",
-        "rationale": "La detección identifica activos en orígenes registrados y permite mantener un inventario."
+        "rationale": "Los exámenes configurados en el mapa de datos detectan activos en orígenes registrados y guardan sus metadatos para mantener el inventario."
       },
       {
         "text": "Linaje de datos",
@@ -154,6 +158,10 @@
       {
         "label": "Gobernanza de datos con Microsoft Purview",
         "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview"
+      },
+      {
+        "label": "Examen de orígenes de datos en Microsoft Purview",
+        "url": "https://learn.microsoft.com/es-es/purview/data-map-scan-data-sources"
       }
     ]
   },
@@ -162,7 +170,7 @@
     "set": 1,
     "domain": "governance",
     "skill": "Políticas preventivas",
-    "prompt": "Una entidad solo autoriza crear recursos en dos regiones. ¿Qué configuración puede rechazar una nueva implementación en una tercera región?",
+    "prompt": "Una entidad permite desplegar sus recursos regionales en solo dos regiones y quiere hacer cumplir esa regla al crear recursos. ¿Qué configuración puede rechazar una solicitud de despliegue en una tercera región?",
     "options": [
       {
         "text": "Asignar una definición con efecto Audit",
@@ -390,7 +398,7 @@
     "set": 1,
     "domain": "governance",
     "skill": "Capa de gestión",
-    "prompt": "Una máquina se actualiza desde Azure Portal y otra desde la CLI. ¿Qué capa común recibe y encamina las solicitudes de administración?",
+    "prompt": "Un equipo cambia el tamaño de una máquina virtual desde Azure Portal y de otra desde la CLI de Azure. ¿Qué capa común recibe y encamina las solicitudes de administración?",
     "options": [
       {
         "text": "Azure Resource Manager",
@@ -518,7 +526,7 @@
     "set": 1,
     "domain": "governance",
     "skill": "Alertas de métricas",
-    "prompt": "Un operador quiere un aviso cuando la longitud de una cola permanezca por encima de un umbral. ¿Qué dos elementos configuran la detección y el aviso? Selecciona dos.",
+    "prompt": "Un operador quiere un aviso cuando la métrica de longitud de una cola supere un umbral según la ventana de evaluación configurada. ¿Qué dos elementos permiten detectar la condición y enviar el aviso? Selecciona dos.",
     "options": [
       {
         "text": "Una regla de alerta de métrica sobre la longitud de la cola",
@@ -540,7 +548,6 @@
     "correct": [
       0,
       2
-
     ],
     "sources": [
       {
@@ -1157,8 +1164,8 @@
         "rationale": "El nombre no incorpora la capacidad ni el patrón de uso en el precio esperado."
       },
       {
-        "text": "Mantener iguales la región, la capacidad y los supuestos de uso, y cambiar la redundancia",
-        "rationale": "Cambiar solo la variable en estudio permite comparar su efecto dentro de la estimación."
+        "text": "Mantener la misma configuración y los mismos supuestos de uso, cambiando solo la redundancia",
+        "rationale": "Conservar iguales la región, el nivel de acceso, la capacidad y el uso permite atribuir la diferencia de la estimación al tipo de redundancia."
       }
     ],
     "correct": [
@@ -1609,7 +1616,7 @@
     "set": 3,
     "domain": "governance",
     "skill": "Pruebas sintéticas",
-    "prompt": "Una intranet publica un punto de comprobación accesible para los servicios de prueba. Durante la noche casi nadie entra y el equipo quiere detectar si la URL deja de responder. ¿Qué configura?",
+    "prompt": "Una aplicación web expone una URL de comprobación accesible desde Internet. Por la noche casi nadie usa la aplicación y el equipo quiere recibir una señal si la URL deja de responder. ¿Qué configura?",
     "options": [
       {
         "text": "Un gráfico de usuarios activos",
@@ -1626,7 +1633,6 @@
     ],
     "correct": [
       1
-
     ],
     "sources": [
       {
@@ -1636,6 +1642,10 @@
       {
         "label": "Application Insights",
         "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/app/app-insights-overview"
+      },
+      {
+        "label": "Pruebas de disponibilidad de Application Insights",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-monitor/app/availability-overview"
       }
     ]
   },
@@ -1883,8 +1893,8 @@
         "rationale": "El bloqueo de ARM no intercepta las eliminaciones de blobs realizadas en el plano de datos."
       },
       {
-        "text": "Protege la eliminación administrativa de la cuenta, pero no las operaciones de borrado de blobs en el plano de datos",
-        "rationale": "Las protecciones de gestión del recurso y las operaciones sobre sus datos pertenecen a planos diferentes."
+        "text": "Impide borrar la cuenta desde el plano de administración y permite al operador borrar blobs si tiene permisos sobre los datos",
+        "rationale": "El bloqueo se aplica a la cuenta en el plano de administración. La eliminación de blobs ocurre en el plano de datos y depende de los permisos sobre los blobs."
       },
       {
         "text": "Protege los blobs siempre que se usen herramientas de línea de comandos",
@@ -2501,8 +2511,8 @@
     "id": "governance-77",
     "set": 5,
     "domain": "governance",
-    "skill": "Accesibilidad en el portal",
-    "prompt": "Una técnica quiere seguir usando la interfaz gráfica para administrar Azure y ajustar la experiencia visual desde el navegador. ¿Qué característica conviene consultar?",
+    "skill": "Apariencia del portal de Azure",
+    "prompt": "Una técnica quiere que Azure Portal use un tema oscuro aunque su dispositivo esté en modo claro. ¿Qué característica debe usar para cambiar los colores de la interfaz del portal?",
     "options": [
       {
         "text": "Elegir el entorno Bash predeterminado",
@@ -2517,8 +2527,8 @@
         "rationale": "El esquema valida la definición de infraestructura y no configura la apariencia del portal."
       },
       {
-        "text": "La configuración de apariencia y accesibilidad de Azure Portal",
-        "rationale": "El portal admite ajustes de apariencia en la experiencia web de administración."
+        "text": "La configuración de Aspecto de Azure Portal",
+        "rationale": "En la sección Tema de la configuración de Aspecto se puede elegir el tema oscuro para el portal."
       }
     ],
     "correct": [
@@ -2526,8 +2536,8 @@
     ],
     "sources": [
       {
-        "label": "Azure Portal",
-        "url": "https://learn.microsoft.com/es-es/azure/azure-portal/azure-portal-overview"
+        "label": "Configuración de apariencia y tema del portal",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-portal/set-preferences"
       }
     ]
   },
@@ -2537,19 +2547,19 @@
     "set": 5,
     "domain": "governance",
     "skill": "Ubicaciones personalizadas de Arc",
-    "prompt": "Una arquitectura requiere exponer un clúster Kubernetes habilitado para Arc como destino de despliegue para servicios compatibles. ¿Qué recurso de Arc abstrae esa ubicación?",
+    "prompt": "Un equipo conecta un clúster de Kubernetes de su centro de datos mediante Azure Arc. Ahora configura una ubicación personalizada para el clúster. ¿Qué capacidad de administración obtiene para ofertas de Azure compatibles?",
     "options": [
       {
-        "text": "Una ubicación personalizada",
-        "rationale": "La ubicación personalizada representa un destino de despliegue respaldado por el clúster habilitado y sus extensiones."
+        "text": "Usar el clúster existente como destino de despliegue",
+        "rationale": "Una ubicación personalizada representa el clúster y sus extensiones como un destino de despliegue para servicios de Azure compatibles."
       },
       {
-        "text": "Una etiqueta Region en el clúster",
-        "rationale": "La etiqueta describe el recurso, pero no lo convierte en un destino de despliegue de ARM."
+        "text": "Cambiar la región física de Azure a la que pertenece el centro de datos",
+        "rationale": "La ubicación personalizada representa un destino administrado de despliegue. La infraestructura del clúster sigue en el centro de datos de la organización."
       },
       {
-        "text": "Una región física de Azure nueva",
-        "rationale": "La ubicación personalizada puede representar infraestructura ajena a un centro de datos de Azure, sin crear una región."
+        "text": "Migrar automáticamente las cargas del clúster a una región de Azure",
+        "rationale": "Azure Arc amplía la administración del clúster existente y el despliegue mediante la ubicación personalizada usa la infraestructura conectada."
       }
     ],
     "correct": [
@@ -2563,6 +2573,10 @@
       {
         "label": "Propósito de Azure Arc",
         "url": "https://learn.microsoft.com/es-es/training/modules/describe-features-tools-manage-deploy-azure-resources/3-describe-purpose-of-azure-arc"
+      },
+      {
+        "label": "Ubicaciones personalizadas de Kubernetes habilitado para Azure Arc",
+        "url": "https://learn.microsoft.com/es-es/azure/azure-arc/kubernetes/custom-locations"
       }
     ]
   },
@@ -2669,7 +2683,7 @@
     "set": 5,
     "domain": "governance",
     "skill": "Revisión de eventos pasados",
-    "prompt": "El equipo prepara un informe varios días después de que Microsoft resolviera una incidencia que afectó a sus servicios. ¿Dónde puede consultar el evento resuelto que llegó a su contexto de Azure?",
+    "prompt": "Varios días después de que Microsoft resuelva un incidente de plataforma que afectó a los servicios de su suscripción, un equipo necesita consultar el detalle oficial para preparar un informe. ¿Dónde puede encontrarlo?",
     "options": [
       {
         "text": "En el historial de estado de Service Health",
@@ -2738,7 +2752,7 @@
     "set": 5,
     "domain": "governance",
     "skill": "Envío de registros de recursos",
-    "prompt": "Una cuenta de almacenamiento no envía sus registros de recursos a el área de trabajo de Log Analytics usada por el equipo. ¿Qué configuración puede seleccionar los registros y dirigirlos al área de trabajo?",
+    "prompt": "Una cuenta de almacenamiento no envía sus registros de recursos al área de trabajo de Log Analytics del equipo. ¿Qué configuración permite seleccionar las categorías de registros y enviarlas a esa área de trabajo?",
     "options": [
       {
         "text": "Un panel de Azure Portal con acceso a la cuenta",
@@ -2771,7 +2785,7 @@
     "id": "governance-85",
     "set": 5,
     "domain": "governance",
-    "skill": "Instrumentación de aplicaciones",
+    "skill": "Recopilación de telemetría de aplicaciones",
     "prompt": "Un equipo quiere habilitar Application Insights y está evaluando si debe modificar el código de la aplicación. ¿Qué dos vías son válidas cuando la plataforma y el entorno las admiten? Selecciona dos.",
     "options": [
       {
@@ -2779,16 +2793,16 @@
         "rationale": "Una etiqueta por sí sola no recopila telemetría de la aplicación."
       },
       {
-        "text": "Incorporar un SDK de instrumentación al código",
-        "rationale": "La instrumentación en código permite emitir telemetría de la aplicación."
+        "text": "Instrumentar el código con una biblioteca compatible, como Azure Monitor OpenTelemetry",
+        "rationale": "Una biblioteca de instrumentación integrada permite que el código de la aplicación emita telemetría para Application Insights."
       },
       {
         "text": "Habilitar únicamente el registro de actividad de la suscripción",
         "rationale": "El registro de actividad recoge eventos administrativos y no instrumenta las solicitudes de la aplicación."
       },
       {
-        "text": "Habilitar la instrumentación automática mediante un agente compatible",
-        "rationale": "Cuando está disponible, la instrumentación automática puede habilitar la recopilación sin editar el código de la aplicación."
+        "text": "Habilitar la instrumentación automática que admite la plataforma",
+        "rationale": "En las plataformas compatibles, es posible activar la recopilación de telemetría de la aplicación sin editar su código."
       }
     ],
     "correct": [

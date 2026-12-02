@@ -1,0 +1,266 @@
+[
+  {
+    "id": "ccst-order-network-01",
+    "set": 1,
+    "domain": "connectivity",
+    "skill": "3.3",
+    "prompt": "Un portátil Windows con IPv4 automática indica «Cable de red desconectado». La red de prueba usa DHCP y la puerta de enlace responde a ping. El protocolo exige recuperar el enlace antes de solicitar una concesión y comprobar la puerta de enlace antes de consultar el DNS. Ordena el diagnóstico.",
+    "options": [
+      {
+        "text": "Comprobar con ping que responde la puerta de enlace recibida.",
+        "rationale": "Ese resultado verifica que el portátil puede comunicarse con el router local antes de probar la resolución."
+      },
+      {
+        "text": "Restablecer el enlace Ethernet y comprobar que el adaptador lo detecta.",
+        "rationale": "Con la interfaz desconectada no se puede intercambiar tráfico con el servidor DHCP."
+      },
+      {
+        "text": "Consultar con nslookup un nombre de prueba en el DNS recibido.",
+        "rationale": "Con el acceso básico comprobado, esta consulta prueba si el resolutor devuelve el resultado previsto."
+      },
+      {
+        "text": "Renovar la concesión IPv4 y anotar la puerta de enlace y el DNS recibidos.",
+        "rationale": "La concesión proporciona los destinos que se comprobarán en los pasos siguientes."
+      }
+    ],
+    "correct": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Diagnóstico de redes Ethernet conmutadas",
+        "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/12006-chapter22.html"
+      },
+      {
+        "label": "Cisco · Diagnóstico de DHCP en redes empresariales",
+        "url": "https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/27470-100.html"
+      },
+      {
+        "label": "Cisco · Diagnóstico de TCP/IP",
+        "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1907.html"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "ccst-order-network-02",
+    "set": 2,
+    "domain": "prevention",
+    "skill": "5.1",
+    "prompt": "La herramienta corporativa de protección ha emitido una alerta sobre un archivo y la usuaria no sabe si llegó a ejecutarse. Seguridad pide a soporte revisar la detección en la consola autorizada. Para localizar el evento se necesita su referencia, y el equipo de respuesta quiere un resumen que distinga lo observado de lo que aún no se ha confirmado. Ordena la comprobación.",
+    "options": [
+      {
+        "text": "Remitir al equipo de seguridad el resumen, con la referencia y el estado que consta en el registro.",
+        "rationale": "La referencia y los hechos comprobados permiten al equipo continuar la investigación sin que se dé por probada una ejecución."
+      },
+      {
+        "text": "Abrir en la consola autorizada el evento identificado por esa referencia.",
+        "rationale": "La referencia permite consultar el evento correcto y asociarlo al equipo y al momento del aviso."
+      },
+      {
+        "text": "Anotar la referencia de la alerta, el identificador del equipo y la hora aproximada.",
+        "rationale": "Estos datos identifican el aviso y proporcionan la referencia necesaria para localizar su registro."
+      },
+      {
+        "text": "Revisar el detalle del evento para separar detección, bloqueo y cualquier indicio de ejecución.",
+        "rationale": "Una detección por sí sola no acredita que el archivo se haya ejecutado. El registro aclara qué acciones se observaron."
+      }
+    ],
+    "correct": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Guía de prácticas de Secure Endpoint y revisión de eventos",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-endpoints/secure-endpoint-og.html"
+      },
+      {
+        "label": "Cisco · Guía de protección frente a brechas",
+        "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-security/breach-protection-suite-dg.html"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "ccst-order-network-03",
+    "set": 3,
+    "domain": "tools",
+    "skill": "6.1",
+    "prompt": "En una reunión privada de Webex, el ticket autoriza ajustar una aplicación. La usuaria acepta hacerlo con el técnico y decide cuándo conceder el control remoto. Ambos usan la aplicación de escritorio aprobada. El técnico debe ver únicamente la aplicación y terminar el control al finalizar el ajuste. Ordena las acciones.",
+    "options": [
+      {
+        "text": "Solicitar el control de la aplicación compartida y esperar la aceptación.",
+        "rationale": "El técnico recibe control solo después de que la usuaria acepte la solicitud."
+      },
+      {
+        "text": "Terminar el control remoto en Webex.",
+        "rationale": "Finalizar el control retira al técnico la capacidad de interactuar con la aplicación."
+      },
+      {
+        "text": "Pedir a la usuaria que comparta la aplicación donde aparece el fallo.",
+        "rationale": "Compartir la aplicación muestra el contexto necesario y habilita la opción de solicitar control en una reunión."
+      },
+      {
+        "text": "Aplicar el ajuste autorizado mientras la usuaria observa la sesión.",
+        "rationale": "El cambio queda dentro del alcance del ticket y se hace con el control ya concedido."
+      }
+    ],
+    "correct": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco Webex · Compartir, solicitar y terminar el control del escritorio",
+        "url": "https://help.webex.com/en-us/article/ndtm2gp"
+      },
+      {
+        "label": "Cisco Webex · Visualización, anotación y control de software compartido",
+        "url": "https://help.webex.com/article/nkk7hvv"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "ccst-order-network-04",
+    "set": 4,
+    "domain": "prevention",
+    "skill": "5.3",
+    "prompt": "Un proveedor solicita un extracto con datos personales para un caso de soporte. La política exige que la solicitud de autorización incluya clasificación, campos necesarios y destinatario. Solo una autorización escrita permite preparar el enlace, que debe tener el acceso configurado antes de enviarse. Ordena el proceso.",
+    "options": [
+      {
+        "text": "Crear en el repositorio aprobado un enlace al extracto y limitar el acceso a la cuenta autorizada.",
+        "rationale": "La restricción aplica al enlace los límites de acceso aprobados antes de comunicarlo."
+      },
+      {
+        "text": "Identificar la clasificación, los campos necesarios y la cuenta del destinatario.",
+        "rationale": "Esos datos completan la información que se debe evaluar en la solicitud."
+      },
+      {
+        "text": "Enviar el enlace por el canal autorizado una vez comprobados sus permisos.",
+        "rationale": "Así el destinatario recibe un enlace con las restricciones ya aplicadas."
+      },
+      {
+        "text": "Obtener la autorización escrita para ese extracto y ese destinatario.",
+        "rationale": "La aprobación habilita preparar el envío con el alcance que el responsable ha autorizado."
+      }
+    ],
+    "correct": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "sources": [
+      {
+        "label": "Cisco Trust Center · Controles de seguridad de la información",
+        "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/docs/supplier-information-security-exhibit.pdf"
+      },
+      {
+        "label": "Cisco Trust Center · Política global de privacidad",
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/global-privacy-policy.html"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "ccst-order-network-05",
+    "set": 5,
+    "domain": "connectivity",
+    "skill": "3.2",
+    "prompt": "La impresora de red supera su prueba local. En una estación, un trabajo fallido vuelve a enviarse cada vez que la cola queda activa. La usuaria autoriza cancelar solo ese trabajo. El procedimiento pide pausar la cola antes de retirarlo y enviar una prueba nueva solo cuando la cola vuelva a estar activa. Ordena la recuperación.",
+    "options": [
+      {
+        "text": "Enviar una página de prueba y confirmar la impresión.",
+        "rationale": "El resultado verifica el recorrido completo desde la estación hasta la impresora."
+      },
+      {
+        "text": "Reanudar la cola de impresión.",
+        "rationale": "Al volver al estado activo, la cola puede procesar trabajos nuevamente."
+      },
+      {
+        "text": "Pausar la cola de impresión de esa estación.",
+        "rationale": "La pausa evita nuevos intentos mientras se localiza el trabajo problemático."
+      },
+      {
+        "text": "Cancelar únicamente el trabajo fallido que identificó la usuaria.",
+        "rationale": "Eliminar ese trabajo libera la cola sin retirar los demás documentos pendientes."
+      }
+    ],
+    "correct": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Configuración y gestión de servicios de impresión",
+        "url": "https://www.cisco.com/c/en/us/td/docs/app_ntwk_services/waas/waas/v407/configuration/guide/cfgd/printsvr.html"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  },
+  {
+    "id": "ccst-order-network-06",
+    "set": null,
+    "domain": "tools",
+    "skill": "6.2",
+    "prompt": "Soporte conoce el código de error y la versión de un producto Cisco, pero dos foros sugieren soluciones distintas. El procedimiento interno exige identificar el defecto aplicable antes de cualquier ensayo y publicar solo pasos verificados. Ordena el trabajo para preparar un artículo interno reutilizable.",
+    "options": [
+      {
+        "text": "Comprobar en el registro oficial que el defecto afecta a la versión instalada y leer la solución indicada.",
+        "rationale": "La confirmación de producto, versión y síntoma justifica qué solución se someterá a una prueba."
+      },
+      {
+        "text": "Registrar en el artículo interno las versiones, los pasos verificados, el resultado y la fuente.",
+        "rationale": "Esos datos permiten que otra persona reproduzca la investigación y evalúe si procede aplicarla."
+      },
+      {
+        "text": "Probar la solución en un entorno autorizado y comprobar el resultado con el mismo síntoma.",
+        "rationale": "La prueba establece si el paso resuelve el fallo bajo condiciones comparables."
+      },
+      {
+        "text": "Buscar el producto, la versión y el error en Cisco Bug Search Tool.",
+        "rationale": "Los datos delimitan los defectos candidatos antes de decidir qué procedimiento corresponde."
+      }
+    ],
+    "correct": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "sources": [
+      {
+        "label": "Cisco · Uso de Bug Search Tool por producto y versión",
+        "url": "https://www.cisco.com/c/en/us/support/web/tools/bst/bsthelp/index.html"
+      },
+      {
+        "label": "Cisco · Mesa de ayuda y reutilización de la base de conocimiento",
+        "url": "https://www.cisco.com/en/US/services/ps6888/service_partner_guide0900aecd805b490c.pdf#page=120"
+      }
+    ],
+    "interaction": {
+      "type": "order"
+    }
+  }
+]
