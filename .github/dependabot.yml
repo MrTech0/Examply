@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "15 7 * * *"
+      timezone: Europe/Madrid
+    cooldown:
+      default-days: 1
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "30 7 * * *"
+      timezone: Europe/Madrid
+    cooldown:
+      default-days: 1

@@ -1,0 +1,98 @@
+name: Fusionar actualizaciones de Dependabot
+
+on:
+  pull_request_review:
+    types: [submitted]
+  workflow_run:
+    workflows: ["Verificar y publicar Examply", "CodeQL"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: dependency-auto-merge-${{ github.event.pull_request.head.ref || github.event.workflow_run.head_branch || github.run_id }}
+
+jobs:
+  merge:
+    if: >-
+      github.repository == 'MrTech0/Examply' &&
+      (
+        (github.event_name == 'pull_request_review' &&
+          github.event.review.state == 'approved' &&
+          github.event.pull_request.user.login == 'dependabot[bot]' &&
+          github.event.pull_request.base.ref == 'main' &&
+          github.event.pull_request.head.repo.full_name == github.repository) ||
+        (github.event_name == 'workflow_run' &&
+          github.event.workflow_run.event == 'pull_request' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_repository.full_name == github.repository &&
+          startsWith(github.event.workflow_run.head_branch, 'dependabot/'))
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+    steps:
+      - name: Fusionar una actualización aprobada y verificada
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          if [[ -z "$PR_NUMBER" ]]; then
+            PR_NUMBER=$(gh pr list --base main --head "$HEAD_BRANCH" --state open \
+              --json number --jq '.[0].number // empty')
+          fi
+          if [[ -z "$PR_NUMBER" ]]; then
+            exit 0
+          fi
+
+          head_sha=$(gh pr view "$PR_NUMBER" \
+            --json author,baseRefName,changedFiles,files,headRefName,headRefOid,isCrossRepository,isDraft,reviewDecision,state,statusCheckRollup \
+            --jq '
+              select(
+                .state == "OPEN" and .baseRefName == "main" and
+                .author.login == "dependabot[bot]" and .author.is_bot and
+                (.headRefName | startswith("dependabot/")) and
+                (.isCrossRepository | not) and (.isDraft | not) and
+                .reviewDecision == "APPROVED" and
+                .changedFiles > 0 and (.files | length) == .changedFiles and
+                all(.files[]; .path | IN(
+                  "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
+                  ".github/workflows/pages.yml", ".github/workflows/actions.lock"
+                )) and
+                any(.statusCheckRollup[];
+                  .workflowName == "Verificar y publicar Examply" and
+                  .name == "verify" and .conclusion == "SUCCESS"
+                ) and
+                all(.statusCheckRollup[] | select(.workflowName != "Fusionar actualizaciones de Dependabot");
+                  .conclusion == "SUCCESS" or .conclusion == "SKIPPED" or
+                  .conclusion == "NEUTRAL" or .state == "SUCCESS"
+                )
+              ) | .headRefOid
+            ')
+          if [[ -z "$head_sha" ]]; then
+            echo "La pull request aún no cumple las condiciones de fusión automática."
+            exit 0
+          fi
+
+          gh pr merge "$PR_NUMBER" --squash --match-head-commit "$head_sha"
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: merge
+    if: needs.merge.outputs.merged == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Lanzar GitHub Pages tras la fusión
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        # A merge made with GITHUB_TOKEN does not start workflows on push.
+        run: gh workflow run pages.yml --ref main
