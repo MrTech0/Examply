@@ -30,6 +30,7 @@ jobs:
       )
     runs-on: ubuntu-latest
     permissions:
+      actions: write # Needed when merging a Dependabot update that changes a workflow.
       contents: write
       pull-requests: write
     outputs:
