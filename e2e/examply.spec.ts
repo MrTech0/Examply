@@ -48,9 +48,10 @@ async function answerCurrent(page: Page, correct: boolean) {
   const selected = correct
     ? question.correct
     : [question.options.findIndex((_, index) => !question.correct.includes(index)), ...question.correct.slice(1)]
+  const role = question.correct.length === 1 ? 'radio' : 'checkbox'
 
   for (const index of selected) {
-    await page.getByLabel(question.options[index].text, { exact: false }).last().check()
+    await page.getByRole(role, { name: question.options[index].text, exact: true }).check()
   }
 }
 
