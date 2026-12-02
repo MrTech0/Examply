@@ -57,7 +57,7 @@ jobs:
             --jq '
               select(
                 .state == "OPEN" and .baseRefName == "main" and
-                .author.login == "dependabot[bot]" and .author.is_bot and
+                .author.is_bot and (.author.login | IN("app/dependabot", "dependabot[bot]")) and
                 (.headRefName | startswith("dependabot/")) and
                 (.isCrossRepository | not) and (.isDraft | not) and
                 .reviewDecision == "APPROVED" and
